@@ -39,8 +39,8 @@ betaalmethoden "rename, reorder, hide", maar geen toeslag rekenen.
 
 Dit najaar verhuisden we een groothandel naar Shopify Basic. De
 winkelier wilde betaalkosten rekenen: automatisch een bedrag erbij
-zodra de klant in de checkout een bepaalde betaalmethode kiest, zoals
-creditcard. We namen het op in de offerte.
+zodra de klant in de checkout een bepaalde betaalmethode kiest. We
+namen het op in de offerte.
 
 Het lukte niet zoals bedoeld. De checkout zelf konden we op Basic niet
 aanpassen, dus het dichtstbijzijnde was een app met een venster in de
@@ -49,7 +49,17 @@ hem. Wie weigerde, kon daarna gewoon met creditcard betalen, zonder
 toeslag. De winkelier vond het zo ingewikkelder dan verwacht en liet
 de wens vallen. Wij haalden de post van de rekening.
 
-Op WooCommerce is dit een standaardklus. De plugin
+Een deel van die wens had overigens op geen enkel platform gemogen.
+Volgens de
+[[https://www.acm.nl/nl/concurrentie-en-marktwerking/concurreren-en-samenwerken/concurrentie-het-betalingsverkeer/betaalmogelijkheden-en-betaalkosten-winkels][ACM]]
+mag je geen kosten rekenen bij pin, bij creditcards van Visa en
+Mastercard, en bij overschrijvingen en incasso's binnen het
+SEPA-gebied. Bij zakelijke kaarten, American Express, Diners Club en
+PayPal mag het wel, tot de werkelijke kosten. Korting geven op de
+betaalmethode die je liever hebt, mag ook.
+
+Waar een toeslag wel mag, of als je juist korting wilt geven, is het
+op WooCommerce een standaardklus. De plugin
 [[https://wordpress.org/plugins/checkout-fees-for-woocommerce/][Payment Gateway Based Fees and Discounts for WooCommerce]],
 met meer dan 30.000 actieve installaties, rekent een vast bedrag of
 een percentage bij, of geeft korting, op basis van de betaalmethode
@@ -57,15 +67,6 @@ die de klant in de checkout kiest. Zonder plugin kan het ook, met een
 paar regels code: WooCommerce heeft daar een
 [[https://woocommerce.github.io/code-reference/classes/WC-Cart.html][eigen functie voor extra kosten]]
 voor.
-
-Of je zo'n toeslag mag rekenen, hangt wel af van de betaalmethode.
-Volgens de
-[[https://www.acm.nl/nl/concurrentie-en-marktwerking/concurreren-en-samenwerken/concurrentie-het-betalingsverkeer/betaalmogelijkheden-en-betaalkosten-winkels][ACM]]
-mag het niet bij pin, bij creditcards van Visa en Mastercard, en bij
-overschrijvingen en incasso's binnen het SEPA-gebied. Bij zakelijke
-kaarten, American Express, Diners Club en PayPal mag het wel, tot de
-werkelijke kosten. Korting geven op de betaalmethode die je liever
-hebt, mag ook.
 
 * Niet alleen betaalkosten
 
