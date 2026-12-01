@@ -6,8 +6,7 @@
 #+SUMMARY: Op Shopify zit de checkout grotendeels op slot, behalve op Plus. Wil je je afrekenpagina echt aanpassen en kun je dat zelf, dan is eigen hosting zoals WooCommerce de betere keuze.
 
 Voor de meeste winkels raden we Shopify aan. Het platform regelt de
-beveiligingsupdates, er is geen hoster die met een PHP-update je
-winkel platlegt, en je hoeft niets bij te houden. Toch is er een
+hosting en de beveiligingsupdates, en je hoeft niets bij te houden. Toch is er een
 situatie waarin zelf hosten, bijvoorbeeld met WooCommerce, de betere
 keuze is. Dat is als je dingen wilt veranderen die Shopify niet
 toelaat, en je die aanpassingen zelf kunt maken of laten maken. De
@@ -54,8 +53,10 @@ Volgens de
 mag je geen kosten rekenen bij pin, bij creditcards van Visa en
 Mastercard, en bij overschrijvingen en incasso's binnen het
 SEPA-gebied. Bij zakelijke kaarten, American Express, Diners Club en
-PayPal mag het wel, tot de werkelijke kosten. Korting geven op de
-betaalmethode die je liever hebt, mag ook.
+PayPal mag het wel, tot de werkelijke kosten. Bij iDEAL | Wero mag je
+de overschrijving zelf niet doorberekenen, wel de extra diensten
+daarvan, zoals de betaalgarantie. Korting geven op de betaalmethode
+die je liever hebt, mag ook.
 
 Voor een betaalmethode waar een toeslag wel mag, zoals PayPal, of als
 je juist korting wilt geven, is het op WooCommerce een standaardklus.
