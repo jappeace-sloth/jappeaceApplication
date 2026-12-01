@@ -2083,7 +2083,7 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
     -- Urgentie, zonder druk: de eigen meting vertelt het verhaal.
     H.section ! A.class_ "about" ! A.id "urgentie" $ do
       H.h2 "Hoe dringend is het echt?"
-      H.p "We gaan je niet opjagen: je shop draait vandaag, en morgen waarschijnlijk ook. Maar Magento 1 krijgt sinds juni 2020 geen beveiligingsupdates meer, en betaalproviders toetsen steeds strenger op PCI-compliance. Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Op een gehost platform zoals Shopify zitten de beveiligingsupdates in dat abonnement. Een PHP-update bij je hoster kan je shop dan ook niet meer platleggen."
+      H.p "We gaan je niet opjagen: je shop draait vandaag, en morgen waarschijnlijk ook. Maar Magento 1 krijgt sinds juni 2020 geen beveiligingsupdates meer, en betaalproviders toetsen steeds strenger op PCI-compliance. Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Bij Shopify worden hosting en beveiligingsupdates van het platform voor je geregeld. Dat scheelt technisch onderhoud waar je anders zelf of samen met je bureau voor zorgt."
       H.p $ do
         "Wil je weten waar jouw shop staat? "
         H.a ! A.href "/scan.html" $ "Laat hem gratis doormeten"
