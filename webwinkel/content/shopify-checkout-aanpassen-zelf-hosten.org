@@ -45,8 +45,7 @@ namen het op in de offerte.
 Het lukte niet zoals bedoeld. De checkout zelf konden we op Basic niet
 aanpassen, dus het dichtstbijzijnde was een app met een venster in de
 winkelwagen. Daarin accepteert de klant de toeslag, of hij weigert
-hem. Wie weigerde, kon daarna gewoon met creditcard betalen, zonder
-toeslag. De winkelier vond het zo ingewikkelder dan verwacht en liet
+hem. Wie weigerde, kon daarna gewoon betalen, zonder toeslag. De winkelier vond het zo ingewikkelder dan verwacht en liet
 de wens vallen. Wij haalden de post van de rekening.
 
 Een deel van die wens had overigens op geen enkel platform gemogen.
@@ -58,15 +57,18 @@ SEPA-gebied. Bij zakelijke kaarten, American Express, Diners Club en
 PayPal mag het wel, tot de werkelijke kosten. Korting geven op de
 betaalmethode die je liever hebt, mag ook.
 
-Waar een toeslag wel mag, of als je juist korting wilt geven, is het
-op WooCommerce een standaardklus. De plugin
+Voor een betaalmethode waar een toeslag wel mag, zoals PayPal, of als
+je juist korting wilt geven, is het op WooCommerce een standaardklus.
+De plugin
 [[https://wordpress.org/plugins/checkout-fees-for-woocommerce/][Payment Gateway Based Fees and Discounts for WooCommerce]],
 met meer dan 30.000 actieve installaties, rekent een vast bedrag of
 een percentage bij, of geeft korting, op basis van de betaalmethode
 die de klant in de checkout kiest. Zonder plugin kan het ook, met een
 paar regels code: WooCommerce heeft daar een
 [[https://woocommerce.github.io/code-reference/classes/WC-Cart.html][eigen functie voor extra kosten]]
-voor.
+voor. Zakelijke en privékaarten lopen meestal via dezelfde
+betaalmethode. Een toeslag die alleen zakelijke kaarten raakt, krijg
+je dus ook op WooCommerce niet met zo'n regel per betaalmethode.
 
 * Niet alleen betaalkosten
 
