@@ -91,14 +91,30 @@ De keuze is dus hoeveel controle je nodig hebt en welk beheer je wilt
 laten regelen. Hoe dat uitpakt in tijd en geld, lees je in
 [[https://webwinkelverhuis.nl/blog/woocommerce-vs-shopify-welke-kies-je-na-mijnwebwinkel.html][WooCommerce vs Shopify]].
 
-Shopify Plus geeft meer mogelijkheden om de checkout met apps uit te
-breiden, vanaf 2.100 euro per maand. Ook daar werk je binnen de
-mogelijkheden van Shopify. Controleer per wens of Plus die echt
-oplost; het is geen vrije toegang tot de checkoutcode.
+* Eén aanpassing hoeft geen enterprise-abonnement te betekenen
+
+Shopify verwijst voor meer vrijheid in de checkout naar Plus, vanaf
+[[https://www.shopify.com/nl/prijzen][2.100 euro per maand]].
+Dat is 25.200 euro per jaar, nog vóór apps, betaalkosten en het werk
+aan je winkel. Voor een kleine winkel is dat een flinke vaste last,
+naast bijvoorbeeld huur en personeel. Als je één specifieke
+aanpassing nodig hebt, staat zo'n abonnement al snel niet in
+verhouding tot je vraag. Bovendien moet die aanpassing ook op Plus
+nog binnen de mogelijkheden van Shopify passen.
+
+Met WooCommerce kunnen we die aanpassing bouwen zonder dat je daarvoor
+een enterprise-abonnement nodig hebt. Hosting, onderhoud en het
+bouwwerk kosten ook geld. Maar die kosten kunnen we begroten op basis
+van wat jouw winkel nodig heeft. Zo kun je afwegen of de aanpassing
+je dat waard is.
 
 * Hoe wij het aanpakken
 
 We verhuizen naar Shopify en naar WooCommerce, voor dezelfde prijs.
+Zit je al op Shopify en heb je aanpassingen nodig waarvoor je naar
+Plus zou moeten? We helpen je ook verhuizen van Shopify naar
+WooCommerce en bouwen daar de functionaliteit die je nodig hebt.
+
 Zet de werkwijzen en aanpassingen die je winkel nodig heeft op je
 wensenlijst. Dan kijken we vóór de offerte welk platform daarbij
 past en bespreken we hoe het onderhoud wordt geregeld.
