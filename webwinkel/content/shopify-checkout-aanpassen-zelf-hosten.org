@@ -33,27 +33,19 @@ zien waarom dat belangrijk kan zijn.
 
 * Op Shopify zit de checkout grotendeels op slot
 
-Shopify biedt instellingen voor de checkout, maar je kunt de code
-ervan niet vrij aanpassen. Op de gewone abonnementen kun je de
-pagina's waar de klant zijn gegevens invult, een verzendmethode kiest
-en betaalt niet met checkout-appblokken uitbreiden. Shopify schrijft zelf dat apps die
-deze pagina's aanpassen "available only to Shopify Plus" zijn
+Stel dat je bij creditcardbetalingen 3% wilt rekenen aan zakelijke
+klanten en een vast bedrag van 3 euro aan particuliere klanten.
+Zo'n eigen rekenregel kun je op de gewone Shopify-abonnementen niet
+in de checkout laten bouwen. Je kunt wel wat instellen, maar Shopify
+bepaalt welke aanpassingen mogelijk zijn
 ([[https://help.shopify.com/en/manual/checkout-settings/checkout-customization][Shopify Help Center]]).
-Shopify Plus kost
-[[https://www.shopify.com/nl/prijzen][vanaf 2.100 euro per maand]].
 
-Wat wel op elk abonnement kan:
-
-- apps op de bedankpagina en op de pagina met de bestelstatus
-- apps die betaalmethoden hernoemen, verbergen of in een andere
-  volgorde zetten
-
-Een eigen invoerveld in de checkout, bijvoorbeeld voor een gewenste
-leverdatum, valt buiten die mogelijkheden op de gewone abonnementen.
-Je kunt zo'n vraag wel vóór de checkout stellen, in de winkelwagen.
-WooCommerce biedt juist een
-[[https://developer.woocommerce.com/docs/block-development/extensible-blocks/cart-and-checkout-blocks/additional-checkout-fields/][API voor extra velden in de checkout]].
-Je kunt de vraag dus laten stellen op de plek waar je hem nodig hebt.
+Met WooCommerce kun je de checkoutcode wel laten aanpassen, ook voor
+een eigen rekenregel op basis van de klant en de gekozen betaalmethode.
+Of je die toeslag mág rekenen, is een aparte vraag: dat hangt onder
+meer af van het type kaart, niet alleen van wie de klant is.
+Voor gewone Visa- en Mastercard-consumentenkaarten mag het niet.
+Die wettelijke grens geldt op beide platforms.
 
 * Een voorbeeld uit onze eigen praktijk
 
