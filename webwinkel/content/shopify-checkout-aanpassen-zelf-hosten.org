@@ -1,0 +1,154 @@
+#+TITLE: Wanneer WooCommerce een beter alternatief is voor Shopify
+#+SLUG: shopify-checkout-aanpassen-wanneer-zelf-hosten-loont
+#+DATE: 2026-12-01
+#+CATEGORY: migratie
+#+TAGS: shopify, woocommerce, checkout, zelf hosten
+#+SUMMARY: Met WooCommerce op eigen hosting bepaal je zelf hoe je winkel werkt. De checkout laat zien wanneer die vrijheid meer waard is dan het gemak van Shopify.
+
+Shopify neemt je veel technisch werk uit handen. Daar staat tegenover
+dat Shopify bepaalt welke onderdelen van je winkel je kunt aanpassen.
+Past jouw werkwijze niet binnen die grenzen, dan kan WooCommerce op
+eigen hosting een betere keuze zijn.
+
+WooCommerce is open source: je hebt toegang tot de broncode van je
+winkel. Je kunt de checkout, bestelregels en koppelingen laten
+aanpassen aan jouw bedrijf. Je hoeft daarvoor niet zelf te kunnen
+programmeren. Wel moet je regelen wie de aanpassingen maakt en
+onderhoudt.
+
+* Zelf bepalen hoe je winkel werkt
+
+Misschien moeten klanten tijdens het afrekenen een leverdatum opgeven.
+Of heb je eigen bestelregels voor zakelijke klanten, of een koppeling
+met software die speciaal voor jouw bedrijf is gebouwd. Op Shopify
+ben je afhankelijk van de mogelijkheden die het platform beschikbaar
+stelt. Een app kan veel oplossen, maar kan niet zomaar buiten die
+grenzen werken.
+
+Met WooCommerce kun je de winkelsoftware zelf veranderen. Die vrijheid
+betekent niet dat iedere wens eenvoudig of goedkoop is. Ook blijven
+de regels van betaalproviders en de wet gelden. Het verschil is dat
+je de code van je eigen winkel in handen hebt. De checkout laat goed
+zien waarom dat belangrijk kan zijn.
+
+* Op Shopify zit de checkout grotendeels op slot
+
+Stel dat je bij creditcardbetalingen 3% wilt rekenen aan zakelijke
+klanten en een vast bedrag van 3 euro aan particuliere klanten.
+Zo'n eigen rekenregel kun je op de gewone Shopify-abonnementen niet
+in de checkout laten bouwen. Je kunt wel wat instellen, maar Shopify
+bepaalt welke aanpassingen mogelijk zijn
+([[https://help.shopify.com/en/manual/checkout-settings/checkout-customization][Shopify Help Center]]).
+
+Met WooCommerce kun je de checkoutcode wel laten aanpassen, ook voor
+een eigen rekenregel op basis van de klant en de gekozen betaalmethode.
+
+* Een voorbeeld uit onze eigen praktijk
+
+Dit najaar verhuisden we een groothandel naar Shopify Basic. De
+winkelier wilde betaalkosten rekenen: automatisch een bedrag erbij
+zodra de klant in de checkout een bepaalde betaalmethode kiest. We
+namen het op in de offerte.
+
+Dat hadden we vooraf beter moeten uitzoeken. Op Basic konden we dit
+niet in de checkout bouwen. De app die we probeerden, vroeg in de
+winkelwagen om toestemming voor de toeslag. De klant kon weigeren en
+toch afrekenen. Dat voldeed niet aan de wens. De winkelier liet het
+vallen en wij haalden de post van de rekening.
+
+In WooCommerce kun je een toeslag of korting direct laten berekenen
+zodra de klant een betaalmethode kiest. Daar zijn bestaande
+[[https://wordpress.org/plugins/checkout-fees-for-woocommerce/][plugins voor]].
+Past zo'n plugin niet bij jouw rekenregels, dan kunnen we die zelf
+bouwen. Je betaalprovider en checkout bepalen wat daarvoor nodig is.
+
+#+BEGIN_EXPORT html
+<details><summary>Voor de techneuten: kan het niet met Shopify Functions?</summary><p>De <a href="https://shopify.dev/docs/api/functions/reference/payment-customization">Payment Customization API</a> kan betaalmethoden hernoemen, verbergen of verplaatsen, maar geen kostenregel toevoegen. Dat Shopify Functions beschikbaar zijn, betekent dus niet dat deze specifieke aanpassing ermee kan.</p></details>
+#+END_EXPORT
+
+* Wanneer zelf hosten loont
+
+Zelf hosten loont als twee dingen samenkomen:
+
+- je hebt aanpassingen nodig die het platform niet toestaat, zoals in
+  de checkout
+- jij, of iemand die je vertrouwt, kan die aanpassingen maken en
+  bijhouden
+
+Dat onderhoud kun je zelf organiseren of uitbesteden. Wij bieden ook
+onderhoudscontracten voor zelfgehoste winkels. Je hoeft dus geen
+ontwikkelaar te worden om van die vrijheid gebruik te maken.
+Spreek af wie updates van WordPress en plugins, back-ups, beveiliging
+en de PHP-versie bij de hoster bijhoudt.
+
+Shopify verzorgt de hosting en de beveiligingsupdates van het platform.
+Dat scheelt werk, maar neemt niet alle technische afhankelijkheden
+weg. Zo hebben we bij een Shopify-winkel meegemaakt dat een probleem
+bij DHL het maken van verzendlabels tijdelijk blokkeerde. Ook op
+Shopify kunnen apps en externe diensten je dagelijkse werk verstoren.
+
+De keuze is dus hoeveel controle je nodig hebt en welk beheer je wilt
+laten regelen. Hoe dat uitpakt in tijd en geld, lees je in
+[[https://webwinkelverhuis.nl/blog/woocommerce-vs-shopify-welke-kies-je-na-mijnwebwinkel.html][WooCommerce vs Shopify]].
+
+* Eén aanpassing hoeft geen enterprise-abonnement te betekenen
+
+Shopify verwijst voor meer vrijheid in de checkout naar Plus, vanaf
+[[https://www.shopify.com/nl/prijzen][2.100 euro per maand]].
+Dat is 25.200 euro per jaar, nog vóór apps, betaalkosten en het werk
+aan je winkel. Voor een kleine winkel is dat een flinke vaste last,
+naast bijvoorbeeld huur en personeel. Als je één specifieke
+aanpassing nodig hebt, staat zo'n abonnement al snel niet in
+verhouding tot je vraag. Bovendien moet die aanpassing ook op Plus
+nog binnen de mogelijkheden van Shopify passen.
+
+Met WooCommerce kunnen we die aanpassing bouwen zonder dat je daarvoor
+een enterprise-abonnement nodig hebt. Hosting, onderhoud en het
+bouwwerk kosten ook geld. Maar die kosten kunnen we begroten op basis
+van wat jouw winkel nodig heeft. Zo kun je afwegen of de aanpassing
+je dat waard is.
+
+* Hoe wij het aanpakken
+
+We verhuizen naar Shopify en naar WooCommerce, voor dezelfde prijs.
+Zit je al op Shopify en heb je aanpassingen nodig waarvoor je naar
+Plus zou moeten? We helpen je ook verhuizen van Shopify naar
+WooCommerce en bouwen daar de functionaliteit die je nodig hebt.
+
+Zet de werkwijzen en aanpassingen die je winkel nodig heeft op je
+wensenlijst. Dan kijken we vóór de offerte welk platform daarbij
+past en bespreken we hoe het onderhoud wordt geregeld.
+
+* Veelgestelde vragen
+
+** Kan ik de checkout op Shopify aanpassen?
+
+Ja, binnen de instellingen en mogelijkheden die Shopify biedt.
+Checkout-appblokken in de stappen voor gegevens, verzending en
+betaling vereisen Shopify Plus, vanaf 2.100 euro per maand. Ook op
+Plus kun je de checkoutcode niet vrij aanpassen.
+
+** Kan ik op Shopify betaalkosten per betaalmethode rekenen?
+
+De Payment Customization API kan betaalmethoden hernoemen, verbergen
+of verplaatsen, maar geen toeslag toevoegen. De winkelwagen-app die
+wij probeerden, liet de klant de toeslag weigeren. Dat was geen
+oplossing voor een verplichte toeslag per betaalmethode.
+
+** Is WooCommerce dan altijd beter?
+
+Nee. WooCommerce geeft je controle over de winkelsoftware, maar het
+onderhoud moet je zelf organiseren of uitbesteden. Passen je wensen
+binnen Shopify, dan kan het beheer door Shopify juist aantrekkelijk
+zijn. Op beide platforms blijf je afhankelijk van externe diensten.
+
+** Verhuizen jullie ook naar WooCommerce?
+
+Ja, voor dezelfde prijs als naar Shopify. We bieden ook
+onderhoudscontracten voor zelfgehoste winkels.
+
+#+BEGIN_EXPORT html
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kan ik de checkout op Shopify aanpassen?","acceptedAnswer":{"@type":"Answer","text":"Ja, binnen de instellingen en mogelijkheden die Shopify biedt. Checkout-appblokken in de stappen voor gegevens, verzending en betaling vereisen Shopify Plus, vanaf 2.100 euro per maand. Ook op Plus kun je de checkoutcode niet vrij aanpassen."}},{"@type":"Question","name":"Kan ik op Shopify betaalkosten per betaalmethode rekenen?","acceptedAnswer":{"@type":"Answer","text":"De Payment Customization API kan betaalmethoden hernoemen, verbergen of verplaatsen, maar geen toeslag toevoegen. De winkelwagen-app die wij probeerden, liet de klant de toeslag weigeren. Dat was geen oplossing voor een verplichte toeslag per betaalmethode."}},{"@type":"Question","name":"Is WooCommerce dan altijd beter?","acceptedAnswer":{"@type":"Answer","text":"Nee. WooCommerce geeft je controle over de winkelsoftware, maar het onderhoud moet je zelf organiseren of uitbesteden. Passen je wensen binnen Shopify, dan kan het beheer door Shopify juist aantrekkelijk zijn. Op beide platforms blijf je afhankelijk van externe diensten."}},{"@type":"Question","name":"Verhuizen jullie ook naar WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"Ja, voor dezelfde prijs als naar Shopify. We bieden ook onderhoudscontracten voor zelfgehoste winkels."}}]}
+</script>
+#+END_EXPORT
