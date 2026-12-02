@@ -42,10 +42,6 @@ bepaalt welke aanpassingen mogelijk zijn
 
 Met WooCommerce kun je de checkoutcode wel laten aanpassen, ook voor
 een eigen rekenregel op basis van de klant en de gekozen betaalmethode.
-Of je die toeslag mág rekenen, is een aparte vraag: dat hangt onder
-meer af van het type kaart, niet alleen van wie de klant is.
-Voor gewone Visa- en Mastercard-consumentenkaarten mag het niet.
-Die wettelijke grens geldt op beide platforms.
 
 * Een voorbeeld uit onze eigen praktijk
 
@@ -60,20 +56,11 @@ winkelwagen om toestemming voor de toeslag. De klant kon weigeren en
 toch afrekenen. Dat voldeed niet aan de wens. De winkelier liet het
 vallen en wij haalden de post van de rekening.
 
-Een deel van die wens had overigens op geen enkel platform gemogen.
-Volgens de
-[[https://www.acm.nl/nl/concurrentie-en-marktwerking/concurreren-en-samenwerken/concurrentie-het-betalingsverkeer/betaalmogelijkheden-en-betaalkosten-winkels][ACM]]
-mag je onder meer geen toeslag rekenen voor gewone Visa- en
-Mastercard-consumentenkaarten. Voor bijvoorbeeld PayPal mag dat wel,
-tot de werkelijke kosten. Controleer dus ook of je wens is toegestaan:
-een andere winkelsoftware verandert die regels niet.
-
-Voor een betaalmethode waar een toeslag wel mag, zoals PayPal, of als
-je juist korting wilt geven, biedt WooCommerce wel mogelijkheden.
-Bijvoorbeeld met de plugin
-[[https://wordpress.org/plugins/checkout-fees-for-woocommerce/][Payment Gateway Based Fees and Discounts for WooCommerce]],
-die kosten of korting berekent op basis van de gekozen betaalmethode.
-Welke oplossing past, hangt af van de betaalprovider en je checkout.
+In WooCommerce kun je een toeslag of korting direct laten berekenen
+zodra de klant een betaalmethode kiest. Daar zijn bestaande
+[[https://wordpress.org/plugins/checkout-fees-for-woocommerce/][plugins voor]].
+Past zo'n plugin niet bij jouw rekenregels, dan kunnen we die zelf
+bouwen. Je betaalprovider en checkout bepalen wat daarvoor nodig is.
 
 #+BEGIN_EXPORT html
 <details><summary>Voor de techneuten: kan het niet met Shopify Functions?</summary><p>De <a href="https://shopify.dev/docs/api/functions/reference/payment-customization">Payment Customization API</a> kan betaalmethoden hernoemen, verbergen of verplaatsen, maar geen kostenregel toevoegen. Dat Shopify Functions beschikbaar zijn, betekent dus niet dat deze specifieke aanpassing ermee kan.</p></details>
