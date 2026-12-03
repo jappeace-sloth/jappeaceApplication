@@ -2038,7 +2038,7 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
       H.div ! A.class_ "hero-grid" $ do
         H.div $ do
           H.h1 "Migreren van Magento naar Shopify"
-          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Magento was jarenlang een prima keuze, maar Magento 1 krijgt sinds juni 2020 geen beveiligingsupdates meer, en ook een Magento 2-shop vraagt elke maand hosting, patches en bureau-uren. Wij verhuizen je complete shop geautomatiseerd naar Shopify of WooCommerce: zonder dataverlies, zonder SEO-verlies, en je betaalt pas na een succesvolle migratie." :: Text)
+          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Magento was jarenlang een prima keuze, maar Magento 1 krijgt sinds juni 2020 geen offici&euml;le beveiligingsupdates meer, en ook een Magento 2-shop vraagt elke maand hosting, patches en bureau-uren. Wij verhuizen je complete shop geautomatiseerd naar Shopify of WooCommerce: zonder dataverlies, zonder SEO-verlies, en je betaalt pas na een succesvolle migratie." :: Text)
           H.a ! A.href "/scan.html" ! A.class_ "cta-button" $ "Beoordeel mijn webshop"
         H.img ! A.class_ "hero-image"
               ! A.src "/illustratie-ontsnappen.svg"
@@ -2080,10 +2080,17 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
           H.h3 "Voorraad & staffelprijzen"
           H.p "Voorraadbeheer en staffelprijzen (tier prices) worden correct overgezet. Je voorraadniveaus kloppen direct in je nieuwe shop."
 
-    -- Urgentie, zonder druk: de eigen meting vertelt het verhaal.
+    -- Decision: acknowledge Mage One rather than imply migration is mandatory.
+    -- A merchant raised it in outreach; comparing costs and needs preserves
+    -- credibility better than claiming that staying inevitably means falling behind.
     H.section ! A.class_ "about" ! A.id "urgentie" $ do
       H.h2 "Hoe dringend is het echt?"
-      H.p "We gaan je niet opjagen: je shop draait vandaag, en morgen waarschijnlijk ook. Maar Magento 1 krijgt sinds juni 2020 geen beveiligingsupdates meer, en betaalproviders toetsen steeds strenger op PCI-compliance. Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Bij Shopify worden hosting en beveiligingsupdates van het platform voor je geregeld. Dat scheelt technisch onderhoud waar je anders zelf of samen met je bureau voor zorgt."
+      H.p "We gaan je niet opjagen: je shop draait vandaag, en morgen waarschijnlijk ook. Maar Magento 1 krijgt sinds juni 2020 geen offici\235le beveiligingsupdates meer, en betaalproviders toetsen steeds strenger op PCI-compliance."
+      H.p $ do
+        "Op Magento 1 blijven kan ook. "
+        H.a ! A.href "https://mage-one.com/" $ "Mage One"
+        " levert met een jaarcontract, geprijsd naar je omzet, beveiligingspatches en aanpassingen voor nieuwere serversoftware, zodat je shop veilig kan blijven draaien. Zulke patches richten zich op beveiliging en technische compatibiliteit. Of overstappen loont, hangt af van je onderhoudskosten en wat je met je shop wilt kunnen. Shopify neemt hosting en platformupdates uit handen, maar apps en maatwerk kunnen extra kosten meebrengen. We vergelijken die kosten met je huidige situatie, zodat je weet of een migratie iets oplevert."
+      H.p "Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Bij Shopify worden hosting en beveiligingsupdates van het platform voor je geregeld. Dat scheelt technisch onderhoud waar je anders zelf of samen met je bureau voor zorgt."
       H.p $ do
         "Wil je weten waar jouw shop staat? "
         H.a ! A.href "/scan.html" $ "Laat hem gratis doormeten"
@@ -2168,7 +2175,7 @@ magentoFaq =
   , ( "Kunnen jullie ook naar Shopify Plus migreren?"
     , faqAnswerText "Ja. Voor grotere webshops en B2B is Shopify Plus een logische bestemming, en voor ons programma maakt het geen verschil: dezelfde geautomatiseerde migratie, dezelfde controles. We adviseren je vooraf of Plus voor jouw omvang de moeite waard is, of dat een gewoon Shopify-abonnement volstaat." )
   , ( "Is mijn Magento 1-shop nog veilig?"
-    , faqAnswerText "Dat kunnen we van buitenaf niet beoordelen. Wat we wel weten: sinds juni 2020 zijn er geen offici\235le beveiligingsupdates meer, dus elke sindsdien gevonden kwetsbaarheid blijft open, tenzij je een fork zoals OpenMage of betaalde patches draait. Onze rol is niet je bang maken maar je een uitweg geven die geen maanden en geen tienduizenden euro's kost." )
+    , faqAnswerText "Dat kunnen we van buitenaf niet beoordelen. Wat we wel weten: sinds juni 2020 zijn er geen offici\235le beveiligingsupdates meer, dus elke sindsdien gevonden kwetsbaarheid blijft open, tenzij je betaalde patches van Mage One of de gratis fork OpenMage draait. Onze rol is niet je bang maken maar je een uitweg geven die geen maanden en geen tienduizenden euro's kost." )
   ]
 
 -- =============================================================================
