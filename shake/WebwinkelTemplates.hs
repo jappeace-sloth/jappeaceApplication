@@ -2092,7 +2092,7 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
       H.p $ do
         "Op Magento 1 blijven kan ook. "
         H.a ! A.href "https://mage-one.com/" $ "Mage One"
-        " levert tegen een maandbedrag, afhankelijk van je omzet, beveiligingspatches en aanpassingen voor nieuwere serversoftware, zodat je shop veilig kan blijven draaien. Zulke patches houden je shop bij, maar bouwen hem niet verder uit. Op Shopify komen nieuwe functies vanzelf mee in het abonnement. Met alleen patches laat je ze zelf bouwen of mis je ze, dus je raakt langzaam achterop."
+        " levert met een jaarcontract, geprijsd naar je omzet, beveiligingspatches en aanpassingen voor nieuwere serversoftware, zodat je shop veilig kan blijven draaien. Zulke patches houden je shop bij, maar bouwen hem niet verder uit. Op Shopify komen nieuwe functies vanzelf mee in het abonnement. Met alleen patches laat je ze zelf bouwen of mis je ze, dus je raakt langzaam achterop."
       H.p "Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Bij Shopify worden hosting en beveiligingsupdates van het platform voor je geregeld. Dat scheelt technisch onderhoud waar je anders zelf of samen met je bureau voor zorgt."
       H.p $ do
         "Wil je weten waar jouw shop staat? "
