@@ -2080,19 +2080,16 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
           H.h3 "Voorraad & staffelprijzen"
           H.p "Voorraadbeheer en staffelprijzen (tier prices) worden correct overgezet. Je voorraadniveaus kloppen direct in je nieuwe shop."
 
-    -- Decision: name Mage One as the way to stay on Magento 1 (Jappie,
-    -- 3 Dec 2026, after a merchant answered our outreach with it).
-    -- Owners who know it read silence as hiding it. The case for
-    -- moving is that patches keep Magento 1 safe but do not develop it:
-    -- Mage One "focusses on security and future server upgrades" (its FAQ).
-    -- That says nothing about OpenMage, which still ships features.
+    -- Decision: acknowledge Mage One rather than imply migration is mandatory.
+    -- A merchant raised it in outreach; comparing costs and needs preserves
+    -- credibility better than claiming that staying inevitably means falling behind.
     H.section ! A.class_ "about" ! A.id "urgentie" $ do
       H.h2 "Hoe dringend is het echt?"
       H.p "We gaan je niet opjagen: je shop draait vandaag, en morgen waarschijnlijk ook. Maar Magento 1 krijgt sinds juni 2020 geen offici\235le beveiligingsupdates meer, en betaalproviders toetsen steeds strenger op PCI-compliance."
       H.p $ do
         "Op Magento 1 blijven kan ook. "
         H.a ! A.href "https://mage-one.com/" $ "Mage One"
-        " levert met een jaarcontract, geprijsd naar je omzet, beveiligingspatches en aanpassingen voor nieuwere serversoftware, zodat je shop veilig kan blijven draaien. Zulke patches houden je shop bij, maar bouwen hem niet verder uit. Op Shopify komen nieuwe functies vanzelf mee in het abonnement. Met alleen patches laat je ze zelf bouwen of mis je ze, dus je raakt langzaam achterop."
+        " levert met een jaarcontract, geprijsd naar je omzet, beveiligingspatches en aanpassingen voor nieuwere serversoftware, zodat je shop veilig kan blijven draaien. Zulke patches richten zich op beveiliging en technische compatibiliteit. Of overstappen loont, hangt af van je onderhoudskosten en wat je met je shop wilt kunnen. Shopify neemt hosting en platformupdates uit handen, maar apps en maatwerk kunnen extra kosten meebrengen. We vergelijken die kosten met je huidige situatie, zodat je weet of een migratie iets oplevert."
       H.p "Draai je Magento 2, dan is er geen haast, wel een som: hosting, patches en bureau-uren, elke maand opnieuw, tegenover een vast Shopify-abonnement. Bij Shopify worden hosting en beveiligingsupdates van het platform voor je geregeld. Dat scheelt technisch onderhoud waar je anders zelf of samen met je bureau voor zorgt."
       H.p $ do
         "Wil je weten waar jouw shop staat? "
