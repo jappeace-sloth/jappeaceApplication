@@ -134,7 +134,7 @@ inbegrepenProducten =
 -- 4 dec 2026 (besluit Jappie, "a bit more competitive") daalt het tarief
 -- na 20.000 naar 5 cent en na 40.000 naar 1 cent; daarvoor bleef het
 -- onbeperkt 10 cent, wat een Lightspeed-lead met 416.784 vertalingen
--- €42.777 gaf in plaats van nu €7.867. Overwogen: 5 cent vanaf 10.000 en
+-- €41.778 aan producten gaf in plaats van nu €6.868. Overwogen: 5 cent vanaf 10.000 en
 -- 1 cent vanaf 20.000; afgewezen omdat shops tot 20.000 op 10 cent kochten
 -- (Kralenstulpje, 20.371 producten). Zelfde grenzen als de orderhistorie.
 
