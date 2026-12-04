@@ -45,23 +45,23 @@ metProducten producten talen model =
 
 groteCatalogusSuite : Test
 groteCatalogusSuite =
-    describe "PrijsCalculator.isGroteCatalogus (grens 100.000 productvertalingen, vangnet tegen absurde invoer)"
-        [ test "99.999 producten in 1 taal toont gewoon een prijs" <|
+    describe "PrijsCalculator.isGroteCatalogus (grens 500.000 productvertalingen, vangnet tegen absurde invoer)"
+        [ test "499.999 producten in 1 taal toont gewoon een prijs" <|
             \_ ->
-                Expect.equal False (isGroteCatalogus (metProducten 99999 1 initieelModel))
-        , test "100.000 producten in 1 taal raakt het vangnet" <|
+                Expect.equal False (isGroteCatalogus (metProducten 499999 1 initieelModel))
+        , test "500.000 producten in 1 taal raakt het vangnet" <|
             \_ ->
-                Expect.equal True (isGroteCatalogus (metProducten 100000 1 initieelModel))
-        , test "producten maal talen telt mee: 40.000 producten in 3 talen raakt het vangnet" <|
+                Expect.equal True (isGroteCatalogus (metProducten 500000 1 initieelModel))
+        , test "producten maal talen telt mee: 200.000 producten in 3 talen raakt het vangnet" <|
             \_ ->
-                Expect.equal True (isGroteCatalogus (metProducten 40000 3 initieelModel))
-        , test "het oude 50.000-anker toont nu gewoon zijn prijs: 6.099" <|
+                Expect.equal True (isGroteCatalogus (metProducten 200000 3 initieelModel))
+        , test "69.464 producten in 6 talen (416.784 vertalingen) toont een prijs: 999 + 6.867,84 staffel + 5 x 250 = 9.116,84" <|
             \_ ->
                 Expect.all
                     [ \model -> Expect.equal False (isGroteCatalogus model)
-                    , \model -> Expect.equal 609900 (totaalCenten model)
+                    , \model -> Expect.equal 911684 (totaalCenten model)
                     ]
-                    (metProducten 50000 1 initieelModel)
+                    (metProducten 69464 6 initieelModel)
         ]
 
 
@@ -83,6 +83,16 @@ staffelSegmentenSuite =
                     , { van = 501, tot = 1170, tariefCenten = 15 }
                     ]
                     (productStaffelSegmenten 1170)
+        , test "50.000 producten: 10ct tot 20.000, 5ct tot 40.000, daarboven 1ct" <|
+            \_ ->
+                Expect.equal
+                    [ { van = 1, tot = 500, tariefCenten = 20 }
+                    , { van = 501, tot = 1500, tariefCenten = 15 }
+                    , { van = 1501, tot = 20000, tariefCenten = 10 }
+                    , { van = 20001, tot = 40000, tariefCenten = 5 }
+                    , { van = 40001, tot = 50000, tariefCenten = 1 }
+                    ]
+                    (productStaffelSegmenten 50000)
         , test "40 producten: één stap" <|
             \_ ->
                 Expect.equal [ { van = 1, tot = 40, tariefCenten = 20 } ] (productStaffelSegmenten 40)
@@ -205,6 +215,18 @@ suite =
             \_ ->
                 Expect.equal 209900
                     (totaalCenten (metProducten 10000 1 initieelModel))
+        , test "20.000 producten, 1 taal = 3.099 (tot hier geldt nog 10ct)" <|
+            \_ ->
+                Expect.equal 309900
+                    (totaalCenten (metProducten 20000 1 initieelModel))
+        , test "40.000 producten, 1 taal = 4.099 (20.000 om 5ct erbij)" <|
+            \_ ->
+                Expect.equal 409900
+                    (totaalCenten (metProducten 40000 1 initieelModel))
+        , test "50.000 producten, 1 taal = 4.199 (10.000 om 1ct erbij)" <|
+            \_ ->
+                Expect.equal 419900
+                    (totaalCenten (metProducten 50000 1 initieelModel))
         , test "2.400 producten, 3 talen = 2.319 (Panzer-rekenvoorbeeld: 7.200 vertalingen plus 2 x 250 taalconfig)" <|
             \_ ->
                 Expect.equal 231900
