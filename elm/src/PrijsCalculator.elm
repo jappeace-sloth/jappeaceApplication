@@ -43,7 +43,8 @@ De prijslogica is een 1-op-1 kopie van de standaard prijslijst (jappiesoft
 strategy/standaard-prijslijst.org) en de tabel op /prijzen: een vaste basis
 van €999 voor de overhead van elke migratie, daarbovenop elke
 productvertaling (producten maal talen) vanaf de eerste in een aflopende
-staffel per vijfhonderd (€0,20, €0,15, €0,15, €0,10, daarna €0,10), plus
+staffel (€0,20 tot 500, €0,15 tot 1.500, €0,10 tot 20.000, €0,05 tot 40.000
+en daarboven €0,01), plus
 €250 configuratie per extra taal. De modules die met de shop meegroeien
 (klantaccounts, orderhistorie, nieuwsbrief, voorraad) kosten €100 met de
 eerste 1.000 items inbegrepen en daarboven een aflopend tarief per item;
@@ -125,40 +126,29 @@ inbegrepenProducten =
     0
 
 
--- Decision: de productstaffel is degressief (besluit Jappie 1 sep 2026,
--- na plotterenzo.nl en het 50.000-producten-anker van 15 aug): grote
--- catalogi kosten het migratieprogramma nauwelijks extra werk, dus een
--- vlak tarief prijst juist de goedkoopste meerschaal het hardst en
--- jaagt grote shops weg met bedragen die niets met de kostprijs te
--- maken hebben. Sinds 19 sep 2026 telt elke vertaling vanaf de eerste
--- mee, in treden van vijfhonderd: 20, 15, 15, 10 cent en daarna de
--- bodem van 10 cent. Het ijkpunt is de winkelier die het met de hand
--- laat doen (een typist haalt twaalf producten per uur, wat bij de
--- goedkoopste tarieven op zo'n 30 cent per product uitkomt); de
--- eerste trede is daar bewust onder gelegd omdat het productaantal de
--- catalogus meet en niet de omzet (een kleine zaak kan een grote
--- catalogus hebben), het gewicht ligt bij de meegroeiende modules.
--- Alternatief overwogen: een tweede maatwerkgrens op 5.000 euro
--- richtprijs (staat gebouwd op de geparkeerde branch
--- calculator-richtprijs-grens); afgewezen omdat de degressieve staffel
--- die bedragen gewoon eerlijk toonbaar maakt en de bestaande
--- grote-catalogus-grens de echt grote gevallen al naar het gesprek
--- stuurt.
+-- Decision: de productstaffel is degressief, want grote catalogi kosten
+-- het migratieprogramma nauwelijks extra werk en het productaantal meet
+-- de catalogus, niet de omzet; het gewicht ligt bij de meegroeiende
+-- modules. Het ijkpunt voor de eerste treden is de winkelier die het met
+-- de hand laat doen (een typist komt op zo'n 30 cent per product). Sinds
+-- 4 dec 2026 (besluit Jappie, "a bit more competitive") daalt het tarief
+-- na 20.000 naar 5 cent en na 40.000 naar 1 cent; daarvoor bleef het
+-- onbeperkt 10 cent, wat een Lightspeed-lead met 416.784 vertalingen
+-- €41.778 aan producten gaf in plaats van nu €6.868. Overwogen: 5 cent vanaf 10.000 en
+-- 1 cent vanaf 20.000; afgewezen omdat shops tot 20.000 op 10 cent kochten
+-- (Kralenstulpje, 20.371 producten). Zelfde grenzen als de orderhistorie.
 
 
-staffelTredenCenten : List Int
+{-| De treden van de productstaffel als (aantal vertalingen, tarief in
+centen), vanaf de eerste vertaling; daarna geldt 'staffelBodemCenten'. -}
+staffelTredenCenten : List ( Int, Int )
 staffelTredenCenten =
-    [ 20, 15, 15, 10 ]
+    [ ( 500, 20 ), ( 500, 15 ), ( 500, 15 ), ( 18500, 10 ), ( 20000, 5 ) ]
 
 
 staffelBodemCenten : Int
 staffelBodemCenten =
-    10
-
-
-tredeGrootte : Int
-tredeGrootte =
-    500
+    1
 
 
 perTaalConfiguratieCenten : Int
@@ -976,18 +966,15 @@ productVertalingen model =
 
 
 {-| Vanaf dit aantal productvertalingen (producten maal talen) toont de
-rekenhulp een neem-contact-melding in plaats van een richtprijs. De grens
-stond vanaf 15 aug 2026 op 10.000, omdat het toenmalige vlakke tarief daar
-stil bedragen van ruim veertienduizend euro toonde (het
-50.000-producten-anker). Met de degressieve staffel is datzelfde anker
-7.199 euro en gewoon eerlijk toonbaar, dus de grens is per 1 sep 2026
-verruimd naar 100.000 (besluit Jappie): elke realistische shop ziet nu
-direct zijn prijs, en de melding blijft alleen over als vangnet tegen
-absurde of vertikte invoer, waar een kaal bedrag van tienduizenden euro's
-niemand helpt. -}
+rekenhulp een neem-contact-melding in plaats van een richtprijs: een
+vangnet tegen absurde of vertikte invoer. De grens schuift mee met de
+staffel, zodat elke echte shop zijn prijs ziet: 10.000 bij het vlakke
+tarief (15 aug 2026), 100.000 bij de degressieve staffel (1 sep) en
+500.000 sinds de staffel na 40.000 op 1 cent staat (4 dec, besluit
+Jappie). -}
 groteCatalogusGrens : Int
 groteCatalogusGrens =
-    100000
+    500000
 
 
 isGroteCatalogus : Model -> Bool
@@ -1093,8 +1080,7 @@ segmentenCenten segmenten =
     List.sum (List.map segmentCenten segmenten)
 
 
-{-| De productstaffel voor een aantal productvertalingen: treden van
-'tredeGrootte' tegen 'staffelTredenCenten', daarna de bodem, met gelijke
+{-| De productstaffel voor een aantal productvertalingen, met gelijke
 buurtreden samengevoegd. -}
 productStaffelSegmenten : Int -> List StaffelSegment
 productStaffelSegmenten vertalingen =
@@ -1102,7 +1088,7 @@ productStaffelSegmenten vertalingen =
         (segmentenVanTreden
             (inbegrepenProducten + 1)
             (Basics.max 0 (vertalingen - inbegrepenProducten))
-            (List.map (\tarief -> ( tredeGrootte, tarief )) staffelTredenCenten)
+            staffelTredenCenten
             staffelBodemCenten
         )
 

@@ -1064,8 +1064,14 @@ prijzenPage = webwinkelBaseTemplate prijzenMeta $
           H.td "Van 501 tot 1.500"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;0,15 per product" :: Text)
         H.tr $ do
-          H.td "Alles boven de 1.500: hoe groter je catalogus, hoe goedkoper per product"
+          H.td "Van 1.501 tot 20.000"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;0,10 per product" :: Text)
+        H.tr $ do
+          H.td "Van 20.001 tot 40.000"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;0,05 per product" :: Text)
+        H.tr $ do
+          H.td "Alles boven de 40.000: hoe groter je catalogus, hoe goedkoper per product"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;0,01 per product" :: Text)
         H.tr $ do
           H.td "Extra taal: configuratie, per taal"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;250" :: Text)
