@@ -1073,7 +1073,7 @@ prijzenPage = webwinkelBaseTemplate prijzenMeta $
           H.td "Alles boven de 40.000: hoe groter je catalogus, hoe goedkoper per product"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;0,01 per product" :: Text)
         H.tr $ do
-          H.td "Extra taal: configuratie, per taal"
+          H.td "Extra taal op een eigen domein (bijvoorbeeld shop.de): configuratie, per taal"
           H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;250" :: Text)
 
     -- Decision: aparte tabel voor wie de producten al zelf in Shopify

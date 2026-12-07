@@ -43,6 +43,11 @@ metProducten producten talen model =
     }
 
 
+metEigenDomeinTalen : Int -> Model -> Model
+metEigenDomeinTalen talen model =
+    { model | eigenDomeinTalenInvoer = String.fromInt talen }
+
+
 groteCatalogusSuite : Test
 groteCatalogusSuite =
     describe "PrijsCalculator.isGroteCatalogus (grens 500.000 productvertalingen, vangnet tegen absurde invoer)"
@@ -55,11 +60,11 @@ groteCatalogusSuite =
         , test "producten maal talen telt mee: 200.000 producten in 3 talen raakt het vangnet" <|
             \_ ->
                 Expect.equal True (isGroteCatalogus (metProducten 200000 3 initieelModel))
-        , test "69.464 producten in 6 talen (416.784 vertalingen) toont een prijs: 999 + 6.867,84 staffel + 5 x 250 = 9.116,84" <|
+        , test "69.464 producten in 6 talen (416.784 vertalingen) toont een prijs: 999 + 6.867,84 staffel = 7.866,84" <|
             \_ ->
                 Expect.all
                     [ \model -> Expect.equal False (isGroteCatalogus model)
-                    , \model -> Expect.equal 911684 (totaalCenten model)
+                    , \model -> Expect.equal 786684 (totaalCenten model)
                     ]
                     (metProducten 69464 6 initieelModel)
         ]
@@ -227,23 +232,39 @@ suite =
             \_ ->
                 Expect.equal 419900
                     (totaalCenten (metProducten 50000 1 initieelModel))
-        , test "2.400 producten, 3 talen = 2.319 (Panzer-rekenvoorbeeld: 7.200 vertalingen plus 2 x 250 taalconfig)" <|
+        , test "2.400 producten, 3 talen waarvan 2 op een eigen domein = 2.319 (Panzer-rekenvoorbeeld: 7.200 vertalingen plus 2 x 250 taalconfig)" <|
             \_ ->
                 Expect.equal 231900
-                    (totaalCenten (metProducten 2400 3 initieelModel))
-        , test "160 producten, 3 talen: 480 vertalingen om 20ct plus 2 x 250 configuratie = 1.595 (bybjor-regel)" <|
+                    (totaalCenten (metEigenDomeinTalen 2 (metProducten 2400 3 initieelModel)))
+        , test "160 producten, 3 talen zonder eigen domein: 480 vertalingen om 20ct, geen configuratie = 1.095 (bybjor-regel)" <|
             \_ ->
-                Expect.equal 159500
+                Expect.equal 109500
                     (totaalCenten (metProducten 160 3 initieelModel))
-        , test "700 producten, 2 talen: 1.400 vertalingen (100 + 75 + 60) plus 1 x 250 = 1.484" <|
+        , test "700 producten, 2 talen zonder eigen domein: 1.400 vertalingen (100 + 75 + 60) = 1.234" <|
+            \_ ->
+                Expect.equal 123400
+                    (totaalCenten (metProducten 700 2 initieelModel))
+        , test "700 producten, 2 talen waarvan 1 op een eigen domein: 1.234 plus 1 x 250 = 1.484" <|
             \_ ->
                 Expect.equal 148400
-                    (totaalCenten (metProducten 700 2 initieelModel))
+                    (totaalCenten (metEigenDomeinTalen 1 (metProducten 700 2 initieelModel)))
+        , test "meer eigen domeinen dan extra talen telt alleen de extra talen: 2 talen met 5 eigen domeinen = 1.484" <|
+            \_ ->
+                Expect.equal 148400
+                    (totaalCenten (metEigenDomeinTalen 5 (metProducten 700 2 initieelModel)))
+        , test "bij 1 taal kost een ingevuld eigen domein niets: 700 producten = 1.129" <|
+            \_ ->
+                Expect.equal 112900
+                    (totaalCenten (metEigenDomeinTalen 3 (metProducten 700 1 initieelModel)))
+        , test "een negatief aantal eigen domeinen geeft geen korting: 700 producten, 2 talen = 1.234" <|
+            \_ ->
+                Expect.equal 123400
+                    (totaalCenten (metEigenDomeinTalen -2 (metProducten 700 2 initieelModel)))
         , test "Panzer + thema overzetten + domeinverhuizing = 3.318" <|
             \_ ->
                 let
                     model =
-                        metProducten 2400 3 initieelModel
+                        metEigenDomeinTalen 2 (metProducten 2400 3 initieelModel)
                 in
                 Expect.equal 331800
                     (totaalCenten
@@ -365,7 +386,7 @@ suite =
             \_ ->
                 let
                     panzer =
-                        metProducten 2400 3 initieelModel
+                        metEigenDomeinTalen 2 (metProducten 2400 3 initieelModel)
                 in
                 Expect.equal (231900 + 17000)
                     (totaalCenten { panzer | voorraad = True })
