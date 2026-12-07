@@ -45,7 +45,7 @@ van €999 voor de overhead van elke migratie, daarbovenop elke
 productvertaling (producten maal talen) vanaf de eerste in een aflopende
 staffel (€0,20 tot 500, €0,15 tot 1.500, €0,10 tot 20.000, €0,05 tot 40.000
 en daarboven €0,01), plus
-€250 configuratie per extra taal. De modules die met de shop meegroeien
+€250 configuratie per taal op een eigen domein. De modules die met de shop meegroeien
 (klantaccounts, orderhistorie, nieuwsbrief, voorraad) kosten €100 met de
 eerste 1.000 items inbegrepen en daarboven een aflopend tarief per item;
 de bezoeker vult daarvoor een schatting van het aantal in. Spaarpunten
@@ -149,6 +149,13 @@ staffelTredenCenten =
 staffelBodemCenten : Int
 staffelBodemCenten =
     1
+
+
+-- Decision: de €250 taalconfiguratie geldt alleen voor een taal op een
+-- eigen domein (shop.de), niet voor een taal in een submap (shop.nl/de).
+-- Alternatief was de oude regel, €250 voor elke extra taal. Besluit Jappie
+-- 7 dec 2026 bij een offerte: "I don't think he wants each language on
+-- custom domains anyway, that's the 250 config price".
 
 
 perTaalConfiguratieCenten : Int
@@ -385,6 +392,7 @@ type alias Model =
     { weergave : Weergave
     , productenInvoer : String
     , talenInvoer : String
+    , eigenDomeinTalenInvoer : String
     , bron : BronPlatform
     , doel : DoelPlatform
     , thema : ThemaKeuze
@@ -424,6 +432,7 @@ initieelModel =
     { weergave = Eenvoudig
     , productenInvoer = "500"
     , talenInvoer = "1"
+    , eigenDomeinTalenInvoer = "0"
     , bron = BronMijnwebwinkel
     , doel = DoelShopify
     , thema = ThemaStandaard
@@ -500,6 +509,7 @@ type Msg
     = WeergaveGewijzigd Weergave
     | ProductenGewijzigd String
     | TalenGewijzigd String
+    | EigenDomeinTalenGewijzigd String
     | BronGewijzigd String
     | DoelGewijzigd String
     | ThemaGewijzigd String
@@ -765,6 +775,9 @@ update msg model =
         TalenGewijzigd waarde ->
             meldGroteCatalogus (markeerInvoer { model | talenInvoer = waarde })
 
+        EigenDomeinTalenGewijzigd waarde ->
+            markeerInvoer { model | eigenDomeinTalenInvoer = waarde }
+
         BronGewijzigd waarde ->
             markeerInvoer { model | bron = leesBron waarde }
 
@@ -949,6 +962,13 @@ extraTalen model =
     aantalTalen model - 1
 
 
+{-| Het aantal talen op een eigen domein, begrensd op het aantal extra talen:
+de eerste taal staat op het hoofddomein en zit in de basisprijs. -}
+talenOpEigenDomein : Model -> Int
+talenOpEigenDomein model =
+    Basics.min (extraTalen model) (leesGetal model.eigenDomeinTalenInvoer)
+
+
 -- Decision: productvertalingen tellen samen tegen de inbegrepen
 -- producten van de basismigratie (besluit Jappie 2026-08-08, n.a.v. de
 -- bybjor-offerte, destijds met 1.000 inbegrepen; sinds 4 sep 2026 zijn
@@ -1106,9 +1126,9 @@ itemStaffelSegmenten staffel aantal =
         )
 
 
-extraTaalConfiguratieCenten : Model -> Int
-extraTaalConfiguratieCenten model =
-    extraTalen model * perTaalConfiguratieCenten
+eigenDomeinConfiguratieCenten : Model -> Int
+eigenDomeinConfiguratieCenten model =
+    talenOpEigenDomein model * perTaalConfiguratieCenten
 
 
 themaCenten : Model -> Int
@@ -1308,7 +1328,7 @@ afrondingCenten model =
 totaalCenten : Model -> Int
 totaalCenten model =
     basisEnProductenCenten model
-        + extraTaalConfiguratieCenten model
+        + eigenDomeinConfiguratieCenten model
         + themaCenten model
         + indienAan model.klantaccounts (klantaccountsCenten model)
         + indienAan (spaarpuntenGekozen model) (spaarpuntenCenten model)
@@ -1376,6 +1396,19 @@ getalVeld veldLabel waarde tekstNaVeld naarBericht =
             []
         , span [ Attr.class "calc-hint" ] [ text tekstNaVeld ]
         ]
+
+
+{-| De vraag naar talen op een eigen domein, alleen zichtbaar bij meer dan
+één taal. De eigen wrapper geeft hetzelfde wit als het talenveld erboven. -}
+eigenDomeinTalenVeld : Model -> List (Html Msg)
+eigenDomeinTalenVeld model =
+    if extraTalen model > 0 then
+        [ div [ Attr.class "calc-taalveld" ]
+            [ getalVeld "Hoeveel van die talen krijgen een eigen domein?" model.eigenDomeinTalenInvoer "Bijvoorbeeld shop.de naast shop.nl. \u{20AC}250 per taal op een eigen domein" EigenDomeinTalenGewijzigd ]
+        ]
+
+    else
+        []
 
 
 isLeeg : String -> Bool
@@ -1670,9 +1703,9 @@ prijsRegels : Model -> List PrijsRegel
 prijsRegels model =
     basisEnProductRegels model
         ++ optioneleRegel
-            (extraTalen model > 0)
-            (aantalLabel (extraTalen model) "extra taal: configuratie \u{00D7} \u{20AC}250" "extra talen: configuratie \u{00D7} \u{20AC}250")
-            (extraTaalConfiguratieCenten model)
+            (talenOpEigenDomein model > 0)
+            (aantalLabel (talenOpEigenDomein model) "taal op een eigen domein: configuratie \u{00D7} \u{20AC}250" "talen op een eigen domein: configuratie \u{00D7} \u{20AC}250")
+            (eigenDomeinConfiguratieCenten model)
         ++ themaRegels model
         ++ moduleRegels model.klantaccounts "Klantaccounts meenemen" "accounts" klantaccountsStaffel (aantalKlantaccounts model)
         ++ spaarpuntenRegels model
@@ -1939,6 +1972,7 @@ uitgebreideVelden model =
                        , div [ Attr.class "calc-taalveld" ]
                             [ getalVeld "In hoeveel talen staat je webshop?" model.talenInvoer "1 taal zit in de basisprijs" TalenGewijzigd ]
                        ]
+                    ++ eigenDomeinTalenVeld model
            , details [ Attr.class "calc-check-group" ] <|
                 [ summary [ Attr.class "calc-label" ] [ text "Extra diensten en koppelingen" ] ]
                     ++ domeinEmailVelden model
@@ -2130,6 +2164,15 @@ groteCatalogusPaneel model =
     ]
 
 
+eigenDomeinToevoeging : Model -> String
+eigenDomeinToevoeging model =
+    if talenOpEigenDomein model > 0 then
+        " (waarvan " ++ String.fromInt (talenOpEigenDomein model) ++ " op een eigen domein)"
+
+    else
+        ""
+
+
 {-| Berichttekst voor de grote-catalogus-route, met de al ingevulde
 aantallen en platforms zodat het gesprek meteen ergens over gaat. -}
 groteCatalogusBericht : Model -> String
@@ -2137,7 +2180,7 @@ groteCatalogusBericht model =
     String.join "\n"
         [ "Grote catalogus (rekenhulp-melding):"
         , ""
-        , "Mijn webshop heeft ongeveer " ++ String.fromInt (aantalProducten model) ++ " producten in " ++ String.fromInt (aantalTalen model) ++ " taal/talen."
+        , "Mijn webshop heeft ongeveer " ++ String.fromInt (aantalProducten model) ++ " producten in " ++ String.fromInt (aantalTalen model) ++ " taal/talen" ++ eigenDomeinToevoeging model ++ "."
         , "Huidig platform: " ++ bronOmschrijving model.bron
         , "Gewenst platform: " ++ doelOmschrijving model.doel
         , ""
@@ -2283,7 +2326,7 @@ offerteBody model =
          , "Naam: " ++ model.naam
          , "Webshop: " ++ model.webshopDomein
          , "Aantal producten: " ++ String.fromInt (aantalProducten model)
-         , "Aantal talen: " ++ String.fromInt (aantalTalen model)
+         , "Aantal talen: " ++ String.fromInt (aantalTalen model) ++ eigenDomeinToevoeging model
          , "Huidig platform: " ++ bronOmschrijving model.bron
          , "Gewenst platform: " ++ doelOmschrijving model.doel
          , "Producten al zelf in Shopify gezet: " ++ jaNee (zelfImportActief model)
