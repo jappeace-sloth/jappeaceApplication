@@ -16,10 +16,13 @@ import PrijsCalculator
         , Msg(..)
         , ThemaKeuze(..)
         , Weergave(..)
+        , doelKeuzes
+        , doelNaarWaarde
         , getoondeKeuzes
         , heeftProductExport
         , initieelModel
         , isGroteCatalogus
+        , leesDoel
         , leesQuery
         , itemStaffelSegmenten
         , meerPuntenDanAccounts
@@ -402,12 +405,16 @@ suite =
             \_ ->
                 Expect.equal DoelWeetNiet
                     (Tuple.first (update (DoelGewijzigd "weetniet") initieelModel)).doel
+        , test "elke doelkeuze uit de dropdown komt als zichzelf terug" <|
+            \_ ->
+                Expect.equal (List.map Tuple.first doelKeuzes)
+                    (List.map (Tuple.first >> leesDoel >> doelNaarWaarde) doelKeuzes)
         , test "doelplatform beinvloedt de prijs niet, ook 'weet ik nog niet' niet" <|
             \_ ->
-                Expect.equal (List.repeat 4 109900)
+                Expect.equal (List.repeat 5 109900)
                     (List.map
                         (\doel -> totaalCenten { initieelModel | doel = doel })
-                        [ DoelShopify, DoelWoocommerce, DoelAnders, DoelWeetNiet ]
+                        [ DoelShopify, DoelLightspeed, DoelWoocommerce, DoelAnders, DoelWeetNiet ]
                     )
         ]
 

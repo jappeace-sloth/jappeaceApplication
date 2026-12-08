@@ -1,0 +1,53 @@
+#+TITLE: Naar Lightspeed verhuizen? Als het bij je winkel past
+#+SLUG: ook-naar-lightspeed-verhuizen
+#+DATE: 2026-12-08
+#+CATEGORY: migratie
+#+TAGS: lightspeed, shopify, woocommerce, platformkeuze
+#+SUMMARY: Een sterke kassa kan zwaarder wegen dan een uitgebreide webshop. Wanneer Lightspeed past, waar je op moet letten en wat de verhuizing kost.
+
+Komt de meeste omzet uit je fysieke winkel? Dan is een goede kassa
+misschien belangrijker dan een uitgebreide webshop. Lightspeed kan dan
+passen, zeker bij meerdere kassa's of vestigingen.
+
+We bekijken je assortiment, koppelingen en dagelijkse werk. Past
+Lightspeed bij je winkel, dan regelen we de verhuizing.
+
+* Wanneer Lightspeed loont
+
+- Je fysieke winkel staat voorop en je wilt kassa en webshop samen beheren.
+- Je personeel kent Lightspeed al. Dat scheelt inwerken.
+- Je wilt je eigen betaalprovider houden: E-Series rekent daarvoor geen
+  extra transactietoeslag, Shopify wel.
+
+* Let op welk Lightspeed je kiest
+
+Lightspeed heeft twee webshopsystemen: C-Series (voorheen SEOshop) en
+E-Series (Ecwid). C-Series krijgt alleen nog onderhoud. Een officiële
+overstap naar E-Series is in Nederland niet beschikbaar.
+
+Ook de cataloguslimiet telt mee. In september 2026 kostte het kleinste
+C-Series-pakket 78 euro per maand voor 250 varianten. Shopify had voor
+dat bedrag geen productlimiet. Bekijk de
+[[https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html][volledige vergelijking]].
+
+* Welk platform past bij jou?
+
+Shopify past bij wie minder technisch beheer wil. WooCommerce geeft
+meer vrijheid, maar vraagt onderhoud. Lightspeed is het bekijken waard
+als de kassa het hart van je zaak is.
+
+De doorslag zit vaak in één eis. Een groothandel wilde een toeslag per
+betaalmethode. Zijn Shopify-abonnement liet dat niet toe; WooCommerce
+wel. Lees
+[[https://webwinkelverhuis.nl/blog/shopify-checkout-aanpassen-wanneer-zelf-hosten-loont.html][wanneer WooCommerce een beter alternatief is]].
+
+* Dezelfde prijs, meer bouwtijd
+
+Een verhuizing naar Lightspeed kost hetzelfde als naar Shopify of
+WooCommerce. De Lightspeed-uitvoer van ons migratieprogramma bouwen we
+voor de eerste klant, zonder meerprijs. Dat vraagt extra tijd; je krijgt
+de planning voordat je akkoord gaat met de offerte.
+
+Weten wat bij jouw winkel past?
+[[https://meet.webwinkelverhuis.nl][Plan een gratis gesprek]] of
+[[https://webwinkelverhuis.nl/prijzen.html?doel=lightspeed#rekenhulp][bereken je prijs]].

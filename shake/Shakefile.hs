@@ -44,6 +44,7 @@ import Feed (generateAtomFeed)
 import Metadata (parseMarkdownMeta, parseOrgMeta, parseDateField, parseTags, isDraft, resolveSlug)
 import NieuwsbriefAangemeldPagina (nieuwsbriefAangemeldPagina)
 import OndersteuningPage (ondersteuningPage)
+import WoocommerceMigratiePagina (woocommerceMigrationPage)
 import PenguinTemplates (WebwinkelverhuisUrl(..), penguinIndexPage, penguinIndexPageNl, penguinWordpressPage, penguinWordpressPageNl, penguinBlogIndexPage, penguinArticlePage)
 import PageChrome (WebwinkelSchedulingLinkFout(..), webwinkelSchedulingLinkFout)
 import WebwinkelTemplates
@@ -739,6 +740,7 @@ generateWebwinkelverhuisSite config articles gehashteAssets = do
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/migrate-lightspeed.html" lightspeedMigrationPage
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/migrate-magento.html" magentoMigrationPage
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/migrate-zilvercms.html" zilvercmsMigrationPage
+  writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/migrate-woocommerce.html" woocommerceMigrationPage
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/waarom-mijnwebwinkel.html" mijnwebwinkelWaaromPage
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/waarom-lightspeed.html" lightspeedWaaromPage
   writeWebwinkelHtmlFile gehashteAssets "_webwinkelverhuis-site/over-ons.html" overOnsPage
