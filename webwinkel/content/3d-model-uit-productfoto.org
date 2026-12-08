@@ -1,8 +1,8 @@
 #+TITLE: Laat klanten je producten van alle kanten bekijken in 3D
 #+DATE: 2026-12-08
-#+CATEGORY: shopify
-#+TAGS: shopify, 3d, productfoto's, ai
-#+SUMMARY: In een winkel pakt een klant je product op en draait het rond. Dat kan nu ook in je webshop, met de productfoto die je al hebt. Probeer het zelf met een schoen en een fauteuil.
+#+CATEGORY: webshop
+#+TAGS: 3d, productfoto's, ai
+#+SUMMARY: In een winkel pakt een klant je product op en draait het rond. Dat kan nu ook in je webshop, op elk platform, met de productfoto die je al hebt. Probeer het zelf met een schoen en een fauteuil.
 
 In een schoenenwinkel pakt een klant een schoen op, draait hem om en
 bekijkt de neus en de hak. In je webshop moet hij het vaak doen met één
@@ -10,7 +10,7 @@ foto.
 
 Wij maken van die foto een 3D-model voor op je productpagina. Je klant
 draait het product zelf rond, met zijn muis of zijn vinger. Jij hoeft
-niets opnieuw te fotograferen.
+niets opnieuw te fotograferen, en het werkt op elk webshopplatform.
 
 Hieronder zie je eerst een gewone productfoto en daarna het 3D-model
 dat we ervan maakten. Probeer het maar:
@@ -71,26 +71,26 @@ daarbij op vier dingen:
 Zijn je foto's te klein of wazig? Dan kunnen we ze eerst
 [[https://webwinkelverhuis.nl/blog/scherpere-productfotos-een-mooiere-webshop-meer-kans-op-verkoop.html][opknappen]].
 
-* Kan dat voor je hele catalogus?
+* Op elk platform
 
-In principe wel, voor elk product met een goede foto. Goedkoop is het
-niet: een 3D-model kost nu ongeveer €1 per product, excl. btw. Shopify
-stelt ook een grens aan het aantal 3D-modellen en video's per winkel:
+Draait je winkel op Shopify, WooCommerce, Lightspeed, CCV Shop of iets
+anders? Dat maakt niet uit. De weergave is een los onderdeel dat we in
+je productpagina zetten, net als op deze pagina. Je hoeft er dus niet
+voor te verhuizen.
 
-| Shopify-abonnement | 3D-modellen en video's | Kosten als je alles benut |
-|---|---|---|
-| Basic | 250 | €250 |
-| Grow | 1.000 | €1.000 |
-| Advanced | 5.000 | €5.000 |
-| Plus | 50.000 | €50.000 |
+* Ook voor je hele catalogus
 
-De aantallen komen van
-[[https://help.shopify.com/en/manual/products/product-media/add-media][Shopify]]
-(december 2026). Voor de proef en het inrichten van de weergave
-spreken we vooraf een vaste prijs af.
+In theorie kunnen we dit voor je hele catalogus doen. Elk product met
+een goede foto kan een 3D-model krijgen, of je er nu honderd verkoopt of
+tienduizenden.
 
-Je hoeft dus niet alles in één keer te doen. Begin met producten waarbij
-de vorm telt, zoals schoenen, meubels en apparaten.
+Voor het maken van een 3D-model rekenen we nu €1 per product, excl. btw.
+Bij een grote catalogus loopt dat op: 500 modellen kosten €500, en
+20.000 modellen kosten €20.000. Je kunt ook klein beginnen, met
+producten waarbij de vorm telt, zoals schoenen, meubels en apparaten.
+
+Voor de proef en het inrichten van de weergave spreken we vooraf een
+vaste prijs af.
 
 Benieuwd hoe jouw producten eruitzien in 3D?
 [[https://meet.webwinkelverhuis.nl][Plan een vrijblijvend gesprek]]
