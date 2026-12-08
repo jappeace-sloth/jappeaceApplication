@@ -61,9 +61,14 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
       H.h2 "Wat we migreren"
       H.ul ! A.class_ "card-grid" $ mapM_ migratieKaart migratieKaarten
 
+    -- Decision: de pagina zegt dat we ook naar WooCommerce verhuizen
+    -- (Jappie, 8 dec 2026: "our service is about finding the best platform
+    -- you could be on", afhankelijk van winkel en winkelier). Verzwijgen
+    -- zou botsen met de rekenhulp en de blog, die het al aanbieden.
     H.section ! A.class_ "about" ! A.id "blijven-of-gaan" $ do
       H.h2 "Moet je wel weg bij WooCommerce?"
-      H.p "Niet per se. Bouw je graag zelf aan je shop, of heb je iets nodig wat Shopify niet toelaat, dan zit je op WooCommerce goed. Alles staat open en alles is aan te passen."
+      H.p "Niet per se. We verhuizen ook winkels n\225\225r WooCommerce. Ons werk is uitzoeken op welk platform jouw winkel het beste draait, en dat verschilt per winkel en per winkelier."
+      H.p "Bouw je graag zelf aan je shop, of heb je iets nodig wat Shopify niet toelaat, dan zit je op WooCommerce goed. Alles staat open en alles is aan te passen. Is blijven beter voor je, dan zeggen we dat. Wil je alleen van het onderhoud af, dan kan dat ook met een onderhoudscontract bij ons."
       H.p "Die vrijheid vraagt wel onderhoud. WordPress, je thema en je plugins krijgen updates, en na elke update moeten ze met elkaar blijven werken. Sla je updates over, dan blijven bekende lekken open. Je doet dat werk zelf, of je betaalt er iemand voor."
       H.p "Op Shopify werkt het platform zichzelf bij. Goedkoper is het niet altijd: je betaalt een abonnement, en sommige apps kosten elke maand geld. We zetten de kosten voor jouw shop vooraf naast elkaar, zodat je weet wat een overstap oplevert."
       H.p $ do
@@ -155,8 +160,8 @@ woocommerceFaq :: [(FaqQuestion, FaqAnswer)]
 woocommerceFaq =
   [ ( "Moet het per se Shopify worden?"
     , faqAnswerHtml $ do
-        "Nee. We verhuizen ook naar Lightspeed, voor dezelfde prijs. Dat is vooral het bekijken waard als je fysieke winkel met meerdere kassa's of vestigingen het hart van je zaak is. Het verschil staat in "
-        H.a ! A.href "/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking van Lightspeed en Shopify"
+        "Nee, we zitten niet vast aan \233\233n platform. Shopify past bij de meeste winkels die van het onderhoud af willen. Wil je naar Lightspeed, dan doen we dat ook, voor dezelfde prijs. Lees wel eerst "
+        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "bij wie Lightspeed past en wat de nadelen zijn"
         "." )
   , ( "Verlies ik mijn Google-posities?"
     , faqAnswerText "Elke oude URL krijgt een 301-redirect, zodat je links en backlinks blijven werken. Google kan na elke grote sitewijziging tijdelijk schommelen; blijvend verlies komt meestal door ontbrekende redirects." )

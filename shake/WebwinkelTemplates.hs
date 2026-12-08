@@ -2070,7 +2070,7 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
       H.div ! A.class_ "hero-grid" $ do
         H.div $ do
           H.h1 "Migreren van Magento naar Shopify"
-          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Magento was jarenlang een prima keuze, maar Magento 1 krijgt sinds juni 2020 geen offici&euml;le beveiligingsupdates meer, en ook een Magento 2-shop vraagt elke maand hosting, patches en bureau-uren. Wij verhuizen je complete shop geautomatiseerd naar Shopify, Lightspeed of WooCommerce: zonder dataverlies, zonder SEO-verlies, en je betaalt pas na een succesvolle migratie." :: Text)
+          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Magento was jarenlang een prima keuze, maar Magento 1 krijgt sinds juni 2020 geen offici&euml;le beveiligingsupdates meer, en ook een Magento 2-shop vraagt elke maand hosting, patches en bureau-uren. Wij verhuizen je complete shop geautomatiseerd naar Shopify of WooCommerce: zonder dataverlies, zonder SEO-verlies, en je betaalt pas na een succesvolle migratie." :: Text)
           H.a ! A.href "/scan.html" ! A.class_ "cta-button" $ "Beoordeel mijn webshop"
         H.img ! A.class_ "hero-image"
               ! A.src "/illustratie-ontsnappen.svg"
@@ -2609,6 +2609,10 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
       H.p $ do
         H.a ! A.href "/migrate-lightspeed.html" $ "Bekijk onze migratieservice"
         H.preEscapedToHtml (": volledig geautomatiseerd, vaste prijs, betaling na succes." :: Text)
+      H.p $ do
+        "Wil je juist naar Lightspeed toe? "
+        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "Dan verhuizen we je daarheen"
+        "."
       H.a ! A.href webwinkelverhuisMeetLink ! A.class_ "cta-button" $ "Plan een gesprek"
   where
     waaromLsMeta :: PageMeta
@@ -2736,7 +2740,7 @@ webwinkelverhuisStaticPages =
   , ("https://webwinkelverhuis.nl/migrate-woocommerce.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-zilvercms.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/waarom-mijnwebwinkel.html", fromGregorian 2026 8 23)
-  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 8 23)
+  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/over-ons.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/contact.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/ondersteuning.html", fromGregorian 2026 10 15)

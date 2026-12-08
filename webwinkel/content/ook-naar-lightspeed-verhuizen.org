@@ -1,0 +1,78 @@
+#+TITLE: Ook naar Lightspeed verhuizen? Ja, als jij dat wilt
+#+SLUG: ook-naar-lightspeed-verhuizen
+#+DATE: 2026-12-08
+#+CATEGORY: migratie
+#+TAGS: lightspeed, shopify, woocommerce, platformkeuze
+#+SUMMARY: We schrijven waarom winkels Lightspeed verlaten en we verhuizen je erheen als je dat vraagt. Wat de nadelen zijn, bij wie het wel past en hoe wij een platform kiezen.
+
+Op deze site staat een pagina over
+[[https://webwinkelverhuis.nl/waarom-lightspeed.html][waarom webshops Lightspeed verlaten]].
+In onze rekenhulp kun je Lightspeed kiezen als bestemming. Dat lijkt
+elkaar tegen te spreken, dus hier is hoe het zit.
+
+We zitten niet vast aan één platform. We vertellen je wat we van
+Lightspeed vinden, met de nadelen erbij. Wil je er daarna nog steeds
+heen, dan verhuizen we je.
+
+* De nadelen
+
+- Lightspeed verkoopt twee verschillende webshopsystemen onder één
+  naam. C-Series, het vroegere SEOshop, krijgt alleen nog onderhoud.
+  E-Series is het overgenomen Ecwid. Vraag dus altijd welk van de twee
+  je aangeboden krijgt.
+- Stap je in op C-Series, dan is er vanuit Nederland geen officiële
+  overstap naar E-Series. Dat programma geldt alleen in Noord-Amerika,
+  en ook daar gaat je orderhistorie niet mee.
+- Je betaalt er meer voor minder ruimte. In september kostte het
+  kleinste C-Series-pakket 78 euro per maand voor 250 varianten. Voor
+  hetzelfde bedrag had Shopify geen productlimiet.
+- Het aantal Nederlandse webshops op Lightspeed daalde van 6.904 eind
+  2023 naar 4.842 in augustus 2026.
+
+De volledige prijsvergelijking staat in
+[[https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html][Lightspeed of Shopify?]]
+
+* Wanneer Lightspeed wel past
+
+Heb je meerdere kassa's of vestigingen en komt de meeste omzet uit je
+fysieke winkel? Dan weegt de kassa zwaarder dan de webshop, en
+kassasoftware is waar Lightspeed goed in is.
+
+Ook als je er al jaren mee werkt, kan het de juiste keuze zijn. Een
+systeem dat jij en je personeel kennen, scheelt elke dag tijd.
+
+En heb je een kleine catalogus en wil je je eigen betaalprovider
+houden, dan rekent E-Series daar geen toeslag voor. Shopify doet dat
+wel.
+
+* Welk platform past bij jou?
+
+Het beste platform hangt af van je winkel en van jou. Zo kijken wij
+ernaar:
+
+| Platform | Past goed bij | Past minder goed bij |
+|---|---|---|
+| Shopify | wie wil verkopen zonder naar de techniek om te kijken | wie de checkout of bestelregels helemaal zelf wil bepalen |
+| WooCommerce | wie zelf aan de winkel bouwt, of iemand heeft die dat doet | wie geen updates en back-ups wil regelen |
+| Lightspeed | wie vooral in de fysieke winkel verkoopt, met meerdere kassa's | wie vooral online verkoopt en wil groeien |
+
+Twee voorbeelden uit onze praktijk. Een groothandel twijfelde tussen
+Lightspeed en Shopify, omdat hij twee webshops op één voorraad wilde.
+We rekenden beide door en adviseerden Shopify. De keuze is aan hem.
+
+Een andere groothandel wilde een toeslag per betaalmethode. Dat kon
+niet op zijn Shopify-abonnement. Op WooCommerce had het wel gekund. Dat
+schreven we op in
+[[https://webwinkelverhuis.nl/blog/shopify-checkout-aanpassen-wanneer-zelf-hosten-loont.html][wanneer WooCommerce een beter alternatief is]].
+
+* Wat het kost om naar Lightspeed te verhuizen
+
+Hetzelfde als naar Shopify of WooCommerce. Ons programma schrijft nu
+naar Shopify. De uitvoer naar Lightspeed bouwen we zodra een klant
+ervoor kiest, en dat werk rekenen we niet door. Houd wel rekening met
+een langere doorlooptijd.
+
+Zeg ons gerust waar je heen wilt, ook als je denkt dat wij het er niet
+mee eens zijn.
+[[https://meet.webwinkelverhuis.nl][Plan een gesprek]] of
+[[https://webwinkelverhuis.nl/prijzen.html?doel=lightspeed#rekenhulp][bereken je prijs]].

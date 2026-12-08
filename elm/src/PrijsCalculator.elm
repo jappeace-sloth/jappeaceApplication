@@ -1833,7 +1833,10 @@ doelNoot doel =
 
         DoelLightspeed ->
             [ p [ Attr.class "calc-note" ]
-                [ text "Lightspeed verkoopt twee verschillende webshopsystemen. In het gratis gesprek kijken we welk van de twee bij je past. De migratie kost hetzelfde als naar Shopify." ]
+                [ text "De migratie kost hetzelfde als naar Shopify. Lees wel eerst "
+                , a [ Attr.href "/blog/ook-naar-lightspeed-verhuizen.html" ] [ text "bij wie Lightspeed past en wat de nadelen zijn" ]
+                , text "."
+                ]
             ]
 
         DoelWoocommerce ->
