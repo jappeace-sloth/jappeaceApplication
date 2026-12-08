@@ -2331,7 +2331,7 @@ zilvercmsFaq =
   , ( "Kan ik mijn data nog wel uit ZilverCMS krijgen?"
     , faqAnswerText "Daar heb je ons voor: wij hebben geen exportfunctie of medewerking van het platform nodig. Ons programma leest je draaiende shop zelf volledig uit; producten, categorie\235n, teksten, afbeeldingen en alle URL's. Zolang je shop bereikbaar is, kunnen we hem compleet overzetten." )
   , ( "Moet het per se Shopify worden?"
-    , faqAnswerText "Nee. Shopify is onze standaard omdat het onderhoudsarm is, maar Lightspeed, WooCommerce of een ander platform kan ook; die migratie doen we net zo geautomatiseerd. We adviseren vrijblijvend wat bij jouw shop past." )
+    , faqAnswerText "Nee. Shopify is onze standaard omdat het onderhoudsarm is, maar Lightspeed, WooCommerce of een ander platform kan ook. We adviseren vrijblijvend wat bij jouw shop past." )
   , ( "Hoe lang duurt een migratie?"
     , faqAnswerText "Het technische overzetten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, betaalmethoden, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang; je bent geen dag dicht." )
   , ( "Wat kost het?"
