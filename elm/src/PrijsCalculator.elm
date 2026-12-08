@@ -1835,7 +1835,7 @@ doelNoot doel =
             [ p [ Attr.class "calc-note" ]
                 [ text "De migratie kost hetzelfde als naar Shopify. Lees wel eerst "
                 , a [ Attr.href "/blog/ook-naar-lightspeed-verhuizen.html" ] [ text "bij wie Lightspeed past en wat de nadelen zijn" ]
-                , text "."
+                , text ". Voor Lightspeed is extra bouwtijd nodig. We spreken de planning af voordat je akkoord gaat met de offerte."
                 ]
             ]
 

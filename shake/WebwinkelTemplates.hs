@@ -670,7 +670,7 @@ homeFaq =
   , ( "Naar welk platform kan ik het beste verhuizen?"
     , faqAnswerText "Dat hangt af van je situatie: je assortiment, je koppelingen en hoeveel je zelf wilt kunnen aanpassen. Shopify is het meest gekozen doelplatform omdat het makkelijk is. WooCommerce kan een goede optie zijn omdat het flexibel is. Lightspeed is het bekijken waard als je fysieke winkel met meerdere kassa's of vestigingen het hart van je zaak is. Weet je het nog niet? In een gratis gesprek adviseren we een platform op basis van je situatie, en in de rekenhulp kun je die keuze gewoon openlaten." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten van je producten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, apps en plugins, betaalmethoden, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
   , ( "Wat kost een webshop-migratie?"
     , faqAnswerHtml $ do
         toHtml ("Een vaste prijs vanaf " <> migratieBasisprijsEuro <> " euro, afhankelijk van het aantal producten en talen, en je betaalt pas na een geslaagde migratie. Met ")
@@ -1548,7 +1548,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
 mijnwebwinkelFaq :: [(FaqQuestion, FaqAnswer)]
 mijnwebwinkelFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten van je producten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, betaalmethoden, eventuele koppelingen, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, betaalmethoden, koppelingen en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
   , ( "Wat gebeurt er met bestellingen tijdens de verhuizing?"
     , faqAnswerHtml $ do
         "Je MijnWebwinkel-shop blijft gewoon open en verkoopt door terwijl wij de nieuwe shop opbouwen. Vlak voor de livegang zetten we de laatste stand over, zodat ook recente bestellingen en actuele voorraadaantallen meekomen. Bestelgeschiedenis en voorraad kies je als optie in "
@@ -1805,7 +1805,7 @@ ccvshopFaq =
         H.a ! A.href "/blog/van-lightspeed-naar-shopify-plus-voor-b2b-meestal-heb-je-plus-niet-nodig.html" $ "meestal heb je Plus niet nodig"
         "." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten van je producten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, apps en plugins, betaalmethoden, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
   , ( "Kan ik mijn domeinnaam behouden?"
     , faqAnswerText "Ja. Na de migratie wijs je je domein naar Shopify. Alle oude URLs worden automatisch doorgestuurd." )
   , ( "Wat als er iets niet klopt na de migratie?"
@@ -2002,7 +2002,7 @@ lightspeedMigrationPage = webwinkelBaseTemplate lightspeedMeta $
 lightspeedFaq :: [(FaqQuestion, FaqAnswer)]
 lightspeedFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten van je producten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, apps en plugins, betaalmethoden, de kassa, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang. Het overstapmoment zelf plannen we samen, bijvoorbeeld op een sluitingsdag; je bent geen dag dicht." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden, de kassa en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Het overstapmoment zelf plannen we samen, bijvoorbeeld op een sluitingsdag; je bent geen dag dicht." )
   , ( "Ik gebruik Lightspeed ook als kassa in mijn winkel. Wat gebeurt daarmee?"
     , faqAnswerText $ "Je stapt dan over op Shopify POS, de kassa van Shopify. Die draait op een iPad of telefoon en werkt op dezelfde manier samen met je webshop: \233\233n voorraad, \233\233n klantenbestand, \233\233n omzetoverzicht. Je bonprinter, kassalade en barcodescanner kunnen meestal mee; Shopify ondersteunt de gangbare Star- en Epson-printers en standaard USB- en Bluetooth-scanners. De betaalterminal vervang je door een Shopify-terminal (eenmalig \8364" <> "59 tot \8364" <> "249). We lopen vooraf je apparatuurlijst na zodat je precies weet wat mee kan, en het inrichten van de kassa zit in het migratietraject." )
   , ( "Hoe zetten jullie matrix-artikelen met varianten over?"
@@ -2183,7 +2183,7 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
 magentoFaq :: [(FaqQuestion, FaqAnswer)]
 magentoFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten van je producten duurt maar enkele uren, ook bij tienduizenden producten. Maar er komt bij een verhuizing meestal meer kijken: het thema, apps, betaalmethoden, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang. Het overstapmoment zelf plannen we samen; je bent geen dag dicht." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Het overstapmoment zelf plannen we samen; je bent geen dag dicht." )
   , ( "Moet het per se Shopify worden?"
     , faqAnswerText "Nee. Veel Magento-eigenaren hechten juist aan open source en eigen hosting; dan is WooCommerce een logische bestemming, en die migratie doen we net zo geautomatiseerd. Shopify past bij wie van het onderhoud af wil. Lightspeed kan ook, vooral als je fysieke winkel met meerdere kassa's of vestigingen het hart van je zaak is. We adviseren vrijblijvend wat bij jouw shop past." )
   , ( "Werkt het voor Magento 1 \233n Magento 2?"
@@ -2333,7 +2333,7 @@ zilvercmsFaq =
   , ( "Moet het per se Shopify worden?"
     , faqAnswerText "Nee. Shopify is onze standaard omdat het onderhoudsarm is, maar Lightspeed, WooCommerce of een ander platform kan ook. We adviseren vrijblijvend wat bij jouw shop past." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Het technische overzetten duurt maar enkele uren. Maar er komt bij een verhuizing meestal meer kijken: het thema, betaalmethoden, en rustig wennen aan je nieuwe shop. Reken daarom op ongeveer een maand van start tot livegang; je bent geen dag dicht." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte; je bent geen dag dicht." )
   , ( "Wat kost het?"
     , faqAnswerText ("Een vaste prijs vanaf " <> migratieBasisprijsEuro <> " euro, afhankelijk van het aantal producten en talen; de rekenhulp op onze prijzenpagina rekent het voor. Je betaalt pas na een geslaagde migratie." ) )
   ]

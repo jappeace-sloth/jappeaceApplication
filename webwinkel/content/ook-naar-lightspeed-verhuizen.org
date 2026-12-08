@@ -1,9 +1,9 @@
-#+TITLE: Ook naar Lightspeed verhuizen? Ja, als jij dat wilt
+#+TITLE: Ook naar Lightspeed verhuizen? Ja, als het bij je winkel past
 #+SLUG: ook-naar-lightspeed-verhuizen
 #+DATE: 2026-12-08
 #+CATEGORY: migratie
 #+TAGS: lightspeed, shopify, woocommerce, platformkeuze
-#+SUMMARY: We schrijven waarom winkels Lightspeed verlaten en we verhuizen je erheen als je dat vraagt. Wat de nadelen zijn, bij wie het wel past en hoe wij een platform kiezen.
+#+SUMMARY: We schrijven waarom winkels Lightspeed verlaten, maar adviseren het ook als het bij je winkel past. Wat de nadelen zijn, bij wie het wel past en hoe wij een platform kiezen.
 
 Op deze site staat een pagina over
 [[https://webwinkelverhuis.nl/waarom-lightspeed.html][waarom webshops Lightspeed verlaten]].
@@ -11,8 +11,9 @@ In onze rekenhulp kun je Lightspeed kiezen als bestemming. Dat lijkt
 elkaar tegen te spreken, dus hier is hoe het zit.
 
 We zitten niet vast aan één platform. We vertellen je wat we van
-Lightspeed vinden, met de nadelen erbij. Wil je er daarna nog steeds
-heen, dan verhuizen we je.
+Lightspeed vinden, met de nadelen erbij. Samen bekijken we of het past
+bij je assortiment, je koppelingen en hoe jij en je personeel werken.
+Past het bij jouw winkel, dan helpen we je met de verhuizing.
 
 * De nadelen
 
@@ -69,10 +70,12 @@ schreven we op in
 
 Hetzelfde als naar Shopify of WooCommerce. Ons programma schrijft nu
 naar Shopify. De uitvoer naar Lightspeed bouwen we zodra een klant
-ervoor kiest, en dat werk rekenen we niet door. Houd wel rekening met
-een langere doorlooptijd.
+ervoor kiest, en dat werk rekenen we niet door. Dat vraagt extra tijd.
+Voordat je akkoord gaat met de offerte, spreken we af hoeveel tijd jouw
+migratie vraagt en wanneer we kunnen starten. De richttijd van ongeveer
+een maand voor een migratie naar Shopify geldt hier dus niet zomaar.
 
-Zeg ons gerust waar je heen wilt, ook als je denkt dat wij het er niet
-mee eens zijn.
+Vertel ons wat je winkel nodig heeft en welk platform je overweegt.
+We adviseren wat bij je past en spreken de planning vooraf met je af.
 [[https://meet.webwinkelverhuis.nl][Plan een gesprek]] of
 [[https://webwinkelverhuis.nl/prijzen.html?doel=lightspeed#rekenhulp][bereken je prijs]].

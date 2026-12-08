@@ -174,5 +174,5 @@ woocommerceFaq =
   , ( "Kunnen mijn klanten met hun oude wachtwoord inloggen?"
     , faqAnswerText "Nee, Shopify accepteert om veiligheidsredenen geen wachtwoorden van andere platformen. De accounts gaan wel mee." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Reken op ongeveer een maand van start tot livegang. Je huidige shop verkoopt in die tijd gewoon door." )
+    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Je huidige shop verkoopt in die tijd gewoon door." )
   ]
