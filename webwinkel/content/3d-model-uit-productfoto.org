@@ -37,13 +37,10 @@ of de achterkant van een fauteuil die midden in de kamer komt te staan.
 
 * Eerst een proef met jouw producten
 
-We beginnen met een paar van je eigen productfoto's. Jij controleert de
-modellen voordat ze in je webshop komen. Daarbij zijn er vier beperkingen:
-
-- AI vult onzichtbare kanten zelf in. Kloppen die niet, dan keur je het model af.
-- Eén product per foto werkt het best. Meerdere varianten komen samen in het model.
-- Glas wordt niet doorzichtig.
-- Kleine tekst op een etiket wordt niet scherper dan op de foto.
+We beginnen met een gecontroleerde proef op een kleine selectie van je
+producten. Samen beoordelen we of de modellen je producten goed weergeven.
+Ben je tevreden, dan proberen we een grotere selectie voordat we verder
+uitbreiden. Jij beslist welke modellen in je webshop komen.
 
 Zijn je foto's te klein of wazig? Dan kunnen we ze eerst
 [[https://webwinkelverhuis.nl/blog/scherpere-productfotos-een-mooiere-webshop-meer-kans-op-verkoop.html][opknappen]].
@@ -55,8 +52,8 @@ Lightspeed en CCV Shop. Je hoeft er niet voor te verhuizen.
 
 Een 3D-model maken kost €1 per product, excl. btw. Voor de proef en het
 plaatsen van de weergave in je webshop spreken we vooraf een vaste prijs af.
-Begin bijvoorbeeld met je bestsellers. Bevalt het, dan kun je uitbreiden
-naar meer producten of je hele catalogus, voor zover de foto's geschikt zijn.
+Zo kun je klein beginnen en bij goede resultaten stapsgewijs uitbreiden
+naar je hele catalogus.
 
 Benieuwd hoe jouw producten eruitzien in 3D?
 [[https://meet.webwinkelverhuis.nl][Plan een vrijblijvend gesprek]]
