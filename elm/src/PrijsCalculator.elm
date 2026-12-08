@@ -360,11 +360,12 @@ type BronPlatform
 
 
 {-| Waar migreren we naartoe? Beïnvloedt de prijs niet, maar is nuttig voor de
-offerte. Shopify is onze standaard; WooCommerce doen we ook. "Weet ik nog niet"
+offerte. Shopify is onze standaard; Lightspeed en WooCommerce doen we ook. "Weet ik nog niet"
 is een volwaardige keuze: welk platform past hangt af van de situatie van de
 shop, en dat adviseren we in het gratis gesprek. -}
 type DoelPlatform
     = DoelShopify
+    | DoelLightspeed
     | DoelWoocommerce
     | DoelAnders
     | DoelWeetNiet
@@ -563,7 +564,10 @@ leesBron waarde =
 
 leesDoel : String -> DoelPlatform
 leesDoel waarde =
-    if waarde == "woocommerce" then
+    if waarde == "lightspeed" then
+        DoelLightspeed
+
+    else if waarde == "woocommerce" then
         DoelWoocommerce
 
     else if waarde == "anders" then
@@ -615,6 +619,9 @@ doelNaarWaarde doel =
         DoelShopify ->
             "shopify"
 
+        DoelLightspeed ->
+            "lightspeed"
+
         DoelWoocommerce ->
             "woocommerce"
 
@@ -630,6 +637,9 @@ doelOmschrijving doel =
     case doel of
         DoelShopify ->
             "Shopify"
+
+        DoelLightspeed ->
+            "Lightspeed"
 
         DoelWoocommerce ->
             "WooCommerce"
@@ -1480,6 +1490,7 @@ bronKeuzes =
 doelKeuzes : List ( String, String )
 doelKeuzes =
     [ ( "shopify", doelOmschrijving DoelShopify )
+    , ( "lightspeed", doelOmschrijving DoelLightspeed )
     , ( "woocommerce", doelOmschrijving DoelWoocommerce )
     , ( "anders", doelOmschrijving DoelAnders )
     , ( "weetniet", doelOmschrijving DoelWeetNiet )
@@ -1819,6 +1830,11 @@ doelNoot doel =
 
         DoelShopify ->
             []
+
+        DoelLightspeed ->
+            [ p [ Attr.class "calc-note" ]
+                [ text "Lightspeed verkoopt twee verschillende webshopsystemen. In het gratis gesprek kijken we welk van de twee bij je past. De migratie kost hetzelfde als naar Shopify." ]
+            ]
 
         DoelWoocommerce ->
             []

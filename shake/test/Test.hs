@@ -34,6 +34,7 @@ import qualified Data.ByteString.Char8 as BSC
 import Metadata (parseOrgMeta, resolveSlug)
 import NieuwsbriefAangemeldPagina (nieuwsbriefAangemeldPagina)
 import OndersteuningPage (ondersteuningPage)
+import WoocommerceMigratiePagina (woocommerceMigrationPage)
 import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), herkomstToken)
 import PageChrome (WebwinkelSchedulingLinkFout(..), faqAnswerHtml, faqPageJsonLd, humanDateForLang, renderFaqItem, webwinkelSchedulingLinkFout)
 import Templates (renderTagPage, renderIndexPage)
@@ -100,6 +101,7 @@ meetLinkPages =
   , ("ccvshopMigrationPage", ccvshopMigrationPage)
   , ("lightspeedMigrationPage", lightspeedMigrationPage)
   , ("magentoMigrationPage", magentoMigrationPage)
+  , ("woocommerceMigrationPage", woocommerceMigrationPage)
   , ("mijnwebwinkelWaaromPage", mijnwebwinkelWaaromPage)
   , ("lightspeedWaaromPage", lightspeedWaaromPage)
   , ("overOnsPage", overOnsPage)
@@ -347,6 +349,7 @@ landingsPaginas =
   , (LightspeedPagina, ExporterBinnenkort, lightspeedMigrationPage)
   , (MagentoPagina, ExporterBinnenkort, magentoMigrationPage)
   , (ZilverCmsPagina, ExporterBinnenkort, zilvercmsMigrationPage)
+  , (WooCommercePagina, ExporterBinnenkort, woocommerceMigrationPage)
   ]
 
 -- | Waar de exporter live staat, kiest de bezoeker tussen twee kaarten: de

@@ -43,6 +43,7 @@ data LandingsPagina
   | LightspeedPagina
   | MagentoPagina
   | ZilverCmsPagina
+  | WooCommercePagina
   deriving (Bounded, Enum, Eq, Show)
 
 -- | Wat het endpoint als herkomst logt; stabiel, want het staat in het
@@ -55,6 +56,7 @@ herkomstToken pagina = case pagina of
   LightspeedPagina -> "lightspeed"
   MagentoPagina -> "magento"
   ZilverCmsPagina -> "zilvercms"
+  WooCommercePagina -> "woocommerce"
 
 -- | Waar de winkelier vandaan verhuist, zoals het in een zin past.
 bronInZin :: LandingsPagina -> Text
@@ -65,6 +67,7 @@ bronInZin pagina = case pagina of
   LightspeedPagina -> "Lightspeed"
   MagentoPagina -> "Magento"
   ZilverCmsPagina -> "ZilverCMS"
+  WooCommercePagina -> "WooCommerce"
 
 -- | Het anker werkt ook zonder JavaScript: dan staat het paneel open in
 -- de pagina (zie 'zelfVerhuizenPaneel') en springt de link ernaartoe.
@@ -88,6 +91,7 @@ exporterStand pagina = case pagina of
   LightspeedPagina -> ExporterBinnenkort
   MagentoPagina -> ExporterBinnenkort
   ZilverCmsPagina -> ExporterBinnenkort
+  WooCommercePagina -> ExporterBinnenkort
 
 -- | De aanmelding van de exporter in megavid's klantenportaal. Een nieuwe
 -- bezoeker heeft nog geen account, en de pagina linkt zelf door naar de
