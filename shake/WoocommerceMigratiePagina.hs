@@ -61,6 +61,25 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
       H.h2 "Wat we migreren"
       H.ul ! A.class_ "card-grid" $ mapM_ migratieKaart migratieKaarten
 
+    -- Decision: snelheid als eerste argument (Jappie, 8 dec 2026:
+    -- WooCommerce-winkeliers klagen er vaak over). De cijfers zijn het
+    -- aandeel sites met een goede mobiele LCP: Shopify 12.622 van 13.384,
+    -- WooCommerce 9.055 van 13.039. De tweede WooCommerce-mail
+    -- (wooCommerceSpeedArgument in megavid) noemt dezelfde; wijzig ze
+    -- samen. Geen belofte over Google-posities: daar telt snelheid
+    -- nauwelijks mee.
+    H.section ! A.class_ "about" ! A.id "snelheid" $ do
+      H.h2 "Is je winkel traag?"
+      H.p "Op een telefoon haalt 94% van de Shopify-winkels Googles norm voor laadtijd, tegen 69% van de WooCommerce-winkels. Snelle hosting zit bij Shopify in je abonnement."
+      H.p $ do
+        "Ook WooCommerce kan snel zijn, met goede hosting en niet te veel plugins. "
+        H.a ! A.href "/scan.html" $ "Meet gratis hoe snel jouw winkel is"
+        "."
+      H.p $ H.small $ do
+        "Bron: "
+        H.a ! A.href "https://httparchive.org/reports/techreport/tech?tech=WooCommerce,Shopify&geo=Netherlands" $ "HTTP Archive"
+        ", november 2026, gemeten bij Chrome-gebruikers in Nederland. De norm: bij minstens 75% van de bezoeken staat de belangrijkste inhoud binnen 2,5 seconde in beeld."
+
     -- Decision: de pagina zegt dat we ook naar WooCommerce verhuizen
     -- (Jappie, 8 dec 2026: "our service is about finding the best platform
     -- you could be on", afhankelijk van winkel en winkelier). Verzwijgen
