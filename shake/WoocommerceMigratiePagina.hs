@@ -50,7 +50,7 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
       H.div ! A.class_ "hero-grid" $ do
         H.div $ do
           H.h1 "Migreren van WooCommerce naar Shopify"
-          H.p ! A.class_ "subtitle" $ "WordPress bijwerken, plugins bijwerken, en dan kijken of je kassa het nog doet. Wil je dat werk niet meer doen of betalen? Wij verhuizen je complete shop naar een platform dat zichzelf bijwerkt. Je betaalt pas na een succesvolle migratie."
+          H.p ! A.class_ "subtitle" $ "Meer tijd voor je winkel, minder werk aan updates. Wij verhuizen je WooCommerce-shop naar Shopify, met je producten, klanten en oude links. Je betaalt pas na een geslaagde verhuizing."
           H.a ! A.href "/scan.html" ! A.class_ "cta-button" $ "Beoordeel mijn webshop"
         H.img ! A.class_ "hero-image"
               ! A.src "/illustratie-ontsnappen.svg"
@@ -67,10 +67,9 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
     -- zou botsen met de rekenhulp en de blog, die het al aanbieden.
     H.section ! A.class_ "about" ! A.id "blijven-of-gaan" $ do
       H.h2 "Moet je wel weg bij WooCommerce?"
-      H.p "Niet per se. We verhuizen ook winkels n\225\225r WooCommerce. Ons werk is uitzoeken op welk platform jouw winkel het beste draait, en dat verschilt per winkel en per winkelier."
-      H.p "Bouw je graag zelf aan je shop, of heb je iets nodig wat Shopify niet toelaat, dan zit je op WooCommerce goed. Alles staat open en alles is aan te passen. Is blijven beter voor je, dan zeggen we dat. Wil je alleen van het onderhoud af, dan kan dat ook met een onderhoudscontract bij ons."
-      H.p "Die vrijheid vraagt wel onderhoud. WordPress, je thema en je plugins krijgen updates, en na elke update moeten ze met elkaar blijven werken. Sla je updates over, dan blijven bekende lekken open. Je doet dat werk zelf, of je betaalt er iemand voor."
-      H.p "Op Shopify werkt het platform zichzelf bij. Goedkoper is het niet altijd: je betaalt een abonnement, en sommige apps kosten elke maand geld. We zetten de kosten voor jouw shop vooraf naast elkaar, zodat je weet wat een overstap oplevert."
+      H.p "Niet als het goed bij je past. Bouw je graag zelf aan je shop, of heb je functies nodig die Shopify niet biedt? Dan kan WooCommerce de betere keuze zijn. We verhuizen ook winkels n\225\225r WooCommerce."
+      H.p "Wil je blijven, maar het onderhoud uitbesteden? Dat kan met een onderhoudscontract bij ons. Wil je minder technisch beheer, dan is Shopify het bekijken waard."
+      H.p "Shopify werkt het platform zelf bij, maar is niet altijd goedkoper: je betaalt een abonnement en soms extra voor apps. We vergelijken vooraf wat beide opties jouw winkel kosten."
       H.p $ do
         "Meer lezen? Bekijk "
         H.a ! A.href "/blog/woocommerce-vs-shopify-welke-kies-je-na-mijnwebwinkel.html" $ "WooCommerce vs Shopify"
@@ -79,9 +78,9 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
         "."
 
     hoeHetWerktSectie
-      [ HoeHetWerktStap "Scan" "We lezen je shop uit via de offici\235le WooCommerce-API, of via een export van je database, en zetten alles over naar een testshop."
-      , HoeHetWerktStap "Wennen" "De testshop draait naast je WooCommerce-shop, die gewoon doorverkoopt. Je raakt op je gemak bekend met je nieuwe shop."
-      , HoeHetWerktStap "DNS-overzet" "Ben je er klaar voor? Dan wijzen we je domein op de nieuwe shop en ben je verhuisd."
+      [ HoeHetWerktStap "Testshop" "We zetten je gegevens over naar een testshop. Je huidige winkel blijft open."
+      , HoeHetWerktStap "Wennen" "Je probeert de nieuwe shop rustig uit. Samen controleren we of alles werkt."
+      , HoeHetWerktStap "Live" "Ben je er klaar voor? Dan koppelen we je domein aan de nieuwe shop."
       ]
 
     prijzen WooCommercePagina
@@ -92,7 +91,7 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
         "1200" "1800")
       (H.div ! A.class_ "testimonials" $
         H.blockquote $
-          H.p "Producten kopi\235ren kan een goedkope tool ook. Het werk zit in wat daarna komt: je oude links die moeten blijven werken, je thema, je betaalmethoden, en alles wat nu in een plugin zit.")
+          H.p "Je verhuizing stopt niet bij producten kopi\235ren. We regelen ook je oude links, thema en betaalmethoden, en zoeken uit welke plugins je nog nodig hebt.")
       [ WaaromPunt "Geen risico" "Je betaalt pas na een succesvolle migratie."
       , WaaromPunt "SEO-behoud" "Elke oude link krijgt een 301-redirect en blijft werken."
       , WaaromPunt "Gecontroleerd" "Na afloop controleren we elke oude link en elk product."
@@ -104,8 +103,8 @@ woocommerceMigrationPage = webwinkelBaseTemplate woocommerceMeta $
       H.div ! A.class_ "faq" $ mapM_ renderFaqItemCollapsible woocommerceFaq
 
     H.section ! A.class_ "final-cta" $ do
-      H.h2 "Klaar voor de overstap?"
-      H.p "Plan een gratis, vrijblijvend gesprek. We bekijken samen je webshop en geven direct een inschatting."
+      H.h2 "Blijven of verhuizen?"
+      H.p "We bekijken samen wat jouw winkel nodig heeft. Gratis en vrijblijvend."
       H.a ! A.href webwinkelverhuisMeetLink ! A.class_ "cta-button" $ "Plan een gesprek"
 
 woocommerceMeta :: PageMeta
@@ -143,36 +142,36 @@ migratieKaart kaart =
 migratieKaarten :: [MigratieKaart]
 migratieKaarten =
   [ MigratieKaart "/icoon-producten.svg" "Doos met producten" "Producten & variaties"
-      "Titels, beschrijvingen, prijzen, afbeeldingen, artikelnummers en voorraad. Variaties worden varianten van \233\233n Shopify-product, eigenschappen worden opties of metafields."
+      "Je producten gaan mee, inclusief variaties, foto's, prijzen, artikelnummers en voorraad."
   , MigratieKaart "/icoon-redirects.svg" "Pijl die een nieuwe route neemt" "SEO-redirects"
-      "Op Shopify krijgt elk product een nieuw webadres. Elke oude link sturen we met een 301-redirect door naar de juiste pagina."
+      "Oude links sturen bezoekers met een 301-redirect naar de juiste pagina."
   , MigratieKaart "/icoon-spaarpunten.svg" "Munt met ster" "Klanten & orderhistorie"
       "Klantaccounts en bestellingen gaan mee, zodat je oude bestellingen terug kunt vinden."
   , MigratieKaart "/icoon-categorieen.svg" "Hoofdproduct met subproducten als boomstructuur" "Categorie\235n & pagina's"
-      "Je categorie\235n worden collecties met een menu. Pagina's zoals je verzendinformatie en voorwaarden zetten we over."
+      "Je categorie\235n worden collecties met een menu. Ook je informatiepagina's gaan mee."
   , MigratieKaart "/icoon-bulk.svg" "Stapel dozen" "Wat nu in plugins zit"
-      "We lopen je plugins met je langs: wat Shopify zelf al kan, waar een app voor nodig is en wat die kost, en wat je kunt missen."
+      "Samen bepalen we welke functies je nodig hebt, welke apps ze vervangen en wat die kosten."
   , MigratieKaart "/icoon-talen.svg" "Twee tekstballonnen" "Meerdere talen"
-      "Vertaalde producten en categorie\235n koppelen we aan het origineel, zodat klanten je shop in hun eigen taal blijven zien."
+      "Je vertaalde producten en categorie\235n gaan mee, zodat klanten in hun eigen taal blijven winkelen."
   ]
 
 woocommerceFaq :: [(FaqQuestion, FaqAnswer)]
 woocommerceFaq =
   [ ( "Moet het per se Shopify worden?"
     , faqAnswerHtml $ do
-        "Nee, we zitten niet vast aan \233\233n platform. Shopify past bij de meeste winkels die van het onderhoud af willen. Wil je naar Lightspeed, dan doen we dat ook, voor dezelfde prijs. Lees wel eerst "
-        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "bij wie Lightspeed past en wat de nadelen zijn"
+        "Nee. We adviseren wat bij je winkel past. Naar Lightspeed verhuizen kost hetzelfde. Lees "
+        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "wanneer Lightspeed een goede keuze is"
         "." )
   , ( "Verlies ik mijn Google-posities?"
-    , faqAnswerText "Elke oude URL krijgt een 301-redirect, zodat je links en backlinks blijven werken. Google kan na elke grote sitewijziging tijdelijk schommelen; blijvend verlies komt meestal door ontbrekende redirects." )
+    , faqAnswerText "We sturen oude links door naar de juiste pagina. Dat helpt je vindbaarheid behouden, maar Google-posities kunnen na een verhuizing veranderen." )
   , ( "Wat gebeurt er met mijn e-mail en hosting?"
-    , faqAnswerText "Veel WooCommerce-shops hebben hun e-mail in hetzelfde hostingpakket als de website. Zeg je hosting dus niet op voordat je mail ergens anders staat. We kijken dat vooraf met je na." )
+    , faqAnswerText "We controleren vooraf waar je mail draait. Zit die bij je hosting, zeg dat pakket dan pas op als je mail ergens anders staat." )
   , ( "Kan mijn WordPress-blog blijven bestaan?"
-    , faqAnswerText "Ja. Je artikelen kunnen mee naar de blog van Shopify, of je houdt WordPress voor je blog op een subdomein. In dat geval blijf je WordPress wel onderhouden." )
+    , faqAnswerText "Ja. Je artikelen kunnen mee naar Shopify, of je houdt WordPress op een subdomein. Dan blijft WordPress-onderhoud nodig." )
   , ( "Ik verkoop abonnementen via een plugin. Kan dat mee?"
-    , faqAnswerText "Abonnementen kunnen op Shopify met een app. Of lopende incasso's mee kunnen, hangt af van je betaalprovider en die app. Dat zoeken we uit voordat je een offerte krijgt." )
+    , faqAnswerText "Shopify ondersteunt abonnementen via apps. Of je lopende incasso's mee kunnen, zoeken we met je betaalprovider en de gekozen app uit voor de offerte." )
   , ( "Kunnen mijn klanten met hun oude wachtwoord inloggen?"
-    , faqAnswerText "Nee, Shopify accepteert om veiligheidsredenen geen wachtwoorden van andere platformen. De accounts gaan wel mee." )
+    , faqAnswerText "Nee. De klantaccounts gaan mee, maar Shopify neemt de oude wachtwoorden niet over." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Je huidige shop verkoopt in die tijd gewoon door." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat. Je winkel blijft intussen open." )
   ]

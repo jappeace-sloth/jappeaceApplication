@@ -1833,9 +1833,8 @@ doelNoot doel =
 
         DoelLightspeed ->
             [ p [ Attr.class "calc-note" ]
-                [ text "De migratie kost hetzelfde als naar Shopify. Lees wel eerst "
-                , a [ Attr.href "/blog/ook-naar-lightspeed-verhuizen.html" ] [ text "bij wie Lightspeed past en wat de nadelen zijn" ]
-                , text ". Voor Lightspeed is extra bouwtijd nodig. We spreken de planning af voordat je akkoord gaat met de offerte."
+                [ text "Dezelfde prijs als Shopify, met extra bouwtijd. Je krijgt de planning voor je akkoord gaat. "
+                , a [ Attr.href "/blog/ook-naar-lightspeed-verhuizen.html" ] [ text "Past Lightspeed bij je winkel?" ]
                 ]
             ]
 

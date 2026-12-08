@@ -550,7 +550,7 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
     -- Why us
     H.section ! A.class_ "results" $ do
       H.h2 "Waarom via ons?"
-      H.p $ H.preEscapedToHtml ("Wij zijn migratie-specialisten, geen verlengstuk van &eacute;&eacute;n platform. Je kiest het platform: Shopify, Lightspeed, WooCommerce, of vraag ons advies voor je situatie. Wij regelen de techniek." :: Text)
+      H.p $ H.preEscapedToHtml ("Shopify, Lightspeed of WooCommerce? We helpen je kiezen wat bij jouw winkel past en regelen de verhuizing." :: Text)
       H.dl ! A.class_ "waarom-rijen" $ do
         H.div $ do
           H.dt "Geen risico"
@@ -612,7 +612,7 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
                 ! A.alt "Klok: onderhoud kost tijd"
                 ! A.width "56" ! A.height "56"
           H.h3 "WooCommerce"
-          H.p $ H.preEscapedToHtml ("WordPress, thema en plugins bijwerken blijft jouw werk, of een rekening van je bureau. Wij zetten je shop over naar een platform dat zichzelf bijwerkt, met een 301-redirect voor elke oude link." :: Text)
+          H.p $ H.preEscapedToHtml ("Minder werk aan updates? We verhuizen je shop naar Shopify, met je producten, klanten en oude links." :: Text)
           H.a ! A.href "/migrate-woocommerce.html" ! A.class_ "cta-button-secondary" $ H.preEscapedToHtml ("Bekijk migratie &rarr;" :: Text)
 
     -- Pricing: listed openly. Hiding the price reads as evasive to a
@@ -668,9 +668,9 @@ homeFaq =
   [ ( "Kan mijn webshop verhuisd worden?"
     , faqAnswerText "Vrijwel altijd. Producten, teksten, afbeeldingen, klanten en de categoriestructuur zetten we geautomatiseerd over vanaf MijnWebwinkel, CCV Shop, Lightspeed en andere platformen, inclusief 301-redirects van al je oude URLs zodat je Google-posities meeverhuizen." )
   , ( "Naar welk platform kan ik het beste verhuizen?"
-    , faqAnswerText "Dat hangt af van je situatie: je assortiment, je koppelingen en hoeveel je zelf wilt kunnen aanpassen. Shopify is het meest gekozen doelplatform omdat het makkelijk is. WooCommerce kan een goede optie zijn omdat het flexibel is. Lightspeed is het bekijken waard als je fysieke winkel met meerdere kassa's of vestigingen het hart van je zaak is. Weet je het nog niet? In een gratis gesprek adviseren we een platform op basis van je situatie, en in de rekenhulp kun je die keuze gewoon openlaten." )
+    , faqAnswerText "Shopify voor minder technisch beheer, WooCommerce voor meer vrijheid, Lightspeed als je fysieke winkel en kassa centraal staan. Wat het beste past, hangt af van je assortiment en koppelingen. We helpen je kiezen in een gratis gesprek; in de rekenhulp kun je de keuze openlaten." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat." )
   , ( "Wat kost een webshop-migratie?"
     , faqAnswerHtml $ do
         toHtml ("Een vaste prijs vanaf " <> migratieBasisprijsEuro <> " euro, afhankelijk van het aantal producten en talen, en je betaalt pas na een geslaagde migratie. Met ")
@@ -798,7 +798,7 @@ waaromViaOnsSectie pagina beeld inleiding punten =
     H.div ! A.class_ "audit-grid" $ do
       H.div $ do
         inleiding
-        H.p $ H.preEscapedToHtml ("Wij zijn migratie-specialisten, geen verlengstuk van &eacute;&eacute;n platform. Je kiest het platform: " <> bestemmingenInZin pagina <> ", of iets anders. Wij regelen de techniek.")
+        H.p $ H.preEscapedToHtml (bestemmingenInZin pagina <> " of iets anders? We helpen je kiezen wat bij jouw winkel past en regelen de verhuizing.")
         H.dl ! A.class_ "waarom-rijen" $ mapM_ waaromPuntRij punten
       H.div ! A.class_ "portret-beeld" $
         H.img ! A.src (toValue (waaromBeeldPad beeld))
@@ -1548,7 +1548,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
 mijnwebwinkelFaq :: [(FaqQuestion, FaqAnswer)]
 mijnwebwinkelFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, betaalmethoden, koppelingen en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat." )
   , ( "Wat gebeurt er met bestellingen tijdens de verhuizing?"
     , faqAnswerHtml $ do
         "Je MijnWebwinkel-shop blijft gewoon open en verkoopt door terwijl wij de nieuwe shop opbouwen. Vlak voor de livegang zetten we de laatste stand over, zodat ook recente bestellingen en actuele voorraadaantallen meekomen. Bestelgeschiedenis en voorraad kies je als optie in "
@@ -1805,7 +1805,7 @@ ccvshopFaq =
         H.a ! A.href "/blog/van-lightspeed-naar-shopify-plus-voor-b2b-meestal-heb-je-plus-niet-nodig.html" $ "meestal heb je Plus niet nodig"
         "." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat." )
   , ( "Kan ik mijn domeinnaam behouden?"
     , faqAnswerText "Ja. Na de migratie wijs je je domein naar Shopify. Alle oude URLs worden automatisch doorgestuurd." )
   , ( "Wat als er iets niet klopt na de migratie?"
@@ -2002,7 +2002,7 @@ lightspeedMigrationPage = webwinkelBaseTemplate lightspeedMeta $
 lightspeedFaq :: [(FaqQuestion, FaqAnswer)]
 lightspeedFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden, de kassa en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Het overstapmoment zelf plannen we samen, bijvoorbeeld op een sluitingsdag; je bent geen dag dicht." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat. Het overstapmoment stemmen we af op je winkel, bijvoorbeeld op een sluitingsdag." )
   , ( "Ik gebruik Lightspeed ook als kassa in mijn winkel. Wat gebeurt daarmee?"
     , faqAnswerText $ "Je stapt dan over op Shopify POS, de kassa van Shopify. Die draait op een iPad of telefoon en werkt op dezelfde manier samen met je webshop: \233\233n voorraad, \233\233n klantenbestand, \233\233n omzetoverzicht. Je bonprinter, kassalade en barcodescanner kunnen meestal mee; Shopify ondersteunt de gangbare Star- en Epson-printers en standaard USB- en Bluetooth-scanners. De betaalterminal vervang je door een Shopify-terminal (eenmalig \8364" <> "59 tot \8364" <> "249). We lopen vooraf je apparatuurlijst na zodat je precies weet wat mee kan, en het inrichten van de kassa zit in het migratietraject." )
   , ( "Hoe zetten jullie matrix-artikelen met varianten over?"
@@ -2183,9 +2183,9 @@ magentoMigrationPage = webwinkelBaseTemplate magentoMeta $
 magentoFaq :: [(FaqQuestion, FaqAnswer)]
 magentoFaq =
   [ ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, apps, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte. Het overstapmoment zelf plannen we samen; je bent geen dag dicht." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat. Je winkel blijft intussen open." )
   , ( "Moet het per se Shopify worden?"
-    , faqAnswerText "Nee. Veel Magento-eigenaren hechten juist aan open source en eigen hosting; dan is WooCommerce een logische bestemming, en die migratie doen we net zo geautomatiseerd. Shopify past bij wie van het onderhoud af wil. Lightspeed kan ook, vooral als je fysieke winkel met meerdere kassa's of vestigingen het hart van je zaak is. We adviseren vrijblijvend wat bij jouw shop past." )
+    , faqAnswerText "Nee. WooCommerce past bij wie open source en eigen hosting wil houden. Shopify vraagt minder technisch beheer; Lightspeed kan passen als je fysieke winkel centraal staat. We adviseren wat bij jouw shop past." )
   , ( "Werkt het voor Magento 1 \233n Magento 2?"
     , faqAnswerText "Ja. Magento 2 lezen we uit via de offici\235le REST-API. Magento 1 heeft een oudere SOAP-API die we net zo goed kunnen uitlezen, en omdat een Magento-shop op je eigen server draait kunnen we altijd terugvallen op een database-export. Ook een shop waar jaren niet naar is omgekeken krijgen we dus compleet leeg, zonder dat je live-site er iets van merkt." )
   , ( "Mijn producten hebben veel eigen attributen. Gaan die mee?"
@@ -2333,7 +2333,7 @@ zilvercmsFaq =
   , ( "Moet het per se Shopify worden?"
     , faqAnswerText "Nee. Shopify is onze standaard omdat het onderhoudsarm is, maar Lightspeed, WooCommerce of een ander platform kan ook. We adviseren vrijblijvend wat bij jouw shop past." )
   , ( "Hoe lang duurt een migratie?"
-    , faqAnswerText "Voor een migratie naar Shopify is ongeveer een maand van start tot livegang de richttijd, inclusief het thema, betaalmethoden en wennen aan je nieuwe shop. Is er extra bouwwerk nodig, bijvoorbeeld voor een ander doelplatform, dan kan het langer duren. We spreken de planning af voordat je akkoord gaat met de offerte; je bent geen dag dicht." )
+    , faqAnswerText "Naar Shopify: reken op ongeveer een maand. Extra bouwwerk, bijvoorbeeld voor een ander platform, kan langer duren. Je krijgt de planning voor je akkoord gaat. Je winkel blijft intussen open." )
   , ( "Wat kost het?"
     , faqAnswerText ("Een vaste prijs vanaf " <> migratieBasisprijsEuro <> " euro, afhankelijk van het aantal producten en talen; de rekenhulp op onze prijzenpagina rekent het voor. Je betaalt pas na een geslaagde migratie." ) )
   ]
@@ -2611,7 +2611,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         H.preEscapedToHtml (": volledig geautomatiseerd, vaste prijs, betaling na succes." :: Text)
       H.p $ do
         "Wil je juist naar Lightspeed toe? "
-        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "Dan verhuizen we je daarheen"
+        H.a ! A.href "/blog/ook-naar-lightspeed-verhuizen.html" $ "Bekijk of het bij je winkel past"
         "."
       H.a ! A.href webwinkelverhuisMeetLink ! A.class_ "cta-button" $ "Plan een gesprek"
   where
@@ -2730,12 +2730,12 @@ webwinkelverhuisSitemap articles = T.unlines $
 webwinkelverhuisStaticPages :: [(Text, Day)]
 webwinkelverhuisStaticPages =
   [ ("https://webwinkelverhuis.nl/", fromGregorian 2026 12 8)
-  , ("https://webwinkelverhuis.nl/prijzen.html", fromGregorian 2026 10 15)
+  , ("https://webwinkelverhuis.nl/prijzen.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/offerte.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/scan.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/migrate-mijnwebwinkel.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-ccvshop.html", fromGregorian 2026 12 8)
-  , ("https://webwinkelverhuis.nl/migrate-lightspeed.html", fromGregorian 2026 10 15)
+  , ("https://webwinkelverhuis.nl/migrate-lightspeed.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-magento.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-woocommerce.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-zilvercms.html", fromGregorian 2026 12 8)

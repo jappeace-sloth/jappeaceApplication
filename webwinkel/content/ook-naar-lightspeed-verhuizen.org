@@ -1,81 +1,53 @@
-#+TITLE: Ook naar Lightspeed verhuizen? Ja, als het bij je winkel past
+#+TITLE: Naar Lightspeed verhuizen? Als het bij je winkel past
 #+SLUG: ook-naar-lightspeed-verhuizen
 #+DATE: 2026-12-08
 #+CATEGORY: migratie
 #+TAGS: lightspeed, shopify, woocommerce, platformkeuze
-#+SUMMARY: We schrijven waarom winkels Lightspeed verlaten, maar adviseren het ook als het bij je winkel past. Wat de nadelen zijn, bij wie het wel past en hoe wij een platform kiezen.
+#+SUMMARY: Een sterke kassa kan zwaarder wegen dan een uitgebreide webshop. Wanneer Lightspeed past, waar je op moet letten en wat de verhuizing kost.
 
-Op deze site staat een pagina over
-[[https://webwinkelverhuis.nl/waarom-lightspeed.html][waarom webshops Lightspeed verlaten]].
-In onze rekenhulp kun je Lightspeed kiezen als bestemming. Dat lijkt
-elkaar tegen te spreken, dus hier is hoe het zit.
+Komt de meeste omzet uit je fysieke winkel? Dan is een goede kassa
+misschien belangrijker dan een uitgebreide webshop. Lightspeed kan dan
+passen, zeker bij meerdere kassa's of vestigingen.
 
-We zitten niet vast aan één platform. We vertellen je wat we van
-Lightspeed vinden, met de nadelen erbij. Samen bekijken we of het past
-bij je assortiment, je koppelingen en hoe jij en je personeel werken.
-Past het bij jouw winkel, dan helpen we je met de verhuizing.
+We bekijken je assortiment, koppelingen en dagelijkse werk. Past
+Lightspeed bij je winkel, dan regelen we de verhuizing.
 
-* De nadelen
+* Wanneer Lightspeed loont
 
-- Lightspeed verkoopt twee verschillende webshopsystemen onder één
-  naam. C-Series, het vroegere SEOshop, krijgt alleen nog onderhoud.
-  E-Series is het overgenomen Ecwid. Vraag dus altijd welk van de twee
-  je aangeboden krijgt.
-- Stap je in op C-Series, dan is er vanuit Nederland geen officiële
-  overstap naar E-Series. Dat programma geldt alleen in Noord-Amerika,
-  en ook daar gaat je orderhistorie niet mee.
-- Je betaalt er meer voor minder ruimte. In september kostte het
-  kleinste C-Series-pakket 78 euro per maand voor 250 varianten. Voor
-  hetzelfde bedrag had Shopify geen productlimiet.
-- Het aantal Nederlandse webshops op Lightspeed daalde van 6.904 eind
-  2023 naar 4.842 in augustus 2026.
+- Je fysieke winkel staat voorop en je wilt kassa en webshop samen beheren.
+- Je personeel kent Lightspeed al. Dat scheelt inwerken.
+- Je wilt je eigen betaalprovider houden: E-Series rekent daarvoor geen
+  extra transactietoeslag, Shopify wel.
 
-De volledige prijsvergelijking staat in
-[[https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html][Lightspeed of Shopify?]]
+* Let op welk Lightspeed je kiest
 
-* Wanneer Lightspeed wel past
+Lightspeed heeft twee webshopsystemen: C-Series (voorheen SEOshop) en
+E-Series (Ecwid). C-Series krijgt alleen nog onderhoud. Een officiële
+overstap naar E-Series is in Nederland niet beschikbaar.
 
-Heb je meerdere kassa's of vestigingen en komt de meeste omzet uit je
-fysieke winkel? Dan weegt de kassa zwaarder dan de webshop, en
-kassasoftware is waar Lightspeed goed in is.
-
-Ook als je er al jaren mee werkt, kan het de juiste keuze zijn. Een
-systeem dat jij en je personeel kennen, scheelt elke dag tijd.
-
-En heb je een kleine catalogus en wil je je eigen betaalprovider
-houden, dan rekent E-Series daar geen toeslag voor. Shopify doet dat
-wel.
+Ook de cataloguslimiet telt mee. In september 2026 kostte het kleinste
+C-Series-pakket 78 euro per maand voor 250 varianten. Shopify had voor
+dat bedrag geen productlimiet. Bekijk de
+[[https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html][volledige vergelijking]].
 
 * Welk platform past bij jou?
 
-Het beste platform hangt af van je winkel en van jou. Zo kijken wij
-ernaar:
+Shopify past bij wie minder technisch beheer wil. WooCommerce geeft
+meer vrijheid, maar vraagt onderhoud. Lightspeed is het bekijken waard
+als de kassa het hart van je zaak is.
 
-| Platform | Past goed bij | Past minder goed bij |
-|---|---|---|
-| Shopify | wie wil verkopen zonder naar de techniek om te kijken | wie de checkout of bestelregels helemaal zelf wil bepalen |
-| WooCommerce | wie zelf aan de winkel bouwt, of iemand heeft die dat doet | wie geen updates en back-ups wil regelen |
-| Lightspeed | wie vooral in de fysieke winkel verkoopt, met meerdere kassa's | wie vooral online verkoopt en wil groeien |
-
-Twee voorbeelden uit onze praktijk. Een groothandel twijfelde tussen
-Lightspeed en Shopify, omdat hij twee webshops op één voorraad wilde.
-We rekenden beide door en adviseerden Shopify. De keuze is aan hem.
-
-Een andere groothandel wilde een toeslag per betaalmethode. Dat kon
-niet op zijn Shopify-abonnement. Op WooCommerce had het wel gekund. Dat
-schreven we op in
+De doorslag zit vaak in één eis. Een groothandel wilde een toeslag per
+betaalmethode. Zijn Shopify-abonnement liet dat niet toe; WooCommerce
+wel. Lees
 [[https://webwinkelverhuis.nl/blog/shopify-checkout-aanpassen-wanneer-zelf-hosten-loont.html][wanneer WooCommerce een beter alternatief is]].
 
-* Wat het kost om naar Lightspeed te verhuizen
+* Dezelfde prijs, meer bouwtijd
 
-Hetzelfde als naar Shopify of WooCommerce. Ons programma schrijft nu
-naar Shopify. De uitvoer naar Lightspeed bouwen we zodra een klant
-ervoor kiest, en dat werk rekenen we niet door. Dat vraagt extra tijd.
-Voordat je akkoord gaat met de offerte, spreken we af hoeveel tijd jouw
-migratie vraagt en wanneer we kunnen starten. De richttijd van ongeveer
-een maand voor een migratie naar Shopify geldt hier dus niet zomaar.
+Een verhuizing naar Lightspeed kost hetzelfde als naar Shopify of
+WooCommerce. De Lightspeed-uitvoer van ons migratieprogramma bouwen we
+voor de eerste klant, zonder meerprijs. Dat vraagt extra tijd; je krijgt
+de planning voordat je akkoord gaat met de offerte.
 
-Vertel ons wat je winkel nodig heeft en welk platform je overweegt.
-We adviseren wat bij je past en spreken de planning vooraf met je af.
-[[https://meet.webwinkelverhuis.nl][Plan een gesprek]] of
+Weten wat bij jouw winkel past?
+[[https://meet.webwinkelverhuis.nl][Plan een gratis gesprek]] of
 [[https://webwinkelverhuis.nl/prijzen.html?doel=lightspeed#rekenhulp][bereken je prijs]].
