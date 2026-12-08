@@ -29,8 +29,16 @@ function modelLoaded(viewer) {
   });
 }
 
+// Decision: a failed download offers a page reload instead of a second
+// attempt. model-viewer 4.4.0 keeps a failed model or decoder in its cache,
+// so trying the same address again fails without a request.
+function offerReload(button) {
+  button.disabled = false;
+  button.textContent = 'Mislukt, probeer opnieuw';
+  button.addEventListener('click', () => location.reload(), { once: true });
+}
+
 async function showModel(button) {
-  const label = button.textContent;
   button.disabled = true;
   button.textContent = 'Laden…';
   let viewer;
@@ -47,13 +55,12 @@ async function showModel(button) {
     viewer.focus();
   } catch (error) {
     viewer?.remove();
-    button.disabled = false;
-    button.textContent = 'Laden lukte niet. ' + label;
+    offerReload(button);
     throw error;
   }
 }
 
 for (const button of document.querySelectorAll('button[data-model]')) {
   button.hidden = false;
-  button.addEventListener('click', () => showModel(button));
+  button.addEventListener('click', () => showModel(button), { once: true });
 }
