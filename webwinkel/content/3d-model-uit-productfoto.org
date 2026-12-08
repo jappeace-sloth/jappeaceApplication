@@ -2,18 +2,13 @@
 #+DATE: 2026-12-08
 #+CATEGORY: webshop
 #+TAGS: 3d, productfoto's, ai
-#+SUMMARY: In een winkel pakt een klant je product op en draait het rond. Dat kan nu ook in je webshop, op elk platform, met de productfoto die je al hebt. Probeer het zelf met een schoen en een fauteuil.
+#+SUMMARY: Laat klanten je producten ronddraaien op je productpagina. Wij maken 3D-modellen van je bestaande foto's. Bekijk de voorbeelden, de kosten en hoe je begint met een proef.
 
-In een schoenenwinkel pakt een klant een schoen op, draait hem om en
-bekijkt de neus en de hak. In je webshop moet hij het vaak doen met één
-foto.
+Laat je klanten een schoen, meubel of apparaat van alle kanten bekijken.
+Wij maken van je bestaande productfoto een draaibaar 3D-model voor je
+productpagina. Je klant draait het met zijn muis of vinger.
 
-Wij maken van die foto een 3D-model voor op je productpagina. Je klant
-draait het product zelf rond, met zijn muis of zijn vinger. Jij hoeft
-niets opnieuw te fotograferen, en het werkt op elk webshopplatform.
-
-Hieronder zie je eerst een gewone productfoto en daarna het 3D-model
-dat we ervan maakten. Probeer het maar:
+Probeer het hieronder: links de foto, rechts het model dat we ervan maakten.
 
 #+BEGIN_EXPORT html
 <figure>
@@ -25,17 +20,9 @@ dat we ervan maakten. Probeer het maar:
 </figure>
 #+END_EXPORT
 
-* Minder twijfel voor je klant
-
-Wie een product van alle kanten kan bekijken, weet beter wat hij koopt.
-Bij het modemerk Rebecca Minkoff legden bezoekers die een product in 3D
-bekeken, het 44% vaker in hun winkelwagen dan bezoekers die dat niet
-deden, [[https://www.shopify.com/blog/3d-ecommerce][schrijft Shopify]].
-Wie in 3D kijkt, heeft misschien al meer interesse, en het verschilt per
-winkel. Probeer het daarom eerst bij je bestsellers.
-
-Ook voor meubels is het handig. Hoe ziet deze fauteuil er van achteren
-uit, als hij midden in de kamer staat?
+Vooral bij producten waarbij de vorm telt, geeft een draaibaar model
+je klant meer zicht op wat hij koopt. Denk aan de hak van een schoen
+of de achterkant van een fauteuil die midden in de kamer komt te staan.
 
 #+BEGIN_EXPORT html
 <figure>
@@ -48,49 +35,28 @@ uit, als hij midden in de kamer staat?
 <script type="module" src="/assets/3d/draaibaar.js"></script>
 #+END_EXPORT
 
-* Zo pakken we het aan
+* Eerst een proef met jouw producten
 
-Een webwinkel met bijna 70.000 producten vroeg ons om zo'n draaibare
-weergave. We begonnen met vier heel verschillende producten uit die
-catalogus: een apparaat, een handschoen, glaswerk en een groepsfoto van
-flessen. Van alle vier kregen we een bruikbaar 3D-model. De foto's van
-die winkel zijn niet van ons, daarom zie je hier een schoen en een
-fauteuil.
+We beginnen met een paar van je eigen productfoto's. Jij controleert de
+modellen voordat ze in je webshop komen. Daarbij zijn er vier beperkingen:
 
-Zo doen we het bij jou ook: eerst een proef met je eigen producten. Jij
-bekijkt de modellen en keurt ze goed voordat ze in je winkel komen. Let
-daarbij op vier dingen:
-
-- AI bedenkt wat niet op de foto staat. Klopt de achterkant niet met het
-  echte product, dan keur je het model af.
-- Eén product per foto werkt het best. Staan er twee varianten op de
-  foto, dan komen ze allebei in het model.
+- AI vult onzichtbare kanten zelf in. Kloppen die niet, dan keur je het model af.
+- Eén product per foto werkt het best. Meerdere varianten komen samen in het model.
 - Glas wordt niet doorzichtig.
 - Kleine tekst op een etiket wordt niet scherper dan op de foto.
 
 Zijn je foto's te klein of wazig? Dan kunnen we ze eerst
 [[https://webwinkelverhuis.nl/blog/scherpere-productfotos-een-mooiere-webshop-meer-kans-op-verkoop.html][opknappen]].
 
-* Op elk platform
+De weergave werkt op elk webshopplatform, waaronder Shopify, WooCommerce,
+Lightspeed en CCV Shop. Je hoeft er niet voor te verhuizen.
 
-Draait je winkel op Shopify, WooCommerce, Lightspeed, CCV Shop of iets
-anders? Dat maakt niet uit. De weergave is een los onderdeel dat we in
-je productpagina zetten, net als op deze pagina. Je hoeft er dus niet
-voor te verhuizen.
+* Wat kost het?
 
-* Ook voor je hele catalogus
-
-In theorie kunnen we dit voor je hele catalogus doen. Elk product met
-een goede foto kan een 3D-model krijgen, of je er nu honderd verkoopt of
-tienduizenden.
-
-Voor het maken van een 3D-model rekenen we nu €1 per product, excl. btw.
-Bij een grote catalogus loopt dat op: 500 modellen kosten €500, en
-20.000 modellen kosten €20.000. Je kunt ook klein beginnen, met
-producten waarbij de vorm telt, zoals schoenen, meubels en apparaten.
-
-Voor de proef en het inrichten van de weergave spreken we vooraf een
-vaste prijs af.
+Een 3D-model maken kost €1 per product, excl. btw. Voor de proef en het
+plaatsen van de weergave in je webshop spreken we vooraf een vaste prijs af.
+Begin bijvoorbeeld met je bestsellers. Bevalt het, dan kun je uitbreiden
+naar meer producten of je hele catalogus, voor zover de foto's geschikt zijn.
 
 Benieuwd hoe jouw producten eruitzien in 3D?
 [[https://meet.webwinkelverhuis.nl][Plan een vrijblijvend gesprek]]
