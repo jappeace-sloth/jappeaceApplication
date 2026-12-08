@@ -1,0 +1,60 @@
+#+TITLE: Laat klanten je producten van alle kanten bekijken in 3D
+#+DATE: 2026-12-08
+#+CATEGORY: webshop
+#+TAGS: 3d, productfoto's, ai
+#+SUMMARY: Laat klanten je producten ronddraaien op je productpagina. Wij maken 3D-modellen van je bestaande foto's. Bekijk de voorbeelden, de kosten en hoe je begint met een proef.
+
+Laat je klanten een schoen, meubel of apparaat van alle kanten bekijken.
+Wij maken van je bestaande productfoto een draaibaar 3D-model voor je
+productpagina. Je klant draait het met zijn muis of vinger.
+
+Probeer het hieronder: links de foto, rechts het model dat we ervan maakten.
+
+#+BEGIN_EXPORT html
+<figure>
+<div class="foto-en-3d" style="--verhouding: 4 / 3">
+<div><img src="/assets/3d/schoen-foto.jpg" width="900" height="675" alt="Productfoto van een roodbruine leren herenschoen met veters, schuin van opzij" /></div>
+<div><img src="/assets/3d/schoen-3d.jpg" width="900" height="675" alt="3D-model van dezelfde schoen, gezien vanaf de andere kant" /><button type="button" class="cta-button" hidden data-model="/assets/3d/schoen.glb" data-orbit="215deg 68deg 92%" data-alt="Draaibaar 3D-model van een roodbruine leren herenschoen">Draai de schoen</button></div>
+</div>
+<figcaption>De foto toont de schoen van één kant. De andere kant en de hak heeft AI aangevuld. Foto: Wikipedia-ce op <a href="https://commons.wikimedia.org/wiki/File:Shoe-Norway-Cotto.jpg">Wikimedia Commons</a> (CC0).</figcaption>
+</figure>
+#+END_EXPORT
+
+Vooral bij producten waarbij de vorm telt, geeft een draaibaar model
+je klant meer zicht op wat hij koopt. Denk aan de hak van een schoen
+of de achterkant van een fauteuil die midden in de kamer komt te staan.
+
+#+BEGIN_EXPORT html
+<figure>
+<div class="foto-en-3d" style="--verhouding: 4 / 5">
+<div><img src="/assets/3d/fauteuil-foto.jpg" width="800" height="1000" loading="lazy" alt="Foto van een fauteuil met groen fluweel en een licht houten frame, schuin van voren" /></div>
+<div><img src="/assets/3d/fauteuil-3d.jpg" width="800" height="1000" loading="lazy" alt="3D-model van dezelfde fauteuil, schuin van achteren" /><button type="button" class="cta-button" hidden data-model="/assets/3d/fauteuil.glb" data-orbit="225deg 72deg 112%" data-alt="Draaibaar 3D-model van een fauteuil met groen fluweel">Draai de fauteuil</button></div>
+</div>
+<figcaption>Ook dit model komt van één foto. Foto: The Metropolitan Museum of Art, via <a href="https://commons.wikimedia.org/wiki/File:Armchair_MET_DT283449.jpg">Wikimedia Commons</a> (CC0).</figcaption>
+</figure>
+<script type="module" src="/assets/3d/draaibaar.js"></script>
+#+END_EXPORT
+
+* Eerst een proef met jouw producten
+
+We beginnen met een gecontroleerde proef op een kleine selectie van je
+producten. Samen beoordelen we of de modellen je producten goed weergeven.
+Ben je tevreden, dan proberen we een grotere selectie voordat we verder
+uitbreiden. Jij beslist welke modellen in je webshop komen.
+
+Zijn je foto's te klein of wazig? Dan kunnen we ze eerst
+[[https://webwinkelverhuis.nl/blog/scherpere-productfotos-een-mooiere-webshop-meer-kans-op-verkoop.html][opknappen]].
+
+De weergave werkt op elk webshopplatform, waaronder Shopify, WooCommerce,
+Lightspeed en CCV Shop. Je hoeft er niet voor te verhuizen.
+
+* Wat kost het?
+
+Een 3D-model maken kost €1 per product, excl. btw. Voor de proef en het
+plaatsen van de weergave in je webshop spreken we vooraf een vaste prijs af.
+Zo kun je klein beginnen en bij goede resultaten stapsgewijs uitbreiden
+naar je hele catalogus.
+
+Benieuwd hoe jouw producten eruitzien in 3D?
+[[https://meet.webwinkelverhuis.nl][Plan een vrijblijvend gesprek]]
+of mail naar [[mailto:jappie@webwinkelverhuis.nl][jappie@webwinkelverhuis.nl]].
