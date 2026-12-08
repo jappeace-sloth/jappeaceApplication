@@ -1,59 +1,74 @@
-#+TITLE: Van productfoto naar draaibaar 3D-model
+#+TITLE: Laat klanten je producten van alle kanten bekijken in 3D
 #+DATE: 2026-12-08
 #+CATEGORY: shopify
 #+TAGS: shopify, 3d, productfoto's, ai
-#+SUMMARY: Laat klanten je product van alle kanten bekijken, zonder nieuwe fotoshoot. Draai zelf een schoen en een fauteuil rond, en lees wat het kost voor een hele catalogus.
+#+SUMMARY: In een winkel pakt een klant je product op en draait het rond. Dat kan nu ook in je webshop, met de productfoto die je al hebt. Probeer het zelf met een schoen en een fauteuil.
 
-Draai deze schoen eens rond. We hadden er maar één foto van. De
-andere kanten heeft AI erbij gemaakt.
+In een schoenenwinkel pakt een klant een schoen op, draait hem om en
+bekijkt de neus en de hak. In je webshop moet hij het vaak doen met één
+foto.
+
+Wij maken van die foto een 3D-model voor op je productpagina. Je klant
+draait het product zelf rond, met zijn muis of zijn vinger. Jij hoeft
+niets opnieuw te fotograferen.
+
+Hieronder zie je eerst een gewone productfoto en daarna het 3D-model
+dat we ervan maakten. Probeer het maar:
 
 #+BEGIN_EXPORT html
 <figure>
 <div class="foto-en-3d" style="--verhouding: 4 / 3">
 <div><img src="/assets/3d/schoen-foto.jpg" width="900" height="675" alt="Productfoto van een roodbruine leren herenschoen met veters, schuin van opzij" /></div>
-<div><img src="/assets/3d/schoen-3d.jpg" width="900" height="675" alt="Het 3D-model van dezelfde schoen, vanuit dezelfde hoek" /><button type="button" class="cta-button" hidden data-model="/assets/3d/schoen.glb" data-orbit="120deg 75deg 76%" data-alt="Draaibaar 3D-model van een roodbruine leren herenschoen">Draai de schoen</button></div>
+<div><img src="/assets/3d/schoen-3d.jpg" width="900" height="675" alt="3D-model van dezelfde schoen, gezien vanaf de andere kant" /><button type="button" class="cta-button" hidden data-model="/assets/3d/schoen.glb" data-orbit="215deg 68deg 92%" data-alt="Draaibaar 3D-model van een roodbruine leren herenschoen">Draai de schoen</button></div>
 </div>
-<figcaption>De enige foto die we gebruikten, en het 3D-model dat AI ervan maakte. Foto: Wikipedia-ce op <a href="https://commons.wikimedia.org/wiki/File:Shoe-Norway-Cotto.jpg">Wikimedia Commons</a> (CC0).</figcaption>
+<figcaption>De foto toont de schoen van één kant. De andere kant en de hak heeft AI aangevuld. Foto: Wikipedia-ce op <a href="https://commons.wikimedia.org/wiki/File:Shoe-Norway-Cotto.jpg">Wikimedia Commons</a> (CC0).</figcaption>
 </figure>
 #+END_EXPORT
 
-Zo bekijkt een klant je product van alle kanten, zonder dat jij
-opnieuw hoeft te fotograferen. Dat werkt ook voor meubels:
+* Minder twijfel voor je klant
+
+Wie een product van alle kanten kan bekijken, weet beter wat hij koopt.
+Volgens
+[[https://www.shopify.com/blog/3d-ecommerce][Shopify]]
+melden winkels met 3D gemiddeld 94% meer conversie dan met alleen
+foto's. Hoe dat is gemeten, staat er niet bij, en het verschilt per
+winkel. Probeer het daarom eerst bij je bestsellers.
+
+Ook voor meubels is het handig. Hoe ziet deze fauteuil er van achteren
+uit, als hij midden in de kamer staat?
 
 #+BEGIN_EXPORT html
 <figure>
 <div class="foto-en-3d" style="--verhouding: 4 / 5">
 <div><img src="/assets/3d/fauteuil-foto.jpg" width="800" height="1000" loading="lazy" alt="Foto van een fauteuil met groen fluweel en een licht houten frame, schuin van voren" /></div>
-<div><img src="/assets/3d/fauteuil-3d.jpg" width="800" height="1000" loading="lazy" alt="Het 3D-model van dezelfde fauteuil, vanuit dezelfde hoek" /><button type="button" class="cta-button" hidden data-model="/assets/3d/fauteuil.glb" data-orbit="120deg 75deg 112%" data-alt="Draaibaar 3D-model van een fauteuil met groen fluweel">Draai de fauteuil</button></div>
+<div><img src="/assets/3d/fauteuil-3d.jpg" width="800" height="1000" loading="lazy" alt="3D-model van dezelfde fauteuil, schuin van achteren" /><button type="button" class="cta-button" hidden data-model="/assets/3d/fauteuil.glb" data-orbit="225deg 72deg 112%" data-alt="Draaibaar 3D-model van een fauteuil met groen fluweel">Draai de fauteuil</button></div>
 </div>
-<figcaption>Kijk ook eens naar de achterkant: die stond niet op de foto. Foto: The Metropolitan Museum of Art, via <a href="https://commons.wikimedia.org/wiki/File:Armchair_MET_DT283449.jpg">Wikimedia Commons</a> (CC0).</figcaption>
+<figcaption>Ook dit model komt van één foto. Foto: The Metropolitan Museum of Art, via <a href="https://commons.wikimedia.org/wiki/File:Armchair_MET_DT283449.jpg">Wikimedia Commons</a> (CC0).</figcaption>
 </figure>
 <script type="module" src="/assets/3d/draaibaar.js"></script>
 #+END_EXPORT
 
-* Vier producten uit een catalogus van bijna 70.000
+* Zo pakken we het aan
 
-Een webwinkel met bijna 70.000 producten vroeg ons om een draaibare
-productweergave. We probeerden het eerst met vier heel verschillende
-producten uit die catalogus: een apparaat, een handschoen, glaswerk en
-een groepsfoto van flessen. Van alle vier kregen we een bruikbaar
-3D-model.
+Een webwinkel met bijna 70.000 producten vroeg ons om zo'n draaibare
+weergave. We begonnen met vier heel verschillende producten uit die
+catalogus: een apparaat, een handschoen, glaswerk en een groepsfoto van
+flessen. Van alle vier kregen we een bruikbaar 3D-model. De foto's van
+die winkel zijn niet van ons, daarom zie je hier een schoen en een
+fauteuil.
 
-De foto's van die winkel laten we hier niet zien, want die zijn niet
-van ons. De schoen en de fauteuil maakten we op dezelfde manier.
+Zo doen we het bij jou ook: eerst een proef met je eigen producten. Jij
+bekijkt de modellen en keurt ze goed voordat ze in je winkel komen. Let
+daarbij op vier dingen:
 
-* Waar je op moet letten
-
+- AI bedenkt wat niet op de foto staat. Klopt de achterkant niet met het
+  echte product, dan keur je het model af.
 - Eén product per foto werkt het best. Staan er twee varianten op de
   foto, dan komen ze allebei in het model.
-- AI verzint wat niet op de foto staat. De achterkant van je product
-  kan er in het echt dus anders uitzien.
 - Glas wordt niet doorzichtig.
 - Kleine tekst op een etiket wordt niet scherper dan op de foto.
 
-Daarom beginnen we met een proef. Jij bekijkt de modellen en keurt ze
-goed voordat ze in je winkel komen. Zijn je foto's te klein of wazig?
-Dan kunnen we ze eerst
+Zijn je foto's te klein of wazig? Dan kunnen we ze eerst
 [[https://webwinkelverhuis.nl/blog/scherpere-productfotos-een-mooiere-webshop-meer-kans-op-verkoop.html][opknappen]].
 
 * Kan dat voor je hele catalogus?
@@ -74,9 +89,9 @@ De aantallen komen van
 (december 2026). Voor de proef en het inrichten van de weergave
 spreken we vooraf een vaste prijs af.
 
-Begin dus met de producten waarbij de vorm telt, zoals schoenen,
-meubels en apparaten, of met je bestsellers.
+Je hoeft dus niet alles in één keer te doen. Begin met producten waarbij
+de vorm telt, zoals schoenen, meubels en apparaten.
 
-Benieuwd wat het voor jouw winkel kan doen?
+Benieuwd hoe jouw producten eruitzien in 3D?
 [[https://meet.webwinkelverhuis.nl][Plan een vrijblijvend gesprek]]
 of mail naar [[mailto:jappie@webwinkelverhuis.nl][jappie@webwinkelverhuis.nl]].

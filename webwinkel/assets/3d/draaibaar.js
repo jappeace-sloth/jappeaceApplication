@@ -1,4 +1,5 @@
-// Turns each "button[data-model]" on a blog page into a 3D viewer.
+// Turns each still with a "button[data-model]" on a blog page into a 3D
+// viewer, once the reader clicks the still or its button.
 //
 // Decision: the viewer (290 kB compressed) and the model (2 to 3 MB) load
 // after a click, not with the page, so the article stays fast on a phone.
@@ -12,7 +13,11 @@ function createViewer(ModelViewerElement, button) {
   viewer.alt = button.dataset.alt;
   viewer.cameraControls = true;
   viewer.cameraOrbit = button.dataset.orbit;
+  // Turns at once, so the reader sees that it is 3D, and stops for good
+  // when they take over.
   viewer.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  viewer.autoRotateDelay = 0;
+  viewer.rotationPerSecond = '30deg';
   viewer.interactionPrompt = 'none';
   viewer.shadowIntensity = 1;
   viewer.loading = 'eager';
@@ -29,16 +34,29 @@ function modelLoaded(viewer) {
   });
 }
 
+function showHintUntilTurned(viewer) {
+  const hint = document.createElement('span');
+  hint.className = 'draai-hint';
+  hint.textContent = 'Sleep om te draaien';
+  viewer.after(hint);
+  viewer.addEventListener('camera-change', function stopTurning(event) {
+    if (event.detail.source !== 'user-interaction') return;
+    viewer.removeEventListener('camera-change', stopTurning);
+    viewer.autoRotate = false;
+    hint.remove();
+  });
+}
+
 // Decision: a failed download offers a page reload instead of a second
 // attempt. model-viewer 4.4.0 keeps a failed model or decoder in its cache,
 // so trying the same address again fails without a request.
-function offerReload(button) {
+function offerReload(pane, button) {
   button.disabled = false;
   button.textContent = 'Mislukt, probeer opnieuw';
-  button.addEventListener('click', () => location.reload(), { once: true });
+  pane.addEventListener('click', () => location.reload(), { once: true });
 }
 
-async function showModel(button) {
+async function showModel(pane, button) {
   button.disabled = true;
   button.textContent = 'Laden…';
   let viewer;
@@ -50,17 +68,19 @@ async function showModel(button) {
     viewer.src = button.dataset.model;
     button.before(viewer);
     await loaded;
-    button.parentElement.querySelector('img').remove();
+    pane.querySelector('img').remove();
     button.remove();
+    showHintUntilTurned(viewer);
     viewer.focus();
   } catch (error) {
     viewer?.remove();
-    offerReload(button);
+    offerReload(pane, button);
     throw error;
   }
 }
 
 for (const button of document.querySelectorAll('button[data-model]')) {
+  const pane = button.parentElement;
   button.hidden = false;
-  button.addEventListener('click', () => showModel(button), { once: true });
+  pane.addEventListener('click', () => showModel(pane, button), { once: true });
 }
