@@ -486,8 +486,8 @@ begeleideMigratieKaart plek =
       H.preEscapedToHtml ("vanaf &euro;" <> migratieBasisprijsEuro <> " ")
       H.small "eenmalig"
     H.ul $ do
-      H.li "Wij verhuizen je producten, klanten en orders, en je oude links blijven werken"
-      H.li "Wij dragen het risico"
+      H.li "Wij verhuizen je producten, categorie\235n en pagina's, en je oude links blijven werken; klanten en orders neem je mee als optie"
+      H.li "Je betaalt pas na een geslaagde migratie"
       H.li $ case plek of
         NaastDoeHetZelf -> "Duurder dan zelf doen, maar met garanties"
         MetTeDuurPaneel -> "Een vaste prijs, met garanties"
@@ -666,7 +666,7 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
 homeFaq :: [(FaqQuestion, FaqAnswer)]
 homeFaq =
   [ ( "Kan mijn webshop verhuisd worden?"
-    , faqAnswerText "Vrijwel altijd. Producten, teksten, afbeeldingen, klanten en de categoriestructuur zetten we geautomatiseerd over vanaf MijnWebwinkel, CCV Shop, Lightspeed en andere platformen, inclusief 301-redirects van al je oude URLs zodat je Google-posities meeverhuizen." )
+    , faqAnswerText "Vrijwel altijd. Producten, teksten, afbeeldingen en de categoriestructuur zetten we geautomatiseerd over vanaf MijnWebwinkel, CCV Shop, Lightspeed en andere platformen, inclusief 301-redirects van al je oude URLs, zodat je vindbaarheid in Google zo goed mogelijk behouden blijft. Klanten en orders neem je mee als optie." )
   , ( "Naar welk platform kan ik het beste verhuizen?"
     , faqAnswerText "Shopify voor minder technisch beheer, WooCommerce voor meer vrijheid, Lightspeed als je fysieke winkel en kassa centraal staan. Wat het beste past, hangt af van je assortiment en koppelingen. We helpen je kiezen in een gratis gesprek; in de rekenhulp kun je de keuze openlaten." )
   , ( "Hoe lang duurt een migratie?"
@@ -1440,7 +1440,8 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
         H.a ! A.href "/prijzen.html?weergave=uitgebreid#rekenhulp" $ "de rekenhulp"
         toHtml (" zie je meteen wat dat kost, en je krijgt vooraf \233\233n vaste prijs voor wat je kiest. Shopify zelf betaal je los: Basic kost \8364"
           <> shopifyBasicJaarlijksEuroPerMaand
-          <> " per maand bij jaarlijkse betaling, en apps die je erbij kiest rekenen hun eigen abonnement."
+          <> " per maand bij jaarlijkse betaling (prijspeil " <> shopifyPrijspeil
+          <> "), en apps die je erbij kiest rekenen hun eigen abonnement."
           :: Text)
       H.p ! A.class_ "engagement-note" $ "Je blog, kortingscodes en cadeaubonnen gaan ook mee. Als aparte dienst doen we ook grootschalige aanpassingen aan je productdata tijdens de migratie, zoals prijsaanpassingen, het opschonen van beschrijvingen of beschrijvingen voor Google bij al je afbeeldingen (alt-teksten)."
 
@@ -1501,7 +1502,7 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
         "1376" "768")
       (H.div ! A.class_ "testimonials" $
         H.blockquote $ do
-          H.p "Wij doen de verhuizing van begin tot eind. Je bekijkt alles eerst in een testshop naast je huidige winkel, en pas als jij er klaar voor bent gaat de nieuwe shop live. Ook daarna kun je bij ons terecht."
+          H.p "Wij doen de verhuizing van begin tot eind. Je bekijkt alles eerst in een testshop naast je huidige winkel, en pas als jij er klaar voor bent gaat de nieuwe shop live."
           H.p $ do
             H.a ! A.href "/waarom-mijnwebwinkel.html" $ "Waarom wordt MijnWebwinkel niet meer doorontwikkeld?"
             H.preEscapedToHtml (" &rarr;" :: Text)
@@ -1512,7 +1513,8 @@ mijnwebwinkelMigrationPage = webwinkelBaseTemplate migrationMeta $
       , WaaromPunt "Geautomatiseerd" "Geen handmatig overtypen, geen kopieerfouten."
       , WaaromPunt "Gecontroleerd" "Het programma telt na afloop alles na, van elk product tot elke klant."
       , WaaromPunt "Oude links blijven werken" "Elke oude link stuurt door naar de juiste nieuwe pagina, zodat je vindbaarheid zo goed mogelijk behouden blijft."
-      , WaaromPunt "Twaalf maanden nazorg" "Is bij de verhuizing iets niet goed overgezet, dan herstellen we het gratis. Dat kun je tot twaalf maanden na de livegang melden."
+      , WaaromPunt "Meertalig" "Vertalingen correct gekoppeld via de offici\235le koppelingen van je nieuwe platform."
+      , WaaromPunt "Fouten in de verhuizing gratis hersteld" "Is bij de livegang iets niet goed overgezet, of werkte het toen al anders dan in je offerte, dan herstellen we het gratis. Melden kan tot twaalf maanden na de livegang; latere wijzigingen van jou, een ander, Shopify of een app vallen daarbuiten."
       , WaaromPunt "Vaste prijs" "Geen uurtarief: vooraf \233\233n vaste prijs voor de onderdelen die je kiest."
       ]
 
@@ -1595,7 +1597,7 @@ mijnwebwinkelFaq =
         H.a ! A.href exporterAanmeldUrl $ "onze exporter"
         toHtml (" haal je je producten uit MijnWebwinkel als bestand dat je zo in Shopify importeert, en je orders als bestand voor Excel. Je begint met " <> welkomstPunten <> " gratis punten en betaalt daarna alleen voor wat je ophaalt. Het importeren, je thema en de doorverwijzingen voor Google regel je dan zelf.") )
   , ( "Kunnen jullie een website importeren naar Shopify?"
-    , faqAnswerText "Ja. Producten, teksten, afbeeldingen, klanten en de categoriestructuur van je bestaande website worden automatisch naar Shopify overgezet, inclusief automatische doorverwijzingen (301-redirects) van al je oude links, zodat je Google-posities meeverhuizen." )
+    , faqAnswerText "Ja. Producten, teksten, afbeeldingen en de categoriestructuur van je bestaande website worden automatisch naar Shopify overgezet, inclusief automatische doorverwijzingen (301-redirects) van al je oude links, zodat je vindbaarheid in Google zo goed mogelijk behouden blijft. Klanten en orders neem je mee als optie." )
   , ( "Worden spaarpunten ook overgezet?"
     , faqAnswerText "Ja, als je je klantaccounts meeneemt. De spaarpuntensaldi gaan dan mee naar het loyaliteitsprogramma van je nieuwe platform; de eerste 1.000 accounts met punten zitten in de prijs van de klantaccounts." )
   , ( "Verhuizen mijn pagina's, reviews en kortingscodes ook?"
