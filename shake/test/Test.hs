@@ -367,15 +367,21 @@ appLinkFollowsPlatform (landingsPagina, _, pagina) = testCase (show landingsPagi
       linksTheApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` rendered
   linksTheApp @?= (landingsPagina == MijnWebwinkelPagina)
 
+-- | What the card says on platforms without the app, each wording a
+-- promise that the do-it-yourself route costs nothing beyond its fetches.
+noSubscriptionPromises :: [Text]
+noSubscriptionPromises = ["abonnement", "alleen wat je ophaalt"]
+
 -- | The app has a subscription, so a card that links it must not promise
--- "geen abonnement"; the CSV export stays on offer either way.
+-- that there is none, in either wording; the CSV export stays on offer.
 diyCardOffersAppWhereListed :: LandingsPagina -> TestTree
 diyCardOffersAppWhereListed pagina = testCase (show pagina) $ do
   let card = TL.toStrict (renderHtml (doeHetZelfKaart pagina))
       linksApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` card
   linksApp @?= (shopifyAppAvailability pagina == ShopifyAppListed)
-  assertBool "the card links the app and promises no subscription"
-    (not (linksApp && "abonnement" `T.isInfixOf` card))
+  mapM_ (\promise -> assertBool ("the card links the app and promises " <> show promise)
+                       (not (linksApp && promise `T.isInfixOf` card)))
+    noSubscriptionPromises
   assertBool "the card does not link the CSV export"
     ("href=\"https://klanten.webwinkelverhuis.nl/exporter/registreren\"" `T.isInfixOf` card)
 

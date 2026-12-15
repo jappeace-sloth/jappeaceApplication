@@ -166,7 +166,7 @@ doeHetZelfKaart pagina =
     H.ul $ do
       H.li $ toHtml ("Wij leveren je producten, orders en oude links uit " <> bronInZin pagina <> " als bestanden")
       H.li "Je importeert ze in Shopify en bouwt je winkel zelf op"
-      H.li "Je betaalt alleen wat je ophaalt"
+      H.li (diyCardPaymentBullet (shopifyAppAvailability pagina))
       H.li $ toHtml ("Je eerste " <> freeProducts <> " producten zijn gratis")
       H.li ! A.class_ "let-op" $ "Op eigen risico"
     diyCardButtons (shopifyAppAvailability pagina)
@@ -182,8 +182,15 @@ diyCardButtons availability = H.div ! A.class_ "prijs-knoppen" $ case availabili
   NoShopifyApp ->
     H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button" $ "Probeer het gratis"
 
--- | Next to the app button the card leaves out "geen abonnement": the app
--- has a subscription once a shop buys points ('shopifyAppPriceSentence').
+-- | Next to the app button the card leaves out "alleen": the app adds a
+-- subscription once a shop buys points ('shopifyAppPriceSentence').
+diyCardPaymentBullet :: ShopifyAppAvailability -> Html
+diyCardPaymentBullet availability = case availability of
+  ShopifyAppListed -> "Je betaalt voor wat je ophaalt"
+  NoShopifyApp -> "Je betaalt alleen wat je ophaalt"
+
+-- | Leaves out "geen abonnement" next to the app button, for the same reason
+-- as 'diyCardPaymentBullet'.
 diyCardGuarantee :: ShopifyAppAvailability -> Html
 diyCardGuarantee availability = case availability of
   ShopifyAppListed -> " Geen offerte nodig"
