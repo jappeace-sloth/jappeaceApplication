@@ -36,7 +36,7 @@ import NieuwsbriefAangemeldPagina (nieuwsbriefAangemeldPagina)
 import OndersteuningPage (ondersteuningPage)
 import WoocommerceMigratiePagina (woocommerceMigrationPage)
 import SeveralShopsOneStorePage (severalShopsOneStorePage)
-import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), herkomstToken)
+import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, herkomstToken)
 import PageChrome (WebwinkelSchedulingLinkFout(..), faqAnswerHtml, faqPageJsonLd, humanDateForLang, renderFaqItem, webwinkelSchedulingLinkFout)
 import Templates (renderTagPage, renderIndexPage)
 import Types (Article(..), Lang(..), PaginationInfo(..), defaultSiteConfig)
@@ -241,6 +241,10 @@ main = defaultMain $
         , vierNulVierNoindexEnBuitenSitemap
         , nieuwsbriefBedankpaginaNoindexEnBuitenSitemap
         ]
+    , testGroup "only pages whose platform the app imports from link to the app"
+        (map appLinkFollowsPlatform landingsPaginas)
+    , testGroup "the do-it-yourself card, which promises no subscription, has no app link"
+        [diyCardCarriesNoAppLink]
     , testGroup "elke landingspagina biedt zelf verhuizen aan: als kaart of achter Te duur?"
         (map zelfVerhuizenWerkt landingsPaginas)
     , testGroup "artikelslug volgt de slug-header"
@@ -353,6 +357,23 @@ landingsPaginas =
   , (ZilverCmsPagina, ExporterBinnenkort, zilvercmsMigrationPage)
   , (WooCommercePagina, ExporterBinnenkort, woocommerceMigrationPage)
   ]
+
+-- | The App Store app imports from MijnWebwinkel only; a link to it on
+-- another platform's page would send that merchant to an app that cannot
+-- read their shop.
+appLinkFollowsPlatform :: (LandingsPagina, ExporterStand, Html) -> TestTree
+appLinkFollowsPlatform (landingsPagina, _, pagina) = testCase (show landingsPagina) $ do
+  let rendered = TL.toStrict (renderHtml pagina)
+      linksTheApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` rendered
+  linksTheApp @?= (landingsPagina == MijnWebwinkelPagina)
+
+-- | The app has a subscription; inside the card that promises "Geen
+-- offerte of abonnement", a link to it would contradict the card.
+diyCardCarriesNoAppLink :: TestTree
+diyCardCarriesNoAppLink = testCase "MijnWebwinkelPagina" $ do
+  let card = TL.toStrict (renderHtml (doeHetZelfKaart MijnWebwinkelPagina))
+  assertBool "the card promising no subscription links to the app"
+    (not ("apps.shopify.com" `T.isInfixOf` card))
 
 -- | Waar de exporter live staat, kiest de bezoeker tussen twee kaarten: de
 -- doe-het-zelf migratie naar de aanmelding van de exporter (de route van

@@ -46,7 +46,7 @@ import qualified Text.Blaze.Html5 as H
 import qualified Text.Blaze.Html5.Attributes as A
 
 import Types (SiteConfig(..), Article(..), Lang(..), PaginationInfo(..), articleLastmod)
-import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, exporterAanmeldUrl, exporterStand, teDuurKnop, welkomstPunten, zelfVerhuizenPaneel)
+import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, exporterAanmeldUrl, exporterStand, shopifyAppNote, shopifyAppPriceSentence, shopifyAppUrl, teDuurKnop, welkomstPunten, zelfVerhuizenPaneel)
 import PageChrome
   ( PageMeta(..)
   , vinkjeSvg
@@ -387,7 +387,7 @@ ctaTrackScript =
     <> "});});}"
     <> "track('a[href=\"/offerte.html\"]','offerte_knop_klik');"
     <> "track('a[href^=\"https://meet.webwinkelverhuis.nl\"]','gesprek_knop_klik');"
-    <> "var routes=[['a[href^=\"https://wa.me/\"]','whatsapp_klik'],['a[href^=\"mailto:\"]','mail_klik'],['a[href^=\"tel:\"]','bel_klik'],['a[href^=\"https://klanten.webwinkelverhuis.nl/exporter\"]','exporter_klik']];"
+    <> "var routes=[['a[href^=\"https://wa.me/\"]','whatsapp_klik'],['a[href^=\"mailto:\"]','mail_klik'],['a[href^=\"tel:\"]','bel_klik'],['a[href^=\"https://klanten.webwinkelverhuis.nl/exporter\"]','exporter_klik'],['a[href^=\"https://apps.shopify.com/webwinkelverhuis\"]','app_store_klik']];"
     <> "document.addEventListener('click',function(e){"
     <> "var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;"
     <> "routes.forEach(function(r){if(a.matches(r[0])&&window.gtag){"
@@ -464,10 +464,11 @@ shopifyPrijzenUrl = "https://www.shopify.com/nl/prijzen"
 prijzen :: LandingsPagina -> Html
 prijzen pagina = H.section ! A.class_ "prijs-sectie" ! A.id "prijzen" $
   case exporterStand pagina of
-    ExporterBeschikbaar ->
+    ExporterBeschikbaar -> do
       H.div ! A.class_ "prijs-kaarten" $ do
         doeHetZelfKaart pagina
         begeleideMigratieKaart NaastDoeHetZelf
+      shopifyAppNote pagina
     ExporterBinnenkort -> do
       begeleideMigratieKaart MetTeDuurPaneel
       zelfVerhuizenPaneel pagina
@@ -1596,7 +1597,9 @@ mijnwebwinkelFaq =
     , faqAnswerHtml $ do
         "Ja, naar Shopify. Met "
         H.a ! A.href exporterAanmeldUrl $ "onze exporter"
-        toHtml (" haal je je producten uit MijnWebwinkel als bestand dat je zo in Shopify importeert, en je orders als bestand voor Excel. Je begint met " <> welkomstPunten <> " gratis punten en betaalt daarna alleen voor wat je ophaalt. Het importeren, je thema en de doorverwijzingen voor Google regel je dan zelf.") )
+        toHtml (" haal je je producten uit MijnWebwinkel als bestand dat je zo in Shopify importeert, en je orders als bestand voor Excel. Je begint met " <> welkomstPunten <> " gratis punten en betaalt daarna alleen voor wat je ophaalt. Het importeren, je thema en de doorverwijzingen voor Google regel je dan zelf. Of installeer ")
+        H.a ! A.href shopifyAppUrl $ "onze app"
+        toHtml (" uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel. " <> shopifyAppPriceSentence) )
   , ( "Kunnen jullie een website importeren naar Shopify?"
     , faqAnswerText "Ja. Producten, teksten, afbeeldingen en de categoriestructuur van je bestaande website worden automatisch naar Shopify overgezet, inclusief automatische doorverwijzingen (301-redirects) van al je oude links, zodat je vindbaarheid in Google zo goed mogelijk behouden blijft. Klanten en orders neem je mee als optie." )
   , ( "Worden spaarpunten ook overgezet?"

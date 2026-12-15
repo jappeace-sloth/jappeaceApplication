@@ -19,6 +19,11 @@ module ZelfVerhuizenPaneel
   , ExporterStand(..)
   , exporterStand
   , exporterAanmeldUrl
+  , ShopifyAppAvailability(..)
+  , shopifyAppAvailability
+  , shopifyAppNote
+  , shopifyAppPriceSentence
+  , shopifyAppUrl
   , welkomstPunten
   , herkomstToken
   , teDuurKnop
@@ -106,6 +111,35 @@ exporterStand pagina = case pagina of
 exporterAanmeldUrl :: H.AttributeValue
 exporterAanmeldUrl = "https://klanten.webwinkelverhuis.nl/exporter/registreren"
 
+-- | The Webwinkelverhuis app's App Store listing. The app imports from
+-- MijnWebwinkel only (megavid klanten.webwinkelverhuis.nl Readme, "De
+-- Shopify-app"), so pages link to it through 'shopifyAppAvailability'.
+shopifyAppUrl :: H.AttributeValue
+shopifyAppUrl = "https://apps.shopify.com/webwinkelverhuis"
+
+-- | Whether the App Store app can import from a page's platform.
+data ShopifyAppAvailability
+  = ShopifyAppListed
+  | NoShopifyApp
+  deriving (Eq, Show)
+
+-- | The app's own price, from megavid Application.ShopifyApp.Pricing
+-- (shopWelcomePoints, subscriptionPrice, the packs) and its App Store
+-- listing; change it with those.
+shopifyAppPriceSentence :: Text
+shopifyAppPriceSentence =
+  "Je begint met 100 gratis punten. Meer punten koop je per pakket, vanaf 100 punten voor \8364" <> "5. Zolang je punten koopt of gekochte punten gebruikt, loopt daarnaast een abonnement van \8364" <> "4,99 per 30 dagen, dat je in de app opzegt. Prijzen excl. btw."
+
+shopifyAppAvailability :: LandingsPagina -> ShopifyAppAvailability
+shopifyAppAvailability pagina = case pagina of
+  Homepagina -> NoShopifyApp
+  MijnWebwinkelPagina -> ShopifyAppListed
+  CcvShopPagina -> NoShopifyApp
+  LightspeedPagina -> NoShopifyApp
+  MagentoPagina -> NoShopifyApp
+  ZilverCmsPagina -> NoShopifyApp
+  WooCommercePagina -> NoShopifyApp
+
 -- | Megavid's welkomstsaldo en tarief (Application.CreditTarief), zoals de
 -- pagina's ze beloven; verandert daar iets, dan hier ook. Megavid noemt
 -- ze in het portaal punten, dus de site ook.
@@ -133,6 +167,17 @@ doeHetZelfKaart pagina =
     H.p ! A.class_ "garantie" $ do
       H.preEscapedToHtml vinkjeSvg
       " Geen offerte of abonnement"
+
+-- | Goes under the price cards, not in the do-it-yourself card: that card
+-- promises no subscription, and the app has one.
+shopifyAppNote :: LandingsPagina -> Html
+shopifyAppNote pagina = case shopifyAppAvailability pagina of
+  ShopifyAppListed ->
+    H.p ! A.class_ "engagement-note" $ do
+      "Liever direct vanuit Shopify? "
+      H.a ! A.href shopifyAppUrl $ "Installeer onze app"
+      toHtml (" uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel. " <> shopifyAppPriceSentence)
+  NoShopifyApp -> pure ()
 
 -- | Voor een pagina waar de exporter het platform nog niet kan uitlezen.
 zelfVerhuizenPaneel :: LandingsPagina -> Html
