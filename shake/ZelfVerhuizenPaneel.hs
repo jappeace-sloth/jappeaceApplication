@@ -124,10 +124,11 @@ data ShopifyAppAvailability
   deriving (Eq, Show)
 
 -- | The app's own price, from megavid Application.ShopifyApp.Pricing
--- (shopWelcomePoints, subscriptionPrice); change it with those.
+-- (shopWelcomePoints, subscriptionPrice, the packs) and its App Store
+-- listing; change it with those.
 shopifyAppPriceSentence :: Text
 shopifyAppPriceSentence =
-  "Je begint met 100 gratis punten. Voor meer punten loopt er een abonnement van \8364" <> "4,99 per 30 dagen (excl. btw), dat je in de app opzegt."
+  "Je begint met 100 gratis punten. Meer punten koop je per pakket, vanaf 100 punten voor \8364" <> "5. Zolang je punten koopt of gekochte punten gebruikt, loopt daarnaast een abonnement van \8364" <> "4,99 per 30 dagen, dat je in de app opzegt. Prijzen excl. btw."
 
 shopifyAppAvailability :: LandingsPagina -> ShopifyAppAvailability
 shopifyAppAvailability pagina = case pagina of
