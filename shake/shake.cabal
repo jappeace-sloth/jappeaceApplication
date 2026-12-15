@@ -20,6 +20,7 @@ executable shake-blog
     PenguinTemplates
     WebwinkelTemplates
     WoocommerceMigratiePagina
+    SeveralShopsOneStorePage
     Slug
     Templates
     Types
@@ -63,6 +64,7 @@ test-suite unit
     Types
     WebwinkelTemplates
     WoocommerceMigratiePagina
+    SeveralShopsOneStorePage
   hs-source-dirs:   test .
   default-language: Haskell2010
   ghc-options:      -Wall -Werror

@@ -989,6 +989,31 @@ main { display: flex; flex-direction: column; }
 .whatsapp-bolletje:hover { background: #1eb457; color: var(--wit); transform: translateY(-2px); }
 .whatsapp-bolletje svg { width: 1.9rem; height: 1.9rem; }
 
+/* ---------- vergelijkingstabel (meerdere webshops) ---------- */
+
+.vergelijking { width: 100%; border-collapse: collapse; margin-block: 1.2rem 0.8rem; }
+.vergelijking th, .vergelijking td {
+  text-align: left; vertical-align: top;
+  padding: 0.75rem 0.9rem; border-top: 1px solid var(--lijn);
+}
+.vergelijking thead th { border-top: 0; font-family: var(--kop); color: var(--navy-diep); }
+.vergelijking tbody th { font-weight: 650; color: var(--navy-diep); width: 28%; }
+.vergelijking td { color: var(--grijs); }
+.vergelijking td.wij { color: var(--inkt); background: var(--groen-licht); }
+
+/* Phones: every row becomes a small block, data-label names the column. */
+@media (max-width: 700px) {
+  .vergelijking thead { display: none; }
+  .vergelijking, .vergelijking tbody, .vergelijking tr,
+  .vergelijking th, .vergelijking tbody th, .vergelijking td { display: block; width: auto; }
+  .vergelijking tr { padding-block: 0.6rem; border-top: 1px solid var(--lijn); }
+  .vergelijking th, .vergelijking td { border-top: 0; padding: 0.3rem 0.6rem; }
+  .vergelijking td::before {
+    content: attr(data-label); display: block;
+    font-size: 0.85rem; font-weight: 650; color: var(--navy-diep);
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 920px) {
