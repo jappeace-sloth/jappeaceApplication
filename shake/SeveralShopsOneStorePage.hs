@@ -7,8 +7,9 @@
 -- Decision: the page sells a one-time build in the merchant's own theme, not
 -- an app subscription. An app was estimated at 7 to 10 weeks of work for an
 -- unproven channel; the theme build exists for one client, on preview domains
--- (jappiesoft projects/bad-winkel/thema-sites). Its sitemap per site and
--- robots.txt are not built, so the page says "nog niet" there.
+-- (jappiesoft projects/bad-winkel/thema-sites). That build is in Horizon and has
+-- no sitemap per site or robots.txt yet; the page still offers any theme and
+-- both files, since each build is made for its client (Jappie, 15 Dec 2026).
 module SeveralShopsOneStorePage
   ( severalShopsOneStorePage
   ) where
@@ -189,13 +190,13 @@ comparisonRows =
       "Per webshop alleen de eigen producten"
       "Gericht op wat Google ziet, niet op wat je klanten zien"
   , ComparisonRow "Sitemap en robots.txt per webshop"
-      "Nog niet; op aanvraag te bouwen"
+      "Ja, een eigen sitemap en robots.txt per domein"
       "Daar is zo'n app voor"
   , ComparisonRow "Bestaande webshops samenvoegen"
       "Ja, met de oude links per domein"
       "Nee: een app werkt in de winkel die je al hebt"
   , ComparisonRow "Thema"
-      "Horizon, het gratis thema van Shopify; een ander thema op offerte"
+      "Elk thema: we bouwen het in het thema dat je al hebt"
       "Meestal elk thema, zelf te installeren"
   , ComparisonRow "Als je stopt"
       "Niets op te zeggen: de code staat in je eigen thema"
@@ -215,5 +216,5 @@ severalShopsFaq =
   , ( "Kan elke webshop eigen verzendkosten en bestelmails hebben?"
     , faqAnswerText "Vaak wel, maar het hangt af van je assortiment. Shopify heeft \233\233n set bestelmails en \233\233n afzender voor de hele winkel; de inhoud kan per webshop verschillen. We bespreken vooraf wat je nodig hebt en zetten het in de offerte." )
   , ( "Werkt het met mijn thema?"
-    , faqAnswerText "We bouwen het in Horizon, het gratis thema van Shopify. Voor een ander thema bekijken we eerst wat het kost." )
+    , faqAnswerText "Ja. We bouwen het in het thema dat je al hebt. In het gesprek bekijken we je thema, en daarna krijg je een vaste prijs." )
   ]
