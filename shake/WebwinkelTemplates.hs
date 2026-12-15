@@ -255,6 +255,7 @@ webwinkelBaseWith ogType includeFeed meta content =
             H.li $ H.a ! A.href "/migrate-magento.html" $ "Magento"
             H.li $ H.a ! A.href "/migrate-woocommerce.html" $ "WooCommerce"
             H.li $ H.a ! A.href "/migrate-zilvercms.html" $ "ZilverCMS"
+            H.li $ H.a ! A.href "/meerdere-webshops-een-shopify.html" $ "Meerdere webshops"
             H.li $ H.a ! A.href "/ondersteuning.html" $ "Ondersteuning"
             H.li $ H.a ! A.href (toValue ("mailto:" <> webwinkelEmail)) ! A.class_ "footer-mail" $ toHtml webwinkelEmail
             H.li $ H.a ! A.href "tel:+31644237437" $ "+31 6 4423 7437"
@@ -2755,6 +2756,7 @@ webwinkelverhuisStaticPages =
   , ("https://webwinkelverhuis.nl/migrate-magento.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-woocommerce.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-zilvercms.html", fromGregorian 2026 12 8)
+  , ("https://webwinkelverhuis.nl/meerdere-webshops-een-shopify.html", fromGregorian 2026 12 15)
   , ("https://webwinkelverhuis.nl/waarom-mijnwebwinkel.html", fromGregorian 2026 8 23)
   , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/over-ons.html", fromGregorian 2026 8 8)
