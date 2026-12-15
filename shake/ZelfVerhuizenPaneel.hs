@@ -21,6 +21,8 @@ module ZelfVerhuizenPaneel
   , exporterAanmeldUrl
   , ShopifyAppAvailability(..)
   , shopifyAppAvailability
+  , shopifyAppNote
+  , shopifyAppPriceSentence
   , shopifyAppUrl
   , welkomstPunten
   , herkomstToken
@@ -121,6 +123,12 @@ data ShopifyAppAvailability
   | NoShopifyApp
   deriving (Eq, Show)
 
+-- | The app's own price, from megavid Application.ShopifyApp.Pricing
+-- (shopWelcomePoints, subscriptionPrice); change it with those.
+shopifyAppPriceSentence :: Text
+shopifyAppPriceSentence =
+  "Je begint met 100 gratis punten. Voor meer punten loopt er een abonnement van \8364" <> "4,99 per 30 dagen (excl. btw), dat je in de app opzegt."
+
 shopifyAppAvailability :: LandingsPagina -> ShopifyAppAvailability
 shopifyAppAvailability pagina = case pagina of
   Homepagina -> NoShopifyApp
@@ -153,22 +161,21 @@ doeHetZelfKaart pagina =
       H.li "Je importeert ze in Shopify en bouwt je winkel zelf op"
       H.li "Je betaalt alleen wat je ophaalt"
       H.li ! A.class_ "let-op" $ "Op eigen risico"
-    -- Above the buttons, not below: the buttons of both cards must stay
-    -- level, and that only works with the same content under them.
-    shopifyAppRoute pagina
     H.div ! A.class_ "prijs-knoppen" $
       H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button" $ "Probeer het gratis"
     H.p ! A.class_ "garantie" $ do
       H.preEscapedToHtml vinkjeSvg
       " Geen offerte of abonnement"
 
-shopifyAppRoute :: LandingsPagina -> Html
-shopifyAppRoute pagina = case shopifyAppAvailability pagina of
+-- | Goes under the price cards, not in the do-it-yourself card: that card
+-- promises no subscription, and the app has one.
+shopifyAppNote :: LandingsPagina -> Html
+shopifyAppNote pagina = case shopifyAppAvailability pagina of
   ShopifyAppListed ->
-    H.p ! A.class_ "app-route" $ do
+    H.p ! A.class_ "engagement-note" $ do
       "Liever direct vanuit Shopify? "
       H.a ! A.href shopifyAppUrl $ "Installeer onze app"
-      " uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel."
+      toHtml (" uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel. " <> shopifyAppPriceSentence)
   NoShopifyApp -> pure ()
 
 -- | Voor een pagina waar de exporter het platform nog niet kan uitlezen.
