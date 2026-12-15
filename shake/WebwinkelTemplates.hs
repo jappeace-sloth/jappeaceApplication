@@ -2763,7 +2763,7 @@ webwinkelverhuisStaticPages =
   , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/over-ons.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/contact.html", fromGregorian 2026 8 8)
-  , ("https://webwinkelverhuis.nl/ondersteuning.html", fromGregorian 2026 10 15)
+  , ("https://webwinkelverhuis.nl/ondersteuning.html", fromGregorian 2026 12 15)
   ]
 
 webwinkelStaticSitemapEntry :: (Text, Day) -> Text
