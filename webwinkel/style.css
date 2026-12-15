@@ -742,6 +742,11 @@ footer small a:hover { color: var(--wit); }
   gap: 0.8rem 1.4rem; margin-top: 1.5rem;
 }
 .prijs-kaart .prijs-knoppen .cta-button { margin-top: 0; }
+/* Lets two buttons share a row in a half-width card, level with the single
+   button in the card next to it; on narrower screens they wrap. */
+.prijs-kaart .prijs-knoppen { column-gap: 0.8rem; }
+.prijs-kaart .prijs-knoppen .cta-button,
+.prijs-kaart .prijs-knoppen .cta-button-secondary { padding-inline: 1.1rem; }
 /* Een stille tekstlink, geen knop: het paneel vangt wie afhaakt, het mag
    de aandacht niet wegtrekken van "Bereken direct je prijs". */
 .te-duur-knop { font-size: 0.95rem; color: var(--grijs); text-decoration: underline; }

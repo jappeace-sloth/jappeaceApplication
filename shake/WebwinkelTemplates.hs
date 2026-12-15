@@ -46,7 +46,7 @@ import qualified Text.Blaze.Html5 as H
 import qualified Text.Blaze.Html5.Attributes as A
 
 import Types (SiteConfig(..), Article(..), Lang(..), PaginationInfo(..), articleLastmod)
-import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, exporterAanmeldUrl, exporterStand, shopifyAppNote, shopifyAppPriceSentence, shopifyAppUrl, teDuurKnop, welkomstPunten, zelfVerhuizenPaneel)
+import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, exporterAanmeldUrl, exporterStand, shopifyAppPriceSentence, shopifyAppUrl, teDuurKnop, welkomstPunten, zelfVerhuizenPaneel)
 import PageChrome
   ( PageMeta(..)
   , vinkjeSvg
@@ -468,7 +468,6 @@ prijzen pagina = H.section ! A.class_ "prijs-sectie" ! A.id "prijzen" $
       H.div ! A.class_ "prijs-kaarten" $ do
         doeHetZelfKaart pagina
         begeleideMigratieKaart NaastDoeHetZelf
-      shopifyAppNote pagina
     ExporterBinnenkort -> do
       begeleideMigratieKaart MetTeDuurPaneel
       zelfVerhuizenPaneel pagina

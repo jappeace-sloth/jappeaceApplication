@@ -21,7 +21,6 @@ module ZelfVerhuizenPaneel
   , exporterAanmeldUrl
   , ShopifyAppAvailability(..)
   , shopifyAppAvailability
-  , shopifyAppNote
   , shopifyAppPriceSentence
   , shopifyAppUrl
   , welkomstPunten
@@ -146,10 +145,17 @@ shopifyAppAvailability pagina = case pagina of
 welkomstPunten :: Text
 welkomstPunten = "100"
 
--- | De kaart naast de begeleide migratie, waar de exporter het platform al
--- kan uitlezen (Jappie, 11 nov 2026: kiezen tussen zelf doen vanaf 0 en
--- de begeleide migratie vanaf 999). Het productbestand is alleen voor
--- Shopify; wie elders heen gaat, kiest de kaart ernaast.
+-- | How many products, with their old links, the welcome points pay for:
+-- 5 points each in the app (megavid Application.ShopifyApp.Pricing,
+-- itemPrice) and 4 plus 1 for the link file in the export
+-- (Application.CreditTarief); change it with those.
+freeProducts :: Text
+freeProducts = "20"
+
+-- | The card next to the guided migration, where the exporter can already
+-- read the platform (Jappie, 11 Nov 2026: choose between doing it yourself
+-- from 0 and the guided migration from 999). The product file is for
+-- Shopify only; whoever moves elsewhere picks the card next to it.
 doeHetZelfKaart :: LandingsPagina -> Html
 doeHetZelfKaart pagina =
   H.div ! A.class_ "prijs-kaart" $ do
@@ -161,23 +167,27 @@ doeHetZelfKaart pagina =
       H.li $ toHtml ("Wij leveren je producten, orders en oude links uit " <> bronInZin pagina <> " als bestanden")
       H.li "Je importeert ze in Shopify en bouwt je winkel zelf op"
       H.li "Je betaalt alleen wat je ophaalt"
+      H.li $ toHtml ("Je eerste " <> freeProducts <> " producten zijn gratis")
       H.li ! A.class_ "let-op" $ "Op eigen risico"
-    H.div ! A.class_ "prijs-knoppen" $
-      H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button" $ "Probeer het gratis"
+    diyCardButtons (shopifyAppAvailability pagina)
     H.p ! A.class_ "garantie" $ do
       H.preEscapedToHtml vinkjeSvg
-      " Geen offerte of abonnement"
+      diyCardGuarantee (shopifyAppAvailability pagina)
 
--- | Goes under the price cards, not in the do-it-yourself card: that card
--- promises no subscription, and the app has one.
-shopifyAppNote :: LandingsPagina -> Html
-shopifyAppNote pagina = case shopifyAppAvailability pagina of
-  ShopifyAppListed ->
-    H.p ! A.class_ "engagement-note" $ do
-      "Liever direct vanuit Shopify? "
-      H.a ! A.href shopifyAppUrl $ "Installeer onze app"
-      toHtml (" uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel. " <> shopifyAppPriceSentence)
-  NoShopifyApp -> pure ()
+diyCardButtons :: ShopifyAppAvailability -> Html
+diyCardButtons availability = H.div ! A.class_ "prijs-knoppen" $ case availability of
+  ShopifyAppListed -> do
+    H.a ! A.href shopifyAppUrl ! A.class_ "cta-button" $ "Via Shopify-app"
+    H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button-secondary" $ "Via CSV-export"
+  NoShopifyApp ->
+    H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button" $ "Probeer het gratis"
+
+-- | Next to the app button the card leaves out "geen abonnement": the app
+-- has a subscription once a shop buys points ('shopifyAppPriceSentence').
+diyCardGuarantee :: ShopifyAppAvailability -> Html
+diyCardGuarantee availability = case availability of
+  ShopifyAppListed -> " Geen offerte nodig"
+  NoShopifyApp -> " Geen offerte of abonnement"
 
 -- | Voor een pagina waar de exporter het platform nog niet kan uitlezen.
 zelfVerhuizenPaneel :: LandingsPagina -> Html
