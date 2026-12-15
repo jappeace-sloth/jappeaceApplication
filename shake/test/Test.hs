@@ -36,7 +36,7 @@ import NieuwsbriefAangemeldPagina (nieuwsbriefAangemeldPagina)
 import OndersteuningPage (ondersteuningPage)
 import WoocommerceMigratiePagina (woocommerceMigrationPage)
 import SeveralShopsOneStorePage (severalShopsOneStorePage)
-import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), doeHetZelfKaart, herkomstToken)
+import ZelfVerhuizenPaneel (ExporterStand(..), LandingsPagina(..), ShopifyAppAvailability(..), doeHetZelfKaart, herkomstToken, shopifyAppAvailability)
 import PageChrome (WebwinkelSchedulingLinkFout(..), faqAnswerHtml, faqPageJsonLd, humanDateForLang, renderFaqItem, webwinkelSchedulingLinkFout)
 import Templates (renderTagPage, renderIndexPage)
 import Types (Article(..), Lang(..), PaginationInfo(..), defaultSiteConfig)
@@ -243,8 +243,8 @@ main = defaultMain $
         ]
     , testGroup "only pages whose platform the app imports from link to the app"
         (map appLinkFollowsPlatform landingsPaginas)
-    , testGroup "the do-it-yourself card, which promises no subscription, has no app link"
-        [diyCardCarriesNoAppLink]
+    , testGroup "the do-it-yourself card offers the app where the app imports"
+        (map diyCardOffersAppWhereListed [minBound .. maxBound])
     , testGroup "elke landingspagina biedt zelf verhuizen aan: als kaart of achter Te duur?"
         (map zelfVerhuizenWerkt landingsPaginas)
     , testGroup "artikelslug volgt de slug-header"
@@ -367,13 +367,23 @@ appLinkFollowsPlatform (landingsPagina, _, pagina) = testCase (show landingsPagi
       linksTheApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` rendered
   linksTheApp @?= (landingsPagina == MijnWebwinkelPagina)
 
--- | The app has a subscription; inside the card that promises "Geen
--- offerte of abonnement", a link to it would contradict the card.
-diyCardCarriesNoAppLink :: TestTree
-diyCardCarriesNoAppLink = testCase "MijnWebwinkelPagina" $ do
-  let card = TL.toStrict (renderHtml (doeHetZelfKaart MijnWebwinkelPagina))
-  assertBool "the card promising no subscription links to the app"
-    (not ("apps.shopify.com" `T.isInfixOf` card))
+-- | What the card says on platforms without the app, each wording a
+-- promise that the do-it-yourself route costs nothing beyond its fetches.
+noSubscriptionPromises :: [Text]
+noSubscriptionPromises = ["abonnement", "alleen wat je ophaalt"]
+
+-- | The app has a subscription, so a card that links it must not promise
+-- that there is none, in either wording; the CSV export stays on offer.
+diyCardOffersAppWhereListed :: LandingsPagina -> TestTree
+diyCardOffersAppWhereListed pagina = testCase (show pagina) $ do
+  let card = TL.toStrict (renderHtml (doeHetZelfKaart pagina))
+      linksApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` card
+  linksApp @?= (shopifyAppAvailability pagina == ShopifyAppListed)
+  mapM_ (\promise -> assertBool ("the card links the app and promises " <> show promise)
+                       (not (linksApp && promise `T.isInfixOf` card)))
+    noSubscriptionPromises
+  assertBool "the card does not link the CSV export"
+    ("href=\"https://klanten.webwinkelverhuis.nl/exporter/registreren\"" `T.isInfixOf` card)
 
 -- | Waar de exporter live staat, kiest de bezoeker tussen twee kaarten: de
 -- doe-het-zelf migratie naar de aanmelding van de exporter (de route van
