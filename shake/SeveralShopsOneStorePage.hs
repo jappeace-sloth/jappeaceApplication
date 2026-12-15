@@ -60,30 +60,20 @@ severalShopsOneStorePage = webwinkelBaseTemplate severalShopsMeta $
       H.dl ! A.class_ "waarom-rijen" $ mapM_ keptFeatureRow keptFeatures
       H.p "Wat de webshops delen: \233\233n afrekenpagina en \233\233n klantenbestand. Klanten rekenen af op het domein van hun webshop, maar de afrekenpagina ziet er voor elke webshop hetzelfde uit."
 
-    -- Decision: Umbrella is named because Jappie asked for the difference
-    -- with it. Comparative advertising is allowed in the EU when objective
-    -- and verifiable, so every Umbrella cell restates one of the pages cited
-    -- below the table, as read on 15 Dec 2026; recheck before editing a cell.
+    -- Decision: compare with "een app", not with Umbrella by name (Jappie,
+    -- 15 Dec 2026). Dutch merchants do not know it, naming it advertises it,
+    -- and claims about one young app go stale. So the rows only state what
+    -- follows from being a subscription app for several domains.
     H.section ! A.class_ "about" ! A.id "verschil-met-een-app" $ do
-      H.h2 "Wat is het verschil met een app zoals Umbrella?"
-      H.p "Umbrella is een Shopify-app voor meerdere merken in \233\233n winkel. Het regelt vooral wat Google ziet: een sitemap en een canonical per domein, plus logo en menu per merk. Wij regelen ook welke producten je klanten per webshop zien."
+      H.h2 "Wat is het verschil met een app?"
+      H.p "Voor meerdere domeinen in \233\233n winkel kun je ook een Shopify-app nemen. Zo'n app regelt vooral wat Google ziet: een eigen sitemap en canonical per domein. Wij regelen ook welke producten je klanten per webshop zien, en we voegen bestaande webshops samen."
       H.table ! A.class_ "vergelijking" $ do
         H.thead $ H.tr $ do
           H.th ""
           H.th ! A.scope "col" $ "Webwinkelverhuis"
-          H.th ! A.scope "col" $ "Umbrella"
+          H.th ! A.scope "col" $ "Een app"
         H.tbody $ mapM_ comparisonRow comparisonRows
-      H.p $ H.small $ do
-        "Bron: Umbrella's "
-        H.a ! A.href "https://umbrella.niftydesignsolutions.com/" $ "overzicht"
-        ", "
-        H.a ! A.href "https://umbrella.niftydesignsolutions.com/docs" $ "documentatie"
-        ", "
-        H.a ! A.href "https://umbrella.niftydesignsolutions.com/pricing" $ "prijzen"
-        " en "
-        H.a ! A.href "https://umbrella.niftydesignsolutions.com/compare" $ "vergelijking"
-        ", nagekeken op 15 december 2026."
-      H.p "Wil je alleen een sitemap per domein, en wil je het vandaag nog zelf installeren? Dan is Umbrella sneller geregeld. Wil je dat klanten per webshop alleen het eigen assortiment zien, of wil je bestaande webshops samenvoegen, dan bouwen wij het."
+      H.p "Wil je alleen een sitemap per domein, en wil je het vandaag nog zelf installeren? Dan is een app sneller geregeld. Wil je dat klanten per webshop alleen het eigen assortiment zien, of wil je bestaande webshops samenvoegen, dan bouwen wij het."
 
     hoeHetWerktSectie
       [ HoeHetWerktStap "Gesprek" "We bekijken je webshops, je thema en wat elke webshop apart nodig heeft. Je krijgt een vaste prijs."
@@ -178,7 +168,7 @@ keptFeatures =
 data ComparisonRow = ComparisonRow
   { comparisonTopic :: Text
   , comparisonOurs :: Text
-  , comparisonUmbrella :: Text
+  , comparisonApp :: Text
   }
 
 -- | The data-label attributes carry the column names into the stacked
@@ -188,34 +178,28 @@ comparisonRow row =
   H.tr $ do
     H.th ! A.scope "row" $ toHtml (comparisonTopic row)
     H.td ! A.class_ "wij" ! H.dataAttribute "label" "Webwinkelverhuis" $ toHtml (comparisonOurs row)
-    H.td ! H.dataAttribute "label" "Umbrella" $ toHtml (comparisonUmbrella row)
+    H.td ! H.dataAttribute "label" "Een app" $ toHtml (comparisonApp row)
 
 comparisonRows :: [ComparisonRow]
 comparisonRows =
   [ ComparisonRow "Kosten"
       ("Eenmalig, vanaf \8364" <> startingPriceEuro <> "; vaste prijs vooraf")
-      "$19,99 tot $49,99 per maand"
+      "Elke maand, zolang je de app gebruikt"
   , ComparisonRow "Zoeken en categorie\235n"
       "Per webshop alleen de eigen producten"
-      "Geen aanpassing genoemd: de app wijzigt de canonical, robots.txt en eigen blokken"
-  , ComparisonRow "Product van een andere webshop"
-      "Bezoeker gaat door naar de webshop die het verkoopt"
-      "Het product blijft op elk domein bereikbaar; de canonical wijst naar het merk"
-  , ComparisonRow "Product in meer webshops"
-      "Ja, met eigen titel en omschrijving in Google per webshop"
-      "Nee, een product hoort bij \233\233n merk"
+      "Gericht op wat Google ziet, niet op wat je klanten zien"
   , ComparisonRow "Sitemap en robots.txt per webshop"
       "Nog niet; op aanvraag te bouwen"
-      "Ja; de sitemap wordt elke nacht opnieuw opgebouwd"
+      "Daar is zo'n app voor"
   , ComparisonRow "Bestaande webshops samenvoegen"
       "Ja, met de oude links per domein"
-      "Niet aangeboden: gaat uit van \233\233n bestaande Shopify-winkel"
+      "Nee: een app werkt in de winkel die je al hebt"
   , ComparisonRow "Thema"
       "Horizon, het gratis thema van Shopify; een ander thema op offerte"
-      "Elk thema, zelf te installeren"
+      "Meestal elk thema, zelf te installeren"
   , ComparisonRow "Als je stopt"
       "Niets op te zeggen: de code staat in je eigen thema"
-      "Sitemaps worden na ongeveer twee dagen verwijderd; themawijzigingen draai je terug met Undo, v\243\243r je de app verwijdert"
+      "Wat de app voor je bijhoudt, stopt met het abonnement"
   ]
 
 severalShopsFaq :: [(FaqQuestion, FaqAnswer)]
