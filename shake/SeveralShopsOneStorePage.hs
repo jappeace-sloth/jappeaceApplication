@@ -42,7 +42,7 @@ severalShopsOneStorePage = webwinkelBaseTemplate severalShopsMeta $
       H.div ! A.class_ "hero-grid" $ do
         H.div $ do
           H.h1 "Meerdere webshops in \233\233n Shopify-winkel"
-          H.p ! A.class_ "subtitle" $ "Verkoop je onder meerdere namen? We voegen je webshops samen tot \233\233n Shopify-winkel. Je beheert \233\233n voorraad en \233\233n productlijst, en elke webshop houdt zijn eigen domein, naam, menu en assortiment. We bouwen het eenmalig in je thema, dus zonder app met maandkosten."
+          H.p ! A.class_ "subtitle" $ toHtml ("Verkoop je onder meerdere namen? We voegen je webshops samen tot \233\233n Shopify-winkel. Je beheert \233\233n voorraad en \233\233n productlijst, en elke webshop houdt zijn eigen domein, naam, menu en assortiment. We bouwen het eenmalig in je thema, vanaf \8364" <> startingPriceEuro <> ", dus zonder app met maandkosten." :: Text)
           H.div ! A.class_ "hero-knoppen" $ do
             H.a ! A.href webwinkelverhuisMeetLink ! A.class_ "cta-button" $ "Plan een gesprek"
             H.a ! A.href "/offerte.html" ! A.class_ "cta-button cta-button-secondary" $ "Vraag een offerte"
@@ -103,7 +103,7 @@ severalShopsOneStorePage = webwinkelBaseTemplate severalShopsMeta $
 severalShopsMeta :: PageMeta
 severalShopsMeta = PageMeta
   { pageMetaTitle       = "Meerdere webshops in \233\233n Shopify-winkel | Webwinkelverhuis"
-  , pageMetaDescription = "\201\233n Shopify-winkel achter al je webshops: \233\233n voorraad en \233\233n beheer, per webshop een eigen domein, menu en assortiment. Eenmalig gebouwd, zonder app."
+  , pageMetaDescription = "\201\233n Shopify-winkel achter al je webshops: \233\233n voorraad en \233\233n beheer, per webshop een eigen domein, menu en assortiment. Eenmalig, vanaf \8364" <> startingPriceEuro <> "."
   , pageMetaLang        = "nl"
   , pageMetaCanonical   = Just severalShopsUrl
   , pageMetaOgImage     = Nothing
@@ -115,6 +115,11 @@ severalShopsMeta = PageMeta
 
 severalShopsUrl :: Text
 severalShopsUrl = "https://webwinkelverhuis.nl/meerdere-webshops-een-shopify.html"
+
+-- | Dutch thousands notation, shown after a euro sign. A floor, not a
+-- price list: the real price is set per conversation (Jappie, 15 Dec 2026).
+startingPriceEuro :: Text
+startingPriceEuro = "1.000"
 
 data SituationCard = SituationCard
   { situationIcon :: Text
@@ -188,7 +193,7 @@ comparisonRow row =
 comparisonRows :: [ComparisonRow]
 comparisonRows =
   [ ComparisonRow "Kosten"
-      "Eenmalig, vaste prijs vooraf"
+      ("Eenmalig, vanaf \8364" <> startingPriceEuro <> "; vaste prijs vooraf")
       "$19,99 tot $49,99 per maand"
   , ComparisonRow "Zoeken en categorie\235n"
       "Per webshop alleen de eigen producten"
@@ -215,7 +220,9 @@ comparisonRows =
 
 severalShopsFaq :: [(FaqQuestion, FaqAnswer)]
 severalShopsFaq =
-  [ ( "Waarom geen app?"
+  [ ( "Wat kost het?"
+    , faqAnswerText ("Vanaf \8364" <> startingPriceEuro <> ", eenmalig. Wat het voor jou wordt, hangt af van het aantal webshops, je thema en of we bestaande webshops verhuizen. Na het gesprek krijg je een vaste prijs.") )
+  , ( "Waarom geen app?"
     , faqAnswerText "Een app kost elke maand geld zolang je hem gebruikt. Wij bouwen het eenmalig in je thema. Daarna is het van jou en blijft het werken, ook zonder ons." )
   , ( "Kan ik twee Shopify-winkels samenvoegen?"
     , faqAnswerText "Ja. Je producten komen in \233\233n winkel met \233\233n voorraad, en de oude links van beide domeinen blijven werken. Welke klantgegevens en bestellingen mee moeten, spreken we vooraf af." )
