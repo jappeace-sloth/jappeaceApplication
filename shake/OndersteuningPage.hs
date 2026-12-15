@@ -7,7 +7,8 @@
 -- jappiesoft offertes/offerte-kralenstulpje-esther.org, appendices 2 and 3.
 -- Jappie's 12 October revisions set five working hours for €99 incidents
 -- and five questions plus three changes for €249, without a question-length
--- limit. The €99 volumes remain proposals from webshopsupport-sla-concept.md.
+-- limit. The €99 change count remains a proposal from
+-- webshopsupport-sla-concept.md.
 -- His 13 October decisions add the €39 and €79 extras, theme security fixes
 -- in both packages and a periodic check, monthly for €249 and quarterly for
 -- €99 (confirmed 14 October). On 14 October he also made both packages
@@ -15,6 +16,9 @@
 -- technical shop change required by new legislation at no extra cost.
 -- On 15 October he set the migration warranty at twelve months after go-live:
 -- migration errors are fixed free and never use up a package's allowance.
+-- On 15 December he raised the questions to three for €99 and seven for €249,
+-- and made a question one email, however many questions it holds, so a
+-- customer can save them up and send them together.
 --
 -- Decision: a module of its own instead of another page in
 -- 'WebwinkelTemplates', which is already far past the 1000-line limit.
@@ -51,10 +55,10 @@ ondersteuningPage = webwinkelBaseTemplate ondersteuningMeta $
 
     H.section ! A.class_ "audit" $ do
       H.h2 "Voor je vragen en kleine aanpassingen"
-      H.p "Wil je weten hoe je een kortingscode instelt of waarom een instelling anders werkt dan verwacht? Een hulpvraag gaat over één onderwerp in je webshop. Je vraag hoeft niet kort te zijn. Doorvragen over hetzelfde antwoord hoort bij diezelfde vraag."
+      H.p "Wil je weten hoe je een kortingscode instelt of waarom een instelling anders werkt dan verwacht? Een hulpvraag is één e-mail aan ons. Zet er gerust al je vragen in. Ze hoeven niet kort te zijn. Doorvragen over ons antwoord hoort bij diezelfde hulpvraag."
       H.p "Een kleine aanpassing is één afgebakende wijziging in je bestaande webshop. Denk aan een app installeren en instellen, een banner vervangen of een kleine wijziging aan de indeling of opmaak van je thema. We spreken vooraf af wat het resultaat wordt en wanneer we het uitvoeren."
       H.p "Het aantal inbegrepen vragen en kleine aanpassingen staat bij je pakket. We behandelen die in beide pakketten van maandag tot en met vrijdag, van 09:00 tot 17:00, behalve op Nederlandse feestdagen. Ongebruikte vragen en aanpassingen gaan niet mee naar de volgende maand."
-      H.p $ H.preEscapedToHtml ("Heb je in een maand meer nodig? Een extra hulpvraag kost &euro;39 exclusief btw. Doorvragen over hetzelfde onderwerp hoort daar ook bij. Een extra kleine aanpassing kost &euro;79 exclusief btw. Extra kosten spreken we altijd vooraf met je af." :: Text)
+      H.p $ H.preEscapedToHtml ("Heb je in een maand meer nodig? Een extra hulpvraag kost &euro;39 exclusief btw. Doorvragen over ons antwoord hoort daar ook bij. Een extra kleine aanpassing kost &euro;79 exclusief btw. Extra kosten spreken we altijd vooraf met je af." :: Text)
 
     H.section ! A.class_ "audit" $ do
       H.h2 "Fouten uit je verhuizing horen niet bij je pakket"
@@ -114,7 +118,7 @@ basisKaart =
       H.small "per maand"
     H.p ! A.class_ "inbegrepen" $ "Iemand die met je meekijkt en kleine aanpassingen doet, op werkdagen."
     H.ul $ do
-      H.li "Twee hulpvragen per maand"
+      H.li "Drie hulpvragen per maand, elk één e-mail met al je vragen"
       H.li "Eén kleine aanpassing per maand, zoals een banner vervangen"
       H.li "Hulp bij urgente storingen van maandag tot en met vrijdag, van 09:00 tot 17:00, behalve op Nederlandse feestdagen"
       H.li "Bij een urgente storing binnen vijf werkuren onze beoordeling en een concreet plan per e-mail"
@@ -132,7 +136,7 @@ uitgebreidKaart =
       H.small "per maand"
     H.p ! A.class_ "inbegrepen" $ "Meer ruimte voor vragen en aanpassingen, met hulp bij storingen ook in de avond en het weekend."
     H.ul $ do
-      H.li "Vijf hulpvragen per maand"
+      H.li "Zeven hulpvragen per maand, elk één e-mail met al je vragen"
       H.li "Drie kleine aanpassingen per maand"
       H.li "Hulp bij urgente storingen iedere dag van 07:00 tot 22:45, ook in het weekend en op feestdagen"
       H.li "Bij een urgente storing binnen drie uur onze beoordeling en een concreet plan per e-mail, volgens de tijden hieronder"
