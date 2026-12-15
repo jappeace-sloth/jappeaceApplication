@@ -99,6 +99,7 @@ for (const [href, eventName] of [
   ['mailto:jappie@webwinkelverhuis.nl', 'mail_klik'],
   ['https://wa.me/31644237437', 'whatsapp_klik'],
   ['tel:+31644237437', 'bel_klik'],
+  ['https://apps.shopify.com/webwinkelverhuis', 'app_store_klik'],
 ]) {
   const staticLink = link(href, 'footer');
   const page = freshPage([staticLink]);

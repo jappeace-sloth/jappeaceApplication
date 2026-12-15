@@ -584,6 +584,7 @@ main > section ul li strong { font-family: var(--kop); color: var(--navy-diep); 
   display: flex; align-items: center; justify-content: center; gap: 0.4rem;
 }
 .prijs-kaart .garantie svg { flex: none; }
+.prijs-kaart .app-route { margin-top: 1rem; font-size: 0.92rem; color: var(--grijs); }
 
 /* ---------- prijstabellen ---------- */
 

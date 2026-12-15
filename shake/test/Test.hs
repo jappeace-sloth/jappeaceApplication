@@ -241,6 +241,8 @@ main = defaultMain $
         , vierNulVierNoindexEnBuitenSitemap
         , nieuwsbriefBedankpaginaNoindexEnBuitenSitemap
         ]
+    , testGroup "only pages whose platform the app imports from link to the app"
+        (map appLinkFollowsPlatform landingsPaginas)
     , testGroup "elke landingspagina biedt zelf verhuizen aan: als kaart of achter Te duur?"
         (map zelfVerhuizenWerkt landingsPaginas)
     , testGroup "artikelslug volgt de slug-header"
@@ -353,6 +355,15 @@ landingsPaginas =
   , (ZilverCmsPagina, ExporterBinnenkort, zilvercmsMigrationPage)
   , (WooCommercePagina, ExporterBinnenkort, woocommerceMigrationPage)
   ]
+
+-- | The App Store app imports from MijnWebwinkel only; a link to it on
+-- another platform's page would send that merchant to an app that cannot
+-- read their shop.
+appLinkFollowsPlatform :: (LandingsPagina, ExporterStand, Html) -> TestTree
+appLinkFollowsPlatform (landingsPagina, _, pagina) = testCase (show landingsPagina) $ do
+  let rendered = TL.toStrict (renderHtml pagina)
+      linksTheApp = "href=\"https://apps.shopify.com/webwinkelverhuis\"" `T.isInfixOf` rendered
+  linksTheApp @?= (landingsPagina == MijnWebwinkelPagina)
 
 -- | Waar de exporter live staat, kiest de bezoeker tussen twee kaarten: de
 -- doe-het-zelf migratie naar de aanmelding van de exporter (de route van

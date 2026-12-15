@@ -19,6 +19,9 @@ module ZelfVerhuizenPaneel
   , ExporterStand(..)
   , exporterStand
   , exporterAanmeldUrl
+  , ShopifyAppAvailability(..)
+  , shopifyAppAvailability
+  , shopifyAppUrl
   , welkomstPunten
   , herkomstToken
   , teDuurKnop
@@ -106,6 +109,28 @@ exporterStand pagina = case pagina of
 exporterAanmeldUrl :: H.AttributeValue
 exporterAanmeldUrl = "https://klanten.webwinkelverhuis.nl/exporter/registreren"
 
+-- | The Webwinkelverhuis app's App Store listing. The app imports from
+-- MijnWebwinkel only (megavid klanten.webwinkelverhuis.nl Readme, "De
+-- Shopify-app"), so pages link to it through 'shopifyAppAvailability'.
+shopifyAppUrl :: H.AttributeValue
+shopifyAppUrl = "https://apps.shopify.com/webwinkelverhuis"
+
+-- | Whether the App Store app can import from a page's platform.
+data ShopifyAppAvailability
+  = ShopifyAppListed
+  | NoShopifyApp
+  deriving (Eq, Show)
+
+shopifyAppAvailability :: LandingsPagina -> ShopifyAppAvailability
+shopifyAppAvailability pagina = case pagina of
+  Homepagina -> NoShopifyApp
+  MijnWebwinkelPagina -> ShopifyAppListed
+  CcvShopPagina -> NoShopifyApp
+  LightspeedPagina -> NoShopifyApp
+  MagentoPagina -> NoShopifyApp
+  ZilverCmsPagina -> NoShopifyApp
+  WooCommercePagina -> NoShopifyApp
+
 -- | Megavid's welkomstsaldo en tarief (Application.CreditTarief), zoals de
 -- pagina's ze beloven; verandert daar iets, dan hier ook. Megavid noemt
 -- ze in het portaal punten, dus de site ook.
@@ -128,11 +153,23 @@ doeHetZelfKaart pagina =
       H.li "Je importeert ze in Shopify en bouwt je winkel zelf op"
       H.li "Je betaalt alleen wat je ophaalt"
       H.li ! A.class_ "let-op" $ "Op eigen risico"
+    -- Above the buttons, not below: the buttons of both cards must stay
+    -- level, and that only works with the same content under them.
+    shopifyAppRoute pagina
     H.div ! A.class_ "prijs-knoppen" $
       H.a ! A.href exporterAanmeldUrl ! A.class_ "cta-button" $ "Probeer het gratis"
     H.p ! A.class_ "garantie" $ do
       H.preEscapedToHtml vinkjeSvg
       " Geen offerte of abonnement"
+
+shopifyAppRoute :: LandingsPagina -> Html
+shopifyAppRoute pagina = case shopifyAppAvailability pagina of
+  ShopifyAppListed ->
+    H.p ! A.class_ "app-route" $ do
+      "Liever direct vanuit Shopify? "
+      H.a ! A.href shopifyAppUrl $ "Installeer onze app"
+      " uit de Shopify App Store: die zet je producten, categorie\235n, pagina's en oude links zelf in je winkel."
+  NoShopifyApp -> pure ()
 
 -- | Voor een pagina waar de exporter het platform nog niet kan uitlezen.
 zelfVerhuizenPaneel :: LandingsPagina -> Html
