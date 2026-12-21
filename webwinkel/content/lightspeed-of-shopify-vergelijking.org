@@ -29,8 +29,9 @@ onder één naam, en daar gaan vergelijkingen op stuk.
   C-Series.
 - Lightspeed E-Series is het overgenomen Ecwid, een ander systeem
   met eigen pakketten (Venture, Business, Unlimited) en eigen
-  limieten. Het officiële upgradeprogramma van C-Series naar
-  E-Series is alleen beschikbaar voor Noord-Amerika.
+  limieten. Het in Lightspeeds documentatie beschreven upgradeprogramma
+  van C-Series naar E-Series is alleen beschikbaar voor bepaalde
+  Noord-Amerikaanse winkels.
 
 Wie een aanbod van Lightspeed krijgt, moet dus eerst vragen welk
 van de twee het is. De limieten hieronder komen uit de
@@ -182,8 +183,9 @@ Bij betaalkosten liggen ze dicht bij elkaar. Bij twee webshops op
 
 C-Series is het vroegere SEOshop.
 E-Series is het overgenomen Ecwid, een ander systeem met andere
-pakketten. Het officiële upgradeprogramma ertussen geldt alleen
-voor Noord-Amerika.
+pakketten. Het in Lightspeeds documentatie beschreven upgradeprogramma
+van C-Series naar E-Series is alleen beschikbaar voor bepaalde
+Noord-Amerikaanse winkels.
 
 *Kan ik op Shopify twee webshops op één voorraad draaien?*
 

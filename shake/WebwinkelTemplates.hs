@@ -592,7 +592,7 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
                 ! A.alt "Pijl die een nieuwe route neemt"
                 ! A.width "56" ! A.height "56"
           H.h3 "Lightspeed"
-          H.p $ H.preEscapedToHtml ("Geen offici&euml;le overstap naar het nieuwere Lightspeed voor Nederlandse winkels. Ons programma legt elke oude URL vast (allemaal, niet een steekproef) en stuurt die door met een 301-redirect. Een migratie zonder sluitend redirect-plan kost geregeld een flink deel van het zoekmachineverkeer, in het vak bekend als de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>; dat is precies wat wij voorkomen." :: Text)
+          H.p $ H.preEscapedToHtml ("Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels. Ons programma legt elke oude URL vast (allemaal, niet een steekproef) en stuurt die door met een 301-redirect. Een migratie zonder sluitend redirect-plan kost geregeld een flink deel van het zoekmachineverkeer, in het vak bekend als de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>; dat is precies wat wij voorkomen." :: Text)
           H.a ! A.href "/migrate-lightspeed.html" ! A.class_ "cta-button-secondary" $ H.preEscapedToHtml ("Bekijk migratie &rarr;" :: Text)
         H.li ! A.class_ "card" $ do
           H.img ! A.class_ "card-icon" ! A.src "/icoon-beperkt.svg"
@@ -1873,7 +1873,7 @@ lightspeedMigrationPage = webwinkelBaseTemplate lightspeedMeta $
       H.div ! A.class_ "hero-grid" $ do
         H.div $ do
           H.h1 "Migreren van Lightspeed naar Shopify"
-          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Lightspeed heeft een nieuwer webshopsysteem, maar het offici&euml;le upgradeprogramma daarheen slaat Nederland over, en ook waar het w&eacute;l bestaat gaat je orderhistorie niet mee. Wij verhuizen je complete shop naar Shopify: geautomatiseerd, zonder dataverlies, zonder SEO-verlies, en je betaalt pas na succes." :: Text)
+          H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Lightspeed heeft een nieuwer webshopsysteem, E-Series. Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels. Daarbij wordt je orderhistorie niet overgezet naar E-Series, maar blijft die volgens Lightspeed toegankelijk via Retail POS. Wij verhuizen je complete shop naar Shopify: geautomatiseerd, zonder dataverlies, zonder SEO-verlies, en je betaalt pas na succes." :: Text)
           -- Zelfde besluit als de MWW-hero (3 aug 2026): scanner als eerste
           -- stap in plaats van de offerte.
           H.a ! A.href "/scan.html" ! A.class_ "cta-button" $ "Beoordeel mijn webshop"
@@ -1965,7 +1965,7 @@ lightspeedMigrationPage = webwinkelBaseTemplate lightspeedMeta $
         "1200" "1800")
       (H.div ! A.class_ "testimonials" $
         H.blockquote $ do
-          H.p $ H.preEscapedToHtml ("Je bent niet de enige: het aantal Lightspeed-shops in Nederland daalde van 6.904 eind 2023 naar 4.842 in augustus 2026, en 59% van de vertrekkers kiest Shopify. Maar zonder begeleiding gaan bij de overstap vaak oude URLs kapot, met flinke verkeersdalingen tot gevolg; vakblad Search Engine Journal noemt dat de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>. Wij zorgen dat elke oude URL blijft doorverwijzen (ons programma legt ze allemaal vast, niet een steekproef) en je opgebouwde SEO meeverhuist." :: Text)
+          H.p $ H.preEscapedToHtml ("Je bent niet de enige: het aantal Lightspeed-shops in Nederland daalde van 6.904 eind 2023 naar 4.842 in augustus 2026. Volgens de StoreLeads-meting van augustus 2026 koos 59% van de vertrekkers Shopify. Maar zonder begeleiding gaan bij de overstap vaak oude URLs kapot, met flinke verkeersdalingen tot gevolg; vakblad Search Engine Journal noemt dat de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>. Wij zorgen dat elke oude URL blijft doorverwijzen (ons programma legt ze allemaal vast, niet een steekproef) en je opgebouwde SEO meeverhuist." :: Text)
           H.p $ do
             H.a ! A.href "/waarom-lightspeed.html" $ "Waarom verlaten steeds meer webshops Lightspeed?"
             H.preEscapedToHtml (" &rarr;" :: Text)
@@ -2054,7 +2054,7 @@ lightspeedFaq =
         H.a ! A.href "/prijzen.html?weergave=uitgebreid#rekenhulp" $ "de rekenhulp"
         ")." )
   , ( "Moet ik niet gewoon upgraden naar Lightspeed E-Series?"
-    , faqAnswerText "Dat kan, maar weet waar je aan begint. Het offici\235le upgradeprogramma is alleen beschikbaar voor Noord-Amerikaanse winkels, dus als Nederlandse shop doe je die overstap sowieso op eigen kracht. Zelfs bij het offici\235le pad migreert je orderhistorie niet mee, moeten redirects en apps opnieuw, en gaan alleen twee specifieke thema's mee. E-Series is bovendien een ander product (het overgenomen Ecwid). Stap je toch over naar een ander systeem, kies dan zelf je platform." )
+    , faqAnswerText "Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels. Daarbij wordt je orderhistorie niet overgezet naar E-Series, maar blijft die volgens Lightspeed toegankelijk via Retail POS. Redirects en apps moeten opnieuw worden ingesteld, en alleen de thema's Ignite en Conform Plus gaan mee. E-Series is bovendien een ander product (het overgenomen Ecwid). Stap je toch over naar een ander systeem, kies dan zelf je platform." )
   , ( "Kunnen mijn klanten met hun oude wachtwoord inloggen?"
     , faqAnswerText "Nee, en wees op je hoede voor wie iets anders belooft: Shopify accepteert om veiligheidsredenen geen wachtwoorden van andere platformen. Wat wel kan, en wat wij doen: alle accounts verhuizen mee en je klanten zetten bij hun eerste bezoek in \233\233n stap een nieuw wachtwoord via een nette reset-flow. In de praktijk merken klanten daar nauwelijks iets van." )
   , ( "Verhuizen mijn spaarpunten en beoordelingen mee?"
@@ -2529,10 +2529,10 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
           H.p "Daling van het aantal Lightspeed-shops in Nederland sinds de piek in Q3 2023: van 6.904 naar 4.842 (augustus 2026)."
         H.li ! A.class_ "card" $ do
           H.h3 "10:1"
-          H.p "Verhouding vertrek vs. aankomst in de afgelopen 90 dagen. 160 shops vertrokken, 16 bijgekomen."
+          H.p "Verhouding vertrek vs. aankomst in de 90 dagen voorafgaand aan de StoreLeads-meting van augustus 2026: 160 shops vertrokken, 16 bijgekomen."
         H.li ! A.class_ "card" $ do
           H.h3 "59%"
-          H.p "Van de vertrekkende Lightspeed-shops kiest 59% voor Shopify als bestemming."
+          H.p "Volgens de StoreLeads-meting van augustus 2026 koos 59% van de vertrekkende Lightspeed-shops voor Shopify als bestemming."
         H.li ! A.class_ "card" $ do
           H.h3 $ H.preEscapedToHtml ("&euro;68/mnd" :: Text)
           H.p $ H.preEscapedToHtml ("Het goedkoopste plan (Essential) kost &euro;68/maand en is beperkt tot 250 productvarianten en 1 taal. Serieuze shops betalen &euro;120\8211\&259/maand." :: Text)
@@ -2540,13 +2540,13 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         "Bron: "
         H.a ! A.href "https://storeleads.app/reports/lightspeed" $ "StoreLeads.app"
         " (augustus 2026)"
-      H.p $ H.preEscapedToHtml ("Tien vertrekkers voor elke nieuwkomer, en 59% van hen kiest Shopify: de winkeliers voor je hebben die vergelijking al gemaakt, en dat scheelt je uitzoekwerk." :: Text)
+      H.p $ H.preEscapedToHtml ("De StoreLeads-meting van augustus 2026 telde tien vertrekkers voor elke nieuwkomer, en 59% van de vertrekkers koos Shopify: de winkeliers voor je hebben die vergelijking al gemaakt, en dat scheelt je uitzoekwerk." :: Text)
 
     -- Nederland specifiek
     H.section ! A.class_ "for-who" $ do
-      H.h2 "De grootste markt, zonder upgradepad"
+      H.h2 "Het beschreven upgradeprogramma is beperkt tot Noord-Amerika"
       H.p $ H.preEscapedToHtml ("27% van alle Lightspeed-webshops zit in Nederland: bijna 5.000 shops. Nederland is veruit de grootste markt, groter dan de VS en Canada samen." :: Text)
-      H.p $ H.preEscapedToHtml ("Toch is de offici&euml;le overstap van C-Series naar E-Series volgens Lightspeed <strong>alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels</strong>. Lightspeed noemt die overstap aanbevolen maar optioneel, en C-Series wordt volgens Lightspeed nog ondersteund en bijgewerkt. Wie toch naar E-Series wil, stapt over naar een ander systeem: ook bij het offici&euml;le pad gaan de orderhistorie, redirects, domeinen en apps niet mee, gaan alleen de thema's Ignite en Conform Plus over, en wordt de oude shop na een proefperiode uitgezet." :: Text)
+      H.p $ H.preEscapedToHtml ("Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is <strong>alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels</strong>. Lightspeed noemt die overstap aanbevolen maar optioneel, en C-Series wordt volgens Lightspeed nog ondersteund en bijgewerkt. Bij dit programma wordt de orderhistorie niet overgezet naar E-Series, maar blijft die volgens Lightspeed toegankelijk via Retail POS. Redirects, domeinen en apps gaan niet mee, alleen de thema's Ignite en Conform Plus worden overgezet, en de oude shop wordt na een proefperiode uitgezet." :: Text)
       H.p $ H.preEscapedToHtml ("Een overstap binnen Lightspeed is dus net zo goed een verhuizing als een overstap naar Shopify of WooCommerce. Ga je ooit verhuizen, kies dan het platform dat het best bij je winkel past." :: Text)
 
     -- Merchant voice
@@ -2614,7 +2614,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
     waaromLsMeta :: PageMeta
     waaromLsMeta = PageMeta
       { pageMetaTitle       = "Waarom verlaten steeds meer webshops Lightspeed? \8212 Webwinkelverhuis"
-      , pageMetaDescription = "Het aantal Lightspeed-webshops in Nederland daalde sinds 2023 met 30%. De cijfers, wat er bij Lightspeed gebeurde en wat het ontbrekende upgradepad voor Nederlandse winkels betekent."
+      , pageMetaDescription = "Het aantal Lightspeed-webshops in Nederland daalde sinds 2023 met 30%. De cijfers en de voorwaarden van het beschreven C-Series-naar-E-Series-upgradeprogramma."
       , pageMetaLang        = "nl"
       , pageMetaCanonical   = Just "https://webwinkelverhuis.nl/waarom-lightspeed.html"
       , pageMetaOgImage     = Nothing
@@ -2629,11 +2629,11 @@ lightspeedWaaromFaq =
   , ( "Shopify is toch ook beursgenoteerd?"
     , faqAnswerText "Klopt, en daar zit het verschil niet. Het verschil zit in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor), het aantal Lightspeed-webshops daalt." )
   , ( "Wat is Lightspeed eCom C-Series?"
-    , faqAnswerText "De C-Series is het vroegere SEOshop, het webshopsysteem waar vrijwel alle Nederlandse Lightspeed-shops op draaien. Daarnaast heeft Lightspeed de E-Series, een ander product gebaseerd op het opgekochte Ecwid. De offici\235le overstap naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels; Lightspeed noemt die overstap aanbevolen maar optioneel." )
+    , faqAnswerText "De C-Series is het vroegere SEOshop, het webshopsysteem waar vrijwel alle Nederlandse Lightspeed-shops op draaien. Daarnaast heeft Lightspeed de E-Series, een ander product gebaseerd op het opgekochte Ecwid. Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels; Lightspeed noemt die overstap aanbevolen maar optioneel." )
   , ( "Hoeveel webshops verlaten Lightspeed?"
-    , faqAnswerText "In de afgelopen 90 dagen vertrokken 160 webshops terwijl er slechts 16 bijkwamen. Sinds Q3 2023 is het totaal gedaald van 23.700 naar 18.500 shops, een daling van 22%." )
+    , faqAnswerText "Volgens de StoreLeads-meting van augustus 2026 vertrokken in de voorafgaande 90 dagen 160 webshops terwijl er slechts 16 bijkwamen. Tussen Q3 2023 en die meting daalde het wereldwijde totaal van 23.700 naar 18.500 shops, een daling van 22%." )
   , ( "Waar gaan vertrekkende Lightspeed-shops naartoe?"
-    , faqAnswerText "59% van de vertrekkende Lightspeed-shops kiest Shopify als bestemming." )
+    , faqAnswerText "Volgens de StoreLeads-meting van augustus 2026 koos 59% van de vertrekkende Lightspeed-shops Shopify als bestemming." )
   ]
 
 -- =============================================================================
