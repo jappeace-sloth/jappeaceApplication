@@ -1,6 +1,7 @@
 #+TITLE: Naar Lightspeed verhuizen? Als het bij je winkel past
 #+SLUG: ook-naar-lightspeed-verhuizen
 #+DATE: 2026-12-08
+#+MODIFIED: 2026-12-21
 #+CATEGORY: migratie
 #+TAGS: lightspeed, shopify, woocommerce, platformkeuze
 #+SUMMARY: Een sterke kassa kan zwaarder wegen dan een uitgebreide webshop. Wanneer Lightspeed past, waar je op moet letten en wat de verhuizing kost.
@@ -16,14 +17,16 @@ Lightspeed bij je winkel, dan regelen we de verhuizing.
 
 - Je fysieke winkel staat voorop en je wilt kassa en webshop samen beheren.
 - Je personeel kent Lightspeed al. Dat scheelt inwerken.
+- Je wilt een vast aanspreekpunt bij je platform: Lightspeed werkt met
+  accountmanagers.
 - Je wilt je eigen betaalprovider houden: E-Series rekent daarvoor geen
   extra transactietoeslag, Shopify wel.
 
 * Let op welk Lightspeed je kiest
 
 Lightspeed heeft twee webshopsystemen: C-Series (voorheen SEOshop) en
-E-Series (Ecwid). C-Series krijgt alleen nog onderhoud. Een officiële
-overstap naar E-Series is in Nederland niet beschikbaar.
+E-Series (Ecwid). Een officiële overstap naar E-Series is in Nederland
+niet beschikbaar.
 
 Ook de cataloguslimiet telt mee. In september 2026 kostte het kleinste
 C-Series-pakket 78 euro per maand voor 250 varianten. Shopify had voor

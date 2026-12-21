@@ -1,5 +1,6 @@
 #+TITLE: Lightspeed of Shopify? Wij verhuizen naar allebei, dit kwam uit de vergelijking
 #+DATE: 2026-09-17
+#+MODIFIED: 2026-12-21
 #+CATEGORY: migratie
 #+TAGS: lightspeed, shopify, vergelijking
 #+SUMMARY: Lightspeed of Shopify? Wij verhuizen naar allebei. Pakketten, betaalkosten, twee shops op één voorraad en de financiële positie van beide bedrijven vergeleken.
@@ -25,8 +26,7 @@ onder één naam, en daar gaan vergelijkingen op stuk.
 - Lightspeed C-Series is het vroegere SEOshop. De Nederlandse
   prijzenpagina noemt de pakketten Essential, Advanced en
   Professional; Lightspeeds eigen pakketdocumentatie noemt die
-  C-Series. Dit product krijgt nog onderhoud, maar geen nieuwe
-  ontwikkeling.
+  C-Series.
 - Lightspeed E-Series is het overgenomen Ecwid, een ander systeem
   met eigen pakketten (Venture, Business, Unlimited) en eigen
   limieten. Het officiële upgradeprogramma van C-Series naar
@@ -126,10 +126,7 @@ productontwikkeling
 ruim de helft van de nieuwe Nederlandse webshops koos in 2025 voor
 Shopify.
 
-Waarom dat voor jou uitmaakt: een krimpend platform moet zijn
-bestaande klanten meer laten betalen, een groeiend platform moet
-investeren om ze te houden. Dat zie je terug in de tabel hierboven,
-en uitgebreider op onze pagina
+Meer cijfers staan op onze pagina
 [[https://webwinkelverhuis.nl/waarom-lightspeed.html][waarom webshops Lightspeed verlaten]].
 
 * Wanneer Lightspeed toch de keuze kan zijn
@@ -183,7 +180,7 @@ Bij betaalkosten liggen ze dicht bij elkaar. Bij twee webshops op
 
 *Wat is het verschil tussen Lightspeed C-Series en E-Series?*
 
-C-Series is het vroegere SEOshop en krijgt alleen nog onderhoud.
+C-Series is het vroegere SEOshop.
 E-Series is het overgenomen Ecwid, een ander systeem met andere
 pakketten. Het officiële upgradeprogramma ertussen geldt alleen
 voor Noord-Amerika.
