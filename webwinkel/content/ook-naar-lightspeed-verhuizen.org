@@ -25,8 +25,9 @@ Lightspeed bij je winkel, dan regelen we de verhuizing.
 * Let op welk Lightspeed je kiest
 
 Lightspeed heeft twee webshopsystemen: C-Series (voorheen SEOshop) en
-E-Series (Ecwid). Een officiële overstap naar E-Series is in Nederland
-niet beschikbaar.
+E-Series (Ecwid). Het in Lightspeeds documentatie beschreven
+upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor
+bepaalde Noord-Amerikaanse winkels.
 
 Ook de cataloguslimiet telt mee. In september 2026 kostte het kleinste
 C-Series-pakket 78 euro per maand voor 250 varianten. Shopify had voor
