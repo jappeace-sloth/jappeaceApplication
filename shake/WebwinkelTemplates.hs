@@ -588,11 +588,11 @@ webwinkelIndexPage = webwinkelBaseTemplate indexMeta $
           H.p $ H.preEscapedToHtml ("Bevroren platform, verdubbelde prijzen, gesloten community. Wij zetten alles over, inclusief de automatisch gegenereerde 301-redirects voor je artikel-URLs." :: Text)
           H.a ! A.href "/migrate-mijnwebwinkel.html" ! A.class_ "cta-button-secondary" $ H.preEscapedToHtml ("Bekijk migratie &rarr;" :: Text)
         H.li ! A.class_ "card" $ do
-          H.img ! A.class_ "card-icon" ! A.src "/icoon-prijsstijging.svg"
-                ! A.alt "Grafiek met stijgende prijzen"
+          H.img ! A.class_ "card-icon" ! A.src "/icoon-redirects.svg"
+                ! A.alt "Pijl die een nieuwe route neemt"
                 ! A.width "56" ! A.height "56"
           H.h3 "Lightspeed"
-          H.p $ H.preEscapedToHtml ("Beursgenoteerd en steeds duurder voor kleine shops. Ons programma legt elke oude URL vast (allemaal, niet een steekproef) en stuurt die door met een 301-redirect. Een migratie zonder sluitend redirect-plan kost geregeld een flink deel van het zoekmachineverkeer, in het vak bekend als de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>; dat is precies wat wij voorkomen." :: Text)
+          H.p $ H.preEscapedToHtml ("Geen offici&euml;le overstap naar het nieuwere Lightspeed voor Nederlandse winkels. Ons programma legt elke oude URL vast (allemaal, niet een steekproef) en stuurt die door met een 301-redirect. Een migratie zonder sluitend redirect-plan kost geregeld een flink deel van het zoekmachineverkeer, in het vak bekend als de <a href=\"https://www.searchenginejournal.com/what-is-a-migration-hangover-traffic-drop-how-do-you-avoid-it/575102/\">migration hangover</a>; dat is precies wat wij voorkomen." :: Text)
           H.a ! A.href "/migrate-lightspeed.html" ! A.class_ "cta-button-secondary" $ H.preEscapedToHtml ("Bekijk migratie &rarr;" :: Text)
         H.li ! A.class_ "card" $ do
           H.img ! A.class_ "card-icon" ! A.src "/icoon-beperkt.svg"
@@ -2054,7 +2054,7 @@ lightspeedFaq =
         H.a ! A.href "/prijzen.html?weergave=uitgebreid#rekenhulp" $ "de rekenhulp"
         ")." )
   , ( "Moet ik niet gewoon upgraden naar Lightspeed E-Series?"
-    , faqAnswerText "Dat kan, maar weet waar je aan begint. Het offici\235le upgradeprogramma is alleen beschikbaar voor Noord-Amerikaanse winkels, dus als Nederlandse shop doe je die overstap sowieso op eigen kracht. Zelfs bij het offici\235le pad migreert je orderhistorie niet mee, moeten redirects en apps opnieuw, en gaan alleen twee specifieke thema's mee. E-Series is bovendien een ander product (het overgenomen Ecwid); Europese gebruikers melden er problemen mee rond verplichte e-facturatie. Als je toch opnieuw moet beginnen, kies dan zelf je platform." )
+    , faqAnswerText "Dat kan, maar weet waar je aan begint. Het offici\235le upgradeprogramma is alleen beschikbaar voor Noord-Amerikaanse winkels, dus als Nederlandse shop doe je die overstap sowieso op eigen kracht. Zelfs bij het offici\235le pad migreert je orderhistorie niet mee, moeten redirects en apps opnieuw, en gaan alleen twee specifieke thema's mee. E-Series is bovendien een ander product (het overgenomen Ecwid). Stap je toch over naar een ander systeem, kies dan zelf je platform." )
   , ( "Kunnen mijn klanten met hun oude wachtwoord inloggen?"
     , faqAnswerText "Nee, en wees op je hoede voor wie iets anders belooft: Shopify accepteert om veiligheidsredenen geen wachtwoorden van andere platformen. Wat wel kan, en wat wij doen: alle accounts verhuizen mee en je klanten zetten bij hun eerste bezoek in \233\233n stap een nieuw wachtwoord via een nette reset-flow. In de praktijk merken klanten daar nauwelijks iets van." )
   , ( "Verhuizen mijn spaarpunten en beoordelingen mee?"
@@ -2474,12 +2474,12 @@ mijnwebwinkelWaaromPage = webwinkelBaseTemplate waaromMeta $
 -- Lightspeed "Waarom verlaten webshops Lightspeed?" article page
 -- =============================================================================
 
--- | Decision: every claim about Lightspeed on this page traces to a listed
--- source; claims about Lightspeed's intentions or C-Series development were
--- removed after Lightspeed contested them (letter of 21 Dec 2026), because
--- its own upgrade FAQ calls C-Series "still supported and updated".
+-- | Decision: factual claims about Lightspeed on this page come with a
+-- source in its list; claims about its intentions or C-Series development
+-- went after Lightspeed contested them (letter of 21 Dec 2026), because its
+-- own upgrade FAQ calls C-Series "still supported and updated".
 lightspeedWaaromPage :: Html
-lightspeedWaaromPage =webwinkelBaseTemplate waaromLsMeta $
+lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
   H.main $ do
     -- Hero
     H.section ! A.class_ "hero" $ do
@@ -2489,7 +2489,7 @@ lightspeedWaaromPage =webwinkelBaseTemplate waaromLsMeta $
     H.section ! A.class_ "audit" $ do
       H.h2 "Beursgenoteerd, net als Shopify"
       H.p $ H.preEscapedToHtml ("Lightspeed Commerce (NYSE/TSX: LSPD) ging in 2019 naar de beurs in Toronto en in 2020 naar New York." :: Text)
-      H.p $ H.preEscapedToHtml ("Shopify is trouwens &oacute;&oacute;k beursgenoteerd. Het verschil zit niet in de beurs maar in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor, meting ShopRank via Emerce), terwijl het aantal Lightspeed-webshops daalt en Lightspeed in 2024 twee ontslagrondes doorvoerde." :: Text)
+      H.p $ H.preEscapedToHtml ("Shopify is trouwens &oacute;&oacute;k beursgenoteerd. Het verschil zit niet in de beurs maar in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor, meting ShopRank via Emerce), terwijl het aantal Lightspeed-webshops daalt en Lightspeed in 2024 zo'n 280 banen schrapte." :: Text)
       H.p $ H.preEscapedToHtml ("Kleine webshops groeien: de webshop van vandaag met 200 producten is de webshop van volgend jaar met 2.000 producten. Let daarom op de grenzen van je pakket; het goedkoopste Lightspeed-pakket (Essential) stopt bij 250 productvarianten." :: Text)
 
     -- Timeline
@@ -2512,13 +2512,13 @@ lightspeedWaaromPage =webwinkelBaseTemplate waaromLsMeta $
           H.preEscapedToHtml (": Lightspeed heeft intussen twee webshopsystemen: de C-Series (de versie waar vrijwel alle Nederlandse shops op draaien, waarschijnlijk ook de jouwe) en de nieuwere E-Series, gebouwd op het opgekochte Ecwid. Het goedkoopste C-Series-pakket (Essential) kost &euro;68/maand voor 250 productvarianten." :: Text)
         H.li $ do
           H.strong "2024"
-          H.preEscapedToHtml (": twee ontslagrondes (10% in april, nog eens ~200 banen in december) en een \"strategische review\" waarin openlijk een verkoop of beursexit wordt verkend." :: Text)
+          H.preEscapedToHtml (": Lightspeed schrapt in april zo'n 280 banen." :: Text)
         H.li $ do
           H.strong "2025"
-          H.preEscapedToHtml (": de review eindigt in februari zonder koper: Lightspeed blijft beursgenoteerd en kondigt aan tot $400 miljoen eigen aandelen terug te kopen, op dezelfde dag als een kwartaalverlies van $266 miljoen. De nieuwe strategie noemt als groeimotoren <strong>retail in Noord-Amerika en horeca in Europa</strong>; Europese e-commerce staat daar niet bij." :: Text)
+          H.preEscapedToHtml (": een strategische review eindigt in februari zonder verkoop: Lightspeed blijft beursgenoteerd en kondigt aan tot $400 miljoen eigen aandelen terug te kopen. De nieuwe strategie noemt als groeimotoren <strong>retail in Noord-Amerika en horeca in Europa</strong>; Europese e-commerce staat daar niet bij." :: Text)
         H.li $ do
           H.strong "2026"
-          H.preEscapedToHtml (": boekjaar 2026 sluit op $1,23 miljard omzet met $144 miljoen nettoverlies; het Amerikaanse horecaproduct Upserve wordt met ruim 80% verlies verkocht en verdere afstotingen zijn volgens de CEO een kwestie van tijd. Het aantal actieve Lightspeed-webshops wereldwijd daalde intussen van 23.700 naar onder de 18.500." :: Text)
+          H.preEscapedToHtml (": boekjaar 2026 sluit op $1,23 miljard omzet met $144 miljoen nettoverlies; het Amerikaanse horecaproduct Upserve wordt verkocht. Het aantal actieve Lightspeed-webshops wereldwijd daalde intussen van 23.700 naar onder de 18.500." :: Text)
 
     -- The numbers
     H.section ! A.class_ "for-who" $ do
@@ -2580,6 +2580,14 @@ lightspeedWaaromPage =webwinkelBaseTemplate waaromLsMeta $
           H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/en-us/articles/9034086949531-Lightspeed-eCom-E-Series-upgrade-FAQ" $ "Lightspeed E-Series upgrade FAQ"
         H.li $
           H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/articles/9002263137563" $ "Lightspeed: voorbereiden op de upgrade naar E-Series"
+        H.li $
+          H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/articles/9193453261979" $ "Lightspeed: de upgrade naar E-Series uitvoeren"
+        H.li $ do
+          H.a ! A.href "https://ca.finance.yahoo.com/news/lightspeed-cut-280-jobs-looks-120447350.html" $ "Reuters: Lightspeed schrapt zo'n 280 banen"
+          " (april 2024)"
+        H.li $ do
+          H.a ! A.href "https://lightspeedhq.com/news/lightspeed-announces-results-of-strategic-review-and-third-quarter-2025-financial-results" $ "Lightspeed: uitkomst strategische review en derde kwartaal 2025"
+          " (februari 2025)"
         H.li $ do
           H.a ! A.href "https://nl.trustpilot.com/review/www.lightspeedhq.nl" $ "Trustpilot: Lightspeed Nederland"
           " (augustus 2026)"
@@ -2717,19 +2725,19 @@ webwinkelverhuisSitemap articles = T.unlines $
 -- bump-on-edit rule above.
 webwinkelverhuisStaticPages :: [(Text, Day)]
 webwinkelverhuisStaticPages =
-  [ ("https://webwinkelverhuis.nl/", fromGregorian 2026 12 8)
+  [ ("https://webwinkelverhuis.nl/", fromGregorian 2026 12 21)
   , ("https://webwinkelverhuis.nl/prijzen.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/offerte.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/scan.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/migrate-mijnwebwinkel.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-ccvshop.html", fromGregorian 2026 12 8)
-  , ("https://webwinkelverhuis.nl/migrate-lightspeed.html", fromGregorian 2026 12 8)
+  , ("https://webwinkelverhuis.nl/migrate-lightspeed.html", fromGregorian 2026 12 21)
   , ("https://webwinkelverhuis.nl/migrate-magento.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-woocommerce.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/migrate-zilvercms.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/meerdere-webshops-een-shopify.html", fromGregorian 2026 12 15)
   , ("https://webwinkelverhuis.nl/waarom-mijnwebwinkel.html", fromGregorian 2026 8 23)
-  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 8)
+  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 21)
   , ("https://webwinkelverhuis.nl/over-ons.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/contact.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/ondersteuning.html", fromGregorian 2026 12 15)
