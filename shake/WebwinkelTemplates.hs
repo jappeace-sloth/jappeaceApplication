@@ -1994,7 +1994,7 @@ lightspeedMigrationPage = webwinkelBaseTemplate lightspeedMeta $
     -- CTA
     H.section ! A.class_ "final-cta" $ do
       H.h2 "Klaar voor de overstap?"
-      H.p $ H.preEscapedToHtml ("Lightspeed ga je niet helpen met deze overstap. Wij wel." :: Text)
+      H.p $ H.preEscapedToHtml ("Wij helpen je met deze overstap." :: Text)
       H.p "Plan een gratis, vrijblijvend gesprek. We bekijken samen je webshop en geven direct een inschatting."
       H.a ! A.href webwinkelverhuisMeetLink ! A.class_ "cta-button" $ "Plan een gesprek"
   where

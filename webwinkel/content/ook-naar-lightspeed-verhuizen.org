@@ -17,8 +17,8 @@ Lightspeed bij je winkel, dan regelen we de verhuizing.
 
 - Je fysieke winkel staat voorop en je wilt kassa en webshop samen beheren.
 - Je personeel kent Lightspeed al. Dat scheelt inwerken.
-- Je wilt een vaste contactpersoon bij je platform: Lightspeed geeft
-  webshops een eigen accountmanager.
+- Je wilt een vast aanspreekpunt bij je platform: Lightspeed werkt met
+  accountmanagers.
 - Je wilt je eigen betaalprovider houden: E-Series rekent daarvoor geen
   extra transactietoeslag, Shopify wel.
 
