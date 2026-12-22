@@ -2546,30 +2546,30 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
     -- 21 Dec 2026) and the rectification withdraws it.
     H.section ! A.class_ "engagement" $ do
       H.h2 "Wat je per maand betaalt"
-      H.p "Bij Lightspeed bepaalt het pakket hoeveel productvarianten je hebt en of je aan bedrijven kunt verkopen. Shopify Basic heeft geen productlimiet, en zakelijke verkoop (Shopify B2B) zit er ook in."
       H.table ! A.class_ "price-table" $ H.tbody $ do
         H.tr $ do
-          H.td "Lightspeed C-Series Essential: 250 productvarianten"
-          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;78 per maand" :: Text)
+          H.td "Lightspeed Essential"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;78" :: Text)
         H.tr $ do
-          H.td "Lightspeed C-Series Advanced: 5.000 productvarianten"
-          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;138 per maand" :: Text)
+          H.td "Lightspeed Advanced"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;138" :: Text)
         H.tr $ do
-          H.td "Lightspeed C-Series Professional: 15.000 productvarianten, met zakelijke verkoop (B2B)"
-          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;298 per maand" :: Text)
+          H.td "Lightspeed Professional"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;298" :: Text)
         H.tr $ do
-          H.td "Shopify Basic: onbeperkt producten, met zakelijke verkoop (Shopify B2B, tot 3 catalogi)"
-          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;28 per maand" :: Text)
+          H.td "Shopify Basic"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;28" :: Text)
+      H.p "Van de standaardpakketten van Lightspeed C-Series heeft alleen Professional ingebouwde zakelijke verkoop (B2B). Essential en Advanced zijn beperkt tot 250 en 5.000 productvarianten, Professional tot 15.000. Shopify Basic heeft geen productlimiet, en Shopify B2B zit erin."
       H.p $ do
-        "Verkoop je aan consumenten \233n aan bedrijven, dan kom je bij Lightspeed uit op Professional. De elektronicagroothandel uit "
+        "De elektronicagroothandel uit "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b.html" $ "ons klantverhaal"
-        H.preEscapedToHtml (" zat daarvoor op Professional en doet het nu in \233\233n Shopify-shop op Basic, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
+        H.preEscapedToHtml (" zat daarom op Professional en verkoopt nu in \233\233n Shopify-shop op Basic aan consumenten en bedrijven, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
       H.p $ do
-        "Bij allebei komen transactiekosten erbij; die staan in "
+        "Dit vergelijkt abonnementen, niet de totale kosten: bij allebei komen transactiekosten en apps erbij. De transactiekosten en de prijzen bij jaarbetaling staan in "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking"
-        ", met ook de prijzen bij jaarbetaling."
+        "."
       H.p ! A.class_ "engagement-note" $ do
-        "Prijzen bij maandbetaling volgens de prijspagina's van "
+        "Prijzen per maand bij maandbetaling, volgens de prijspagina's van "
         H.a ! A.href "https://www.lightspeedhq.com/nl/ecommerce/prijzen/" $ "Lightspeed"
         " en "
         H.a ! A.href "https://www.shopify.com/nl/prijzen" $ "Shopify"
@@ -2586,7 +2586,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         H.li $ H.preEscapedToHtml ("\"Een prijsverhoging van meer dan 10%, zonder verwittiging of uitleg. Ze zetten je eenvoudig met de rug tegen de muur.\" (augustus 2026)" :: Text)
         H.li $ H.preEscapedToHtml ("\"Het is een wurgcontract met kleine lettertjes.\" (maart 2026)" :: Text)
         H.li $ H.preEscapedToHtml ("\"Ik betaal voor een professioneel e-commerceplatform, niet om na een fout van de leverancier zelf projectleider te worden van het herstel\", nadat de supportafdeling tot twee keer toe het webshopthema van deze winkelier had gewist. (juli 2026)" :: Text)
-      H.p $ H.preEscapedToHtml ("Voor de goede orde: de vele vijfsterren-reviews op dezelfde pagina zijn er ook, grotendeels op uitnodiging geschreven tijdens de onboarding. De \233\233nsterren-reviews hierboven zijn spontaan." :: Text)
+      H.p "Op dezelfde pagina staan ook vijfsterren-reviews."
 
     -- Sources
     H.section ! A.class_ "about" $ do
