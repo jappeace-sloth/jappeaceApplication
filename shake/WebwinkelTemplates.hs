@@ -2563,7 +2563,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
       H.p $ do
         "Verkoop je aan consumenten \233n aan bedrijven, dan kom je bij Lightspeed uit op Professional. De elektronicagroothandel uit "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b.html" $ "ons klantverhaal"
-        H.preEscapedToHtml (" doet dat nu in \233\233n Shopify-shop op Basic, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
+        H.preEscapedToHtml (" zat daarvoor op Professional en doet het nu in \233\233n Shopify-shop op Basic, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
       H.p $ do
         "Bij allebei komen transactiekosten erbij; die staan in "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking"

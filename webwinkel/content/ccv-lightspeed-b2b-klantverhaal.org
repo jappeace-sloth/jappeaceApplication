@@ -1,6 +1,7 @@
 #+TITLE: Klantverhaal: van CCV en Lightspeed naar één Shopify-shop met B2B
 #+SLUG: klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b
 #+DATE: 2026-11-04
+#+MODIFIED: 2026-12-22
 #+CATEGORY: migratie
 #+TAGS: ccv shop, lightspeed, shopify, b2b, klantverhaal
 #+SUMMARY: Een elektronicagroothandel voegde zijn CCV-webshop en Lightspeed-groothandel samen in één Shopify-shop op Basic. Nieuwe zakelijke klanten bestellen meteen, ook vóór goedkeuring.
@@ -18,8 +19,9 @@ hun eigen prijs.
 
 Dat scheelt de winkelier elke maand geld. Hij betaalde voor twee
 platforms: een contract bij Lightspeed en een abonnement bij CCV.
-Alleen al het goedkoopste pakket van Lightspeed C-Series kost op
-lijstprijs 78 euro per maand, zie
+Voor de zakelijke verkoop zat hij bij Lightspeed op Professional, het
+pakket met de B2B-module. Dat kost op lijstprijs 298 euro per maand bij
+maandbetaling, zie
 [[https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html][onze vergelijking]].
 Het Lightspeed-contract stopte op 1 november, en CCV is per maand
 opzegbaar. Daarna blijft er één Shopify Basic-abonnement over van 28
