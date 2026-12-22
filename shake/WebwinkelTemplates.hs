@@ -2506,7 +2506,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
           H.preEscapedToHtml (" een vernietigend rapport dat de groeicijfers in twijfel trekt. Het aandeel keldert." :: Text)
         H.li $ do
           H.strong "2022\8211\&2024"
-          H.preEscapedToHtml (": Lightspeed heeft intussen twee webshopsystemen: de C-Series (de versie waar vrijwel alle Nederlandse shops op draaien, waarschijnlijk ook de jouwe) en de nieuwere E-Series, gebouwd op het opgekochte Ecwid. Het goedkoopste C-Series-pakket (Essential) kost &euro;68/maand voor 250 productvarianten." :: Text)
+          H.preEscapedToHtml (": Lightspeed heeft intussen twee webshopsystemen: de C-Series (de versie waar vrijwel alle Nederlandse shops op draaien, waarschijnlijk ook de jouwe) en de nieuwere E-Series, gebouwd op het opgekochte Ecwid." :: Text)
         H.li $ do
           H.strong "2024"
           H.preEscapedToHtml (": Lightspeed schrapt in april zo'n 280 banen." :: Text)
@@ -2531,13 +2531,49 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
           H.h3 "59%"
           H.p "Volgens de StoreLeads-meting van augustus 2026 koos 59% van de vertrekkende Lightspeed-shops voor Shopify als bestemming."
         H.li ! A.class_ "card" $ do
-          H.h3 $ H.preEscapedToHtml ("&euro;68/mnd" :: Text)
-          H.p $ H.preEscapedToHtml ("Het goedkoopste plan (Essential) kost &euro;68/maand en is beperkt tot 250 productvarianten en 1 taal. Serieuze shops betalen &euro;120\8211\&259/maand." :: Text)
+          H.h3 $ H.preEscapedToHtml ("&euro;78/mnd" :: Text)
+          H.p $ H.preEscapedToHtml ("Het goedkoopste plan (Essential) kost &euro;78 per maand bij maandbetaling en is beperkt tot 250 productvarianten en 1 taal. Advanced en Professional kosten &euro;138 en &euro;298 per maand." :: Text)
       H.p ! A.class_ "engagement-note" $ do
         "Bron: "
         H.a ! A.href "https://storeleads.app/reports/lightspeed" $ "StoreLeads.app"
         " (augustus 2026)"
       H.p "Deze meting beschrijft aantallen en platformwisselingen, niet waarom individuele winkeliers vertrekken. Ze voorspelt ook niet wat er met jouw webshop gebeurt."
+
+    -- Decision: prices at monthly billing, as in our quotes (Jappie, 19 Oct
+    -- 2026: third-party costs only ever at the monthly price); the annual
+    -- figures are on the comparison blog. Only list prices and package
+    -- limits, no trend: Lightspeed contested "steeds duurder" (letter of
+    -- 21 Dec 2026) and the rectification withdraws it.
+    H.section ! A.class_ "engagement" $ do
+      H.h2 "Wat je per maand betaalt"
+      H.p "Bij Lightspeed bepaalt het pakket hoeveel productvarianten je hebt en of je aan bedrijven kunt verkopen. Shopify Basic heeft geen productlimiet, en zakelijke verkoop (Shopify B2B) zit er ook in."
+      H.table ! A.class_ "price-table" $ H.tbody $ do
+        H.tr $ do
+          H.td "Lightspeed C-Series Essential: 250 productvarianten"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;78 per maand" :: Text)
+        H.tr $ do
+          H.td "Lightspeed C-Series Advanced: 5.000 productvarianten"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;138 per maand" :: Text)
+        H.tr $ do
+          H.td "Lightspeed C-Series Professional: 15.000 productvarianten, met zakelijke verkoop (B2B)"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;298 per maand" :: Text)
+        H.tr $ do
+          H.td "Shopify Basic: onbeperkt producten, met zakelijke verkoop (Shopify B2B, tot 3 catalogi)"
+          H.td ! A.class_ "price-cell" $ H.preEscapedToHtml ("&euro;28 per maand" :: Text)
+      H.p $ do
+        "Verkoop je aan consumenten \233n aan bedrijven, dan kom je bij Lightspeed uit op Professional. De elektronicagroothandel uit "
+        H.a ! A.href "https://webwinkelverhuis.nl/blog/klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b.html" $ "ons klantverhaal"
+        H.preEscapedToHtml (" zat daarvoor op Professional en doet het nu in \233\233n Shopify-shop op Basic, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
+      H.p $ do
+        "Bij allebei komen transactiekosten erbij; die staan in "
+        H.a ! A.href "https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking"
+        ", met ook de prijzen bij jaarbetaling."
+      H.p ! A.class_ "engagement-note" $ do
+        "Prijzen bij maandbetaling volgens de prijspagina's van "
+        H.a ! A.href "https://www.lightspeedhq.com/nl/ecommerce/prijzen/" $ "Lightspeed"
+        " en "
+        H.a ! A.href "https://www.shopify.com/nl/prijzen" $ "Shopify"
+        " (december 2026)."
 
     -- Merchant voice
     H.section ! A.class_ "audit" $ do
@@ -2609,7 +2645,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
 lightspeedWaaromFaq :: [(FaqQuestion, FaqAnswer)]
 lightspeedWaaromFaq =
   [ ( "Wat kost Lightspeed?"
-    , faqAnswerText "Het goedkoopste C-Series-pakket, Essential, kost 68 euro per maand bij jaarbetaling (78 euro bij maandbetaling) voor 250 productvarianten. Advanced en Professional kosten bij jaarbetaling 120 en 259 euro per maand. Prijzen exclusief btw, prijspeil september 2026." )
+    , faqAnswerText "Het goedkoopste C-Series-pakket, Essential, kost 78 euro per maand bij maandbetaling (68 euro bij jaarbetaling) voor 250 productvarianten. Advanced en Professional kosten bij maandbetaling 138 en 298 euro per maand (120 en 259 bij jaarbetaling). Prijspeil december 2026." )
   , ( "Shopify is toch ook beursgenoteerd?"
     , faqAnswerText "Klopt, en daar zit het verschil niet. Het verschil zit in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor), het aantal Lightspeed-webshops daalt." )
   , ( "Wat is Lightspeed eCom C-Series?"
@@ -2721,7 +2757,7 @@ webwinkelverhuisStaticPages =
   , ("https://webwinkelverhuis.nl/migrate-zilvercms.html", fromGregorian 2026 12 8)
   , ("https://webwinkelverhuis.nl/meerdere-webshops-een-shopify.html", fromGregorian 2026 12 15)
   , ("https://webwinkelverhuis.nl/waarom-mijnwebwinkel.html", fromGregorian 2026 8 23)
-  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 21)
+  , ("https://webwinkelverhuis.nl/waarom-lightspeed.html", fromGregorian 2026 12 22)
   , ("https://webwinkelverhuis.nl/over-ons.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/contact.html", fromGregorian 2026 8 8)
   , ("https://webwinkelverhuis.nl/ondersteuning.html", fromGregorian 2026 12 15)
