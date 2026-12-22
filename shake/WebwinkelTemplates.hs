@@ -2478,13 +2478,16 @@ mijnwebwinkelWaaromPage = webwinkelBaseTemplate waaromMeta $
 -- source in its list; claims about its intentions or C-Series development
 -- went after Lightspeed contested them (letter of 21 Dec 2026), because its
 -- own upgrade FAQ calls C-Series "still supported and updated".
+-- Decision: retain the documented North American program with explicit NL/BE
+-- context, rather than imply a local migration. Lightspeed's follow-up letter
+-- says no such migration is on the agenda for its Dutch and Belgian customers.
 lightspeedWaaromPage :: Html
 lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
   H.main $ do
     -- Hero
     H.section ! A.class_ "hero" $ do
-      H.h1 "Waarom verlaten steeds meer webshops Lightspeed?"
-      H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Het aantal Lightspeed-webshops in Nederland daalde sinds de piek in 2023 met 30%. Hieronder staan de cijfers, wat er bij Lightspeed is gebeurd en wat het voor jouw winkel betekent." :: Text)
+      H.h1 "Waarom verlaten webshops Lightspeed?"
+      H.p ! A.class_ "subtitle" $ H.preEscapedToHtml ("Volgens de StoreLeads-meting van augustus 2026 lag het aantal Lightspeed-webshops in Nederland 30% onder de piek van 2023. Hieronder staan de cijfers en de context. Een overstap van C-Series naar E-Series is volgens Lightspeed voor klanten in Nederland en België niet aan de orde." :: Text)
 
     H.section ! A.class_ "audit" $ do
       H.h2 "Beursgenoteerd, net als Shopify"
@@ -2540,14 +2543,26 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         "Bron: "
         H.a ! A.href "https://storeleads.app/reports/lightspeed" $ "StoreLeads.app"
         " (augustus 2026)"
-      H.p $ H.preEscapedToHtml ("De StoreLeads-meting van augustus 2026 telde tien vertrekkers voor elke nieuwkomer, en 59% van de vertrekkers koos Shopify: de winkeliers voor je hebben die vergelijking al gemaakt, en dat scheelt je uitzoekwerk." :: Text)
+      H.p "Deze meting beschrijft aantallen en platformwisselingen, niet waarom individuele winkeliers vertrekken. Ze voorspelt ook niet wat er met jouw webshop gebeurt."
 
-    -- Nederland specifiek
     H.section ! A.class_ "for-who" $ do
-      H.h2 "Het beschreven upgradeprogramma is beperkt tot Noord-Amerika"
-      H.p $ H.preEscapedToHtml ("27% van alle Lightspeed-webshops zit in Nederland: bijna 5.000 shops. Nederland is veruit de grootste markt, groter dan de VS en Canada samen." :: Text)
-      H.p $ H.preEscapedToHtml ("Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is <strong>alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels</strong>. Lightspeed noemt die overstap aanbevolen maar optioneel, en C-Series wordt volgens Lightspeed nog ondersteund en bijgewerkt. Bij dit programma wordt de orderhistorie niet overgezet naar E-Series, maar blijft die volgens Lightspeed toegankelijk via Retail POS. Redirects, domeinen en apps gaan niet mee, alleen de thema's Ignite en Conform Plus worden overgezet, en de oude shop wordt na een proefperiode uitgezet." :: Text)
-      H.p $ H.preEscapedToHtml ("Een overstap binnen Lightspeed is dus net zo goed een verhuizing als een overstap naar Shopify of WooCommerce. Ga je ooit verhuizen, kies dan het platform dat het best bij je winkel past." :: Text)
+      H.h2 "Wat betekent het upgradeprogramma voor Nederland en België?"
+      H.p $ H.strong "Lightspeed heeft ons schriftelijk laten weten dat een migratie van C-Series naar E-Series voor zijn klanten in Nederland en België niet aan de orde is."
+      H.p $ do
+        "Daarnaast staat in Lightspeeds "
+        H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/en-us/articles/9034086949531-Lightspeed-eCom-E-Series-upgrade-FAQ" $ "openbare upgrade-FAQ"
+        " dat C-Series ondersteund en bijgewerkt wordt en dat Lightspeed blijft investeren in de uitbreiding van functies. Het hieronder beschreven Noord-Amerikaanse programma is geen aanwijzing dat Nederlandse of Belgische winkeliers moeten overstappen of dat C-Series hier wordt afgebouwd."
+      H.h3 "Het optionele programma voor bepaalde Noord-Amerikaanse winkels"
+      H.p "De upgrade-FAQ beperkt dit programma tot bepaalde Noord-Amerikaanse winkels. Lightspeed noemt de overstap aanbevolen maar optioneel en kosteloos. De onderstaande voorwaarden gelden voor dat programma, niet voor een aangekondigde migratie in Nederland of België."
+      H.p $ do
+        "Volgens Lightspeeds "
+        H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/articles/9002263137563" $ "overzicht van de gegevensoverdracht"
+        " worden onder meer instellingen, categorieën, producten, klanten en kortingscodes overgezet. De orderhistorie gaat niet mee naar E-Series, maar blijft toegankelijk via Retail POS. Niet overzetten betekent hier dus niet dat de historie verloren gaat. URL-redirects, domeinen en apps worden niet overgezet; thema-overdracht is beperkt tot Ignite en Conform Plus."
+      H.p $ do
+        "De "
+        H.a ! A.href "https://ecom-support.lightspeedhq.com/hc/articles/9193453261979" $ "upgrade-instructies"
+        " beschrijven dat de C-Series-shop van deelnemers na de proefperiode wordt gedeactiveerd, of eerder wanneer zij de overstap afronden. Dit is een stap binnen de gekozen upgrade, geen algemene einddatum voor C-Series."
+      H.p ! A.class_ "engagement-note" $ "Lightspeed-documentatie geraadpleegd op 22 december 2026."
 
     -- Merchant voice
     H.section ! A.class_ "audit" $ do
@@ -2600,8 +2615,8 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
 
     -- CTA
     H.section ! A.class_ "final-cta" $ do
-      H.h2 "Zelf het moment kiezen?"
-      H.p $ H.preEscapedToHtml ("Grote kans dat je winkel vandaag gewoon goed draait; dit verhaal gaat niet over vandaag, maar over de richting. Juist wie nergens last van heeft, verhuist op eigen voorwaarden: rustig, zonder deadline, met een testwinkel naast de huidige shop." :: Text)
+      H.h2 "Overweeg je zelf een ander platform?"
+      H.p "Past Lightspeed bij je winkel, dan is het hierboven beschreven upgradeprogramma geen reden om te vertrekken. Overweeg je zelf een overstap vanwege kosten, functies of je manier van werken, vergelijk dan de mogelijkheden voor jouw winkel. Wij bieden daarvoor een migratieservice aan."
       H.p $ do
         H.a ! A.href "/migrate-lightspeed.html" $ "Bekijk onze migratieservice"
         H.preEscapedToHtml (": volledig geautomatiseerd, vaste prijs, betaling na succes." :: Text)
@@ -2613,8 +2628,8 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
   where
     waaromLsMeta :: PageMeta
     waaromLsMeta = PageMeta
-      { pageMetaTitle       = "Waarom verlaten steeds meer webshops Lightspeed? \8212 Webwinkelverhuis"
-      , pageMetaDescription = "Het aantal Lightspeed-webshops in Nederland daalde sinds 2023 met 30%. De cijfers en de voorwaarden van het beschreven C-Series-naar-E-Series-upgradeprogramma."
+      { pageMetaTitle       = "Waarom verlaten webshops Lightspeed? | Webwinkelverhuis"
+      , pageMetaDescription = "Lightspeed-cijfers en context: volgens Lightspeed is een C-Series-naar-E-Series-migratie voor NL/BE niet aan de orde. Het Noord-Amerikaanse programma uitgelegd."
       , pageMetaLang        = "nl"
       , pageMetaCanonical   = Just "https://webwinkelverhuis.nl/waarom-lightspeed.html"
       , pageMetaOgImage     = Nothing
@@ -2629,7 +2644,7 @@ lightspeedWaaromFaq =
   , ( "Shopify is toch ook beursgenoteerd?"
     , faqAnswerText "Klopt, en daar zit het verschil niet. Het verschil zit in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor), het aantal Lightspeed-webshops daalt." )
   , ( "Wat is Lightspeed eCom C-Series?"
-    , faqAnswerText "De C-Series is het vroegere SEOshop, het webshopsysteem waar vrijwel alle Nederlandse Lightspeed-shops op draaien. Daarnaast heeft Lightspeed de E-Series, een ander product gebaseerd op het opgekochte Ecwid. Het in Lightspeeds documentatie beschreven upgradeprogramma van C-Series naar E-Series is alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels; Lightspeed noemt die overstap aanbevolen maar optioneel." )
+    , faqAnswerText "C-Series is het vroegere SEOshop. E-Series is een ander Lightspeed-product, gebaseerd op Ecwid. Volgens Lightspeeds upgrade-FAQ wordt C-Series ondersteund, bijgewerkt en verder ontwikkeld. Lightspeed heeft ons schriftelijk laten weten dat een migratie van C-Series naar E-Series voor zijn klanten in Nederland en België niet aan de orde is. Het gedocumenteerde upgradeprogramma is optioneel en alleen beschikbaar voor bepaalde Noord-Amerikaanse winkels; het is geen aanwijzing dat Nederlandse of Belgische winkeliers moeten overstappen." )
   , ( "Hoeveel webshops verlaten Lightspeed?"
     , faqAnswerText "Volgens de StoreLeads-meting van augustus 2026 vertrokken in de voorafgaande 90 dagen 160 webshops terwijl er slechts 16 bijkwamen. Tussen Q3 2023 en die meting daalde het wereldwijde totaal van 23.700 naar 18.500 shops, een daling van 22%." )
   , ( "Waar gaan vertrekkende Lightspeed-shops naartoe?"
