@@ -2506,7 +2506,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
           H.preEscapedToHtml (" een vernietigend rapport dat de groeicijfers in twijfel trekt. Het aandeel keldert." :: Text)
         H.li $ do
           H.strong "2022\8211\&2024"
-          H.preEscapedToHtml (": Lightspeed heeft intussen twee webshopsystemen: de C-Series (de versie waar vrijwel alle Nederlandse shops op draaien, waarschijnlijk ook de jouwe) en de nieuwere E-Series, gebouwd op het opgekochte Ecwid. Het goedkoopste C-Series-pakket (Essential) kost &euro;68/maand voor 250 productvarianten." :: Text)
+          H.preEscapedToHtml (": Lightspeed heeft intussen twee webshopsystemen: de C-Series (de versie waar vrijwel alle Nederlandse shops op draaien, waarschijnlijk ook de jouwe) en de nieuwere E-Series, gebouwd op het opgekochte Ecwid." :: Text)
         H.li $ do
           H.strong "2024"
           H.preEscapedToHtml (": Lightspeed schrapt in april zo'n 280 banen." :: Text)
@@ -2565,7 +2565,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
         H.a ! A.href "https://webwinkelverhuis.nl/blog/klantverhaal-van-ccv-en-lightspeed-naar-een-shopify-shop-met-b2b.html" $ "ons klantverhaal"
         H.preEscapedToHtml (" doet dat nu in \233\233n Shopify-shop op Basic, voor &euro;28 per maand plus $7,99 voor een verzendapp." :: Text)
       H.p $ do
-        "Bij allebei komen transactiekosten en eventuele apps erbij; die staan in "
+        "Bij allebei komen transactiekosten erbij; die staan in "
         H.a ! A.href "https://webwinkelverhuis.nl/blog/lightspeed-of-shopify-wij-verhuizen-naar-allebei-dit-kwam-uit-de-vergelijking.html" $ "onze vergelijking"
         ", met ook de prijzen bij jaarbetaling."
       H.p ! A.class_ "engagement-note" $ do
@@ -2645,7 +2645,7 @@ lightspeedWaaromPage = webwinkelBaseTemplate waaromLsMeta $
 lightspeedWaaromFaq :: [(FaqQuestion, FaqAnswer)]
 lightspeedWaaromFaq =
   [ ( "Wat kost Lightspeed?"
-    , faqAnswerText "Het goedkoopste C-Series-pakket, Essential, kost 68 euro per maand bij jaarbetaling (78 euro bij maandbetaling) voor 250 productvarianten. Advanced en Professional kosten bij jaarbetaling 120 en 259 euro per maand. Prijzen exclusief btw, prijspeil september 2026." )
+    , faqAnswerText "Het goedkoopste C-Series-pakket, Essential, kost 78 euro per maand bij maandbetaling (68 euro bij jaarbetaling) voor 250 productvarianten. Advanced en Professional kosten bij maandbetaling 138 en 298 euro per maand (120 en 259 bij jaarbetaling). Prijspeil december 2026." )
   , ( "Shopify is toch ook beursgenoteerd?"
     , faqAnswerText "Klopt, en daar zit het verschil niet. Het verschil zit in de richting: Shopify groeit (54% van de nieuwe Nederlandse webshops koos er in 2025 voor), het aantal Lightspeed-webshops daalt." )
   , ( "Wat is Lightspeed eCom C-Series?"
